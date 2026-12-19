@@ -18,7 +18,8 @@ ICONS = {
 }
 
 
-def head(title, desc, rel="", extra=""):
+def head(title, desc, rel="", extra="", og="assets/og.jpg", path=""):
+    SITE = "https://luciaaag.github.io/"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,6 +29,16 @@ def head(title, desc, rel="", extra=""):
 <meta name="claude:search" content="A minimal product-design portfolio website with a stacked card deck of case studies, a curved project index, a typewriter intro and a terminal footer with a small Breakout game. Case study pages walk through research, iteration and testing for mobile, wearable, TV, HMI and tangible projects.">
 <meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lucia Guan">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}{path}">
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{rel}fonts/inter-opsz.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel}css/style.css">
@@ -197,7 +208,7 @@ def build_about():
     ring = "\n".join(f'<figure><figcaption>{i+1:02d}</figcaption><img src="assets/{a}.webp" alt="{E(c)}" loading="lazy" decoding="async"></figure>'
                      for i, (a, c) in enumerate(RING))
     arch = entries([(t, m.rsplit(' · ', 1)[0], m.rsplit(' · ', 1)[1], d) for a, t, m, d in ARCHIVE])
-    page = head(f"About — {NAME}", BIO_SHORT) + f"""<body class="about">
+    page = head(f"About — {NAME}", BIO_SHORT, path="about.html") + f"""<body class="about">
 <main class="page">
   {nav('', 'about')}
   <div class="col">
@@ -248,7 +259,7 @@ def build_about():
 def build_resume():
     def rows(items):
         return "\n".join(f"""<div class="entry"><h3>{E(t)}</h3><p class="org">{E(org)} <span>· {E(yr)}</span></p>{f'<p class="d">{E(d)}</p>' if d else ''}</div>""" for t, org, yr, d in items)
-    page = head(f"Resume — {NAME}", BIO_SHORT, "", """<style>
+    page = head(f"Resume — {NAME}", BIO_SHORT, "", path="resume.html", extra="""<style>
 @media print { body{background:#fff} .page{border-radius:0;padding:0} .nav,.printbtn{display:none} .col{margin:0;width:100%} .about-h{margin-top:0} .entry{break-inside:avoid} }
 .rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;width:min(52rem,100%)} .rs-top{display:flex;justify-content:space-between;align-items:flex-end;width:min(52rem,100%);margin-top:7rem}
 .rs-top .c{font-size:.8125rem;color:var(--corpo);text-align:right;line-height:1.6} .printbtn{font-size:.8125rem;color:var(--corpo);border-bottom:1px solid var(--line)}
@@ -284,7 +295,7 @@ def build_cases():
         meta = "".join(f"<div><b>{E(k)}</b>{v}</div>" for k, v in c["meta"])
         tldr = "".join(f'<div class="rv" style="--d:{j*70}ms"><b>{E(k)}</b><p>{v}</p></div>' for j, (k, v) in enumerate(c["tldr"]))
         body = c["body"].replace("{A}", f"../assets/{p['key']}/").replace("{R}", "../assets/")
-        page = head(f"{p['name']} — {NAME}", p["desc"], "../") + f"""<body class="case">
+        page = head(f"{p['name']} — {NAME}", p["desc"], "../", og=f"assets/{p['key']}/og.jpg", path=f"work/{p['key']}.html") + f"""<body class="case">
 <main class="page cs">
   {nav('../', '')}
   <header class="cs-head">

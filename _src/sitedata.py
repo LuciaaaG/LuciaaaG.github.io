@@ -5,7 +5,7 @@ Edit here, then run:  python3 _src/build.py
 NAME = "Lucia Guan"
 ROLE = "Product Designer"
 EMAIL = "sumitanp76@gmail.com"
-LINKEDIN = "https://www.linkedin.com/in/lucia-guan"  # TODO: replace with your exact profile URL
+LINKEDIN = "https://www.linkedin.com/in/lucia-guan-7532b72b1/"
 LOCATION = "Milan, Italy"
 
 BIO_SHORT = ("Product designer and Digital & Interaction Design MSc student at Politecnico di Milano. "
