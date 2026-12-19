@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowy — Lucia Guan</title>
+<meta name="claude:search" content="A minimal product-design portfolio website with a stacked card deck of case studies, a curved project index, a typewriter intro and a terminal footer with a small Breakout game. Case study pages walk through research, iteration and testing for mobile, wearable, TV, HMI and tangible projects.">
+<meta name="description" content="An AI-assisted focus companion that helps people with ADHD capture tasks, start sooner and recover from distraction.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/inter-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body class="case">
+<main class="page cs">
+  <nav class="nav" aria-label="Primary">
+  <a href="../index.html">Lucia Guan</a>
+  <div class="nav-center"><a href="../index.html">Works</a><a href="../about.html">About</a></div>
+  <a href="mailto:sumitanp76@gmail.com">Contact me</a>
+</nav>
+  <header class="cs-head">
+    <div class="cs-title appear"><img src="../assets/flowy/icon.png" alt=""><h1>Flowy</h1></div>
+    <p class="cs-lede appear" style="--appear-delay:50ms">A focus companion for people with ADHD. <em>Less friction to start, gentler ways to recover.</em></p>
+    <div class="cs-meta appear" style="--appear-delay:90ms"><div><b>Role</b>UX research, interaction &amp; UI design</div><div><b>Timeline</b>Sep – Dec 2025</div><div><b>Team</b>3 designers</div><div><b>Context</b>Google UX Design Certificate, extracurricular</div><div><b>Platforms</b>iOS · watchOS</div><div><b>Methods</b>Survey (n=35), interviews (n=5), persona, journey map, prototyping, testing</div></div>
+  </header>
+  <div class="cs-hero appear" style="--appear-delay:160ms"><img src="../assets/flowy/hero.webp" alt="Flowy hero" fetchpriority="high"></div>
+  <div class="tldr"><div class="rv" style="--d:0ms"><b>Problem</b><p>For people with ADHD the phone is both the tool and the distraction. Productivity apps add steps, notifications and guilt.</p></div><div class="rv" style="--d:70ms"><b>Insight</b><p>Intent gets lost in the seconds between “I should do this” and actually recording it. Every extra tap is a chance to drift.</p></div><div class="rv" style="--d:140ms"><b>Solution</b><p>A phone + watch system: voice capture anywhere, AI task breakdown, an immersive focus mode and stress-aware nudges.</p></div><div class="rv" style="--d:210ms"><b>My part</b><p>Survey and interview design, synthesis, persona and journey map, information architecture, flows and the hi-fi UI.</p></div></div>
+  <section class="sec">
+  <div class="sec-k rv"><span>01</span><i>Context</i></div>
+  <div class="sec-b">
+    <h2 class="rv">The phone is both the productivity tool and the distraction.</h2>
+    <p class="rv">ADHD affects executive functions such as <strong>task initiation, attention regulation and time management</strong>. Digital tools promise help but often bring the opposite: more notifications, more decisions, more cognitive load.</p><p class="rv">We wanted to understand where exactly attention breaks during a normal day, and design something that protects it instead of competing for it.</p><div class="stats"><div class="stat rv" style="--d:0ms"><b>65%</b><span>get distracted right after unlocking their phone</span></div><div class="stat rv" style="--d:80ms"><b>81%</b><span>struggle to maintain focus during a task</span></div><div class="stat rv" style="--d:160ms"><b>35</b><span>people with ADHD surveyed via Reddit, WhatsApp and Instagram</span></div><div class="stat rv" style="--d:240ms"><b>5</b><span>in-depth interviews, online and offline</span></div></div><div class="fig full"><div class="grid2"><figure class="fig rv" style="margin:0;--d:0ms"><div class="panel ar-4-3"><img src="../assets/flowy/glow.webp" alt="Person lit by a phone screen" class="cover-img" loading="lazy" decoding="async"></div><figcaption>Every unlock is an invitation to drift.</figcaption></figure><figure class="fig rv" style="margin:0;--d:80ms"><div class="panel ar-4-3"><img src="../assets/flowy/crowd.webp" alt="Blurred crowd" class="cover-img" loading="lazy" decoding="async"></div><figcaption>Time blindness: the day moves faster than the plan.</figcaption></figure></div></div>
+  </div>
+</section><section class="sec">
+  <div class="sec-k rv"><span>02</span><i>Research</i></div>
+  <div class="sec-b">
+    <h2 class="rv">Users don't need more tools. They need less friction.</h2>
+    <p class="rv">From the survey and interviews we built an empathy map and a primary persona, <strong>Joseph, 22, a remote designer in Turin</strong>, who struggles to start large tasks, loses intent between thinking and doing, and feels guilty after procrastinating.</p><blockquote class="quote rv"><p>“I don't need more productivity tools; I need less friction.”</p><cite>Interview participant</cite></blockquote><div class="cards n4"><div class="rv" style="--d:0ms"><b>01</b><h4>Loss of intent</h4><p>Ideas vanish before they are written down — opening the phone to note something leads somewhere else.</p></div><div class="rv" style="--d:70ms"><b>02</b><h4>Starting is the hardest part</h4><p>Big tasks feel overwhelming, so they are postponed until anxiety takes over.</p></div><div class="rv" style="--d:140ms"><b>03</b><h4>Interruptions are expensive</h4><p>Once focus breaks, getting back into the task is slow and frustrating.</p></div><div class="rv" style="--d:210ms"><b>04</b><h4>Motivation needs feedback</h4><p>External validation and visible progress keep momentum — guilt does not.</p></div></div>
+  </div>
+</section><section class="sec">
+  <div class="sec-k rv"><span>03</span><i>Define</i></div>
+  <div class="sec-b">
+    <h2 class="rv">How might we help people capture, start and stay with a task — without adding load?</h2>
+    <p class="rv">Mapping Joseph's day from waking up to reflecting on finished work showed five moments where design can help. Each became a design principle and, later, a feature.</p><ol class="list"><li class="rv"><span>01</span><div><h4>Capture</h4><p>Reduce intention loss: record a task in one gesture, from any device, before the thought disappears.</p></div></li><li class="rv"><span>02</span><div><h4>Simplify</h4><p>Reduce cognitive load: break big tasks into small, concrete steps.</p></div></li><li class="rv"><span>03</span><div><h4>Focus</h4><p>Support sustained attention with a calm, immersive work mode.</p></div></li><li class="rv"><span>04</span><div><h4>Recover</h4><p>Make it easy to resume after interruptions, without judgement.</p></div></li><li class="rv"><span>05</span><div><h4>Reflect</h4><p>Make progress visible and reward it gently to build habits.</p></div></li></ol><p class="rv"><strong>Goal statement —</strong> design a multi-device AI system that helps ADHD users capture tasks, reduce cognitive load, enter focus states, recover from interruptions and maintain long-term attention wellbeing.</p>
+  </div>
+</section><section class="sec">
+  <div class="sec-k rv"><span>04</span><i>Concept</i></div>
+  <div class="sec-b">
+    <h2 class="rv">Phone as the hub, watch as the always-there companion.</h2>
+    <p class="rv">The smartphone handles planning, AI assistance and daily task management. The watch offers real-time sensing, one-tap actions and adaptive reminders — so most interactions never require unlocking the phone at all.</p><div class="flow rv"><span>Thought appears</span><i>→</i><span>Voice capture on watch</span><i>→</i><span>AI breaks it into steps</span><i>→</i><span>Start focus</span><i>→</i><span>Gentle reward</span></div><figure class="fig full rv"><div class="panel dark"><div class="phones"><img src="../assets/flowy/home.webp" alt="Flowy home" class="" loading="lazy" decoding="async"><img src="../assets/flowy/tasks.webp" alt="Today's tasks" class="" loading="lazy" decoding="async"><img src="../assets/flowy/stress.webp" alt="Daily overview" class="" loading="lazy" decoding="async"><img src="../assets/flowy/focus.webp" alt="Focus timer" class="" loading="lazy" decoding="async"></div></div><figcaption>Home, today's tasks, daily overview and the immersive focus timer.</figcaption></figure>
+  </div>
+</section><section class="sec">
+  <div class="sec-k rv"><span>05</span><i>Features</i></div>
+  <div class="sec-b">
+    <h2 class="rv">Five features, each mapped to one moment of friction.</h2>
+    <div class="cards n5"><div class="rv" style="--d:0ms"><b>Capture</b><h4>Multi-device voice input</h4><p>Tap the watch, say the task, done. The AI detects tasks and confirms them for you.</p></div><div class="rv" style="--d:70ms"><b>Simplify</b><h4>AI task breakdown</h4><p>Choose the level of detail — 3, 6 or 10 steps — so starting always feels possible.</p></div><div class="rv" style="--d:140ms"><b>Focus</b><h4>Immersive focus interface</h4><p>One step on screen, a timer, optional music. Extend, pause or finish early without penalties.</p></div><div class="rv" style="--d:210ms"><b>Recover</b><h4>Stress-aware support</h4><p>The wearable notices rising stress and suggests a short reset before continuing.</p></div><div class="rv" style="--d:280ms"><b>Reflect</b><h4>Gentle reward system</h4><p>Badges and a friendly companion celebrate progress instead of punishing missed goals.</p></div></div><div class="fig full"><div class="grid2"><figure class="fig rv" style="margin:0;--d:0ms"><div class="panel ar-4-3"><img src="../assets/flowy/watch.webp" alt="Flowy on the wrist" class="cover-img" loading="lazy" decoding="async"></div><figcaption>Watch: quick capture and focus timer at a glance.</figcaption></figure><figure class="fig rv" style="margin:0;--d:80ms"><div class="panel dark ar-4-3"><div class="phones tight" style="padding-top:8%"><img src="../assets/flowy/breakdown.webp" alt="" class="" loading="lazy" decoding="async"><img src="../assets/flowy/reward.webp" alt="" class="" loading="lazy" decoding="async"></div></div><figcaption>Step-by-step progress and a gentle stress check-in.</figcaption></figure></div></div>
+  </div>
+</section><section class="sec">
+  <div class="sec-k rv"><span>06</span><i>Structure</i></div>
+  <div class="sec-b">
+    <h2 class="rv">A small, predictable information architecture.</h2>
+    <p class="rv">We kept navigation to four areas — <strong>Today, Focus, AI helper and Profile</strong> — and mirrored the most urgent actions on the watch. User flows were designed around two entry points: a sudden thought (capture) and a planned session (start task), both converging on the same focus experience and reward loop.</p><div class="chips rv"><span>Sign-up &amp; pairing</span><span>Today's tasks</span><span>Task capture</span><span>AI breakdown</span><span>Immersive focus</span><span>Stress tracking</span><span>Badges</span><span>History</span><span>AI companion</span></div><p class="rv">The visual system uses a calm deep-blue palette, soft gradients and generous type (Bricolage Grotesque) to lower visual noise.</p><div class="swatches rv"><span style="background:#042E5D;color:#fff">#042E5D</span><span style="background:#67BBFF;color:#042E5D">#67BBFF</span><span style="background:#7FB2E9;color:#042E5D">#7FB2E9</span><span style="background:#CEE2FF;color:#042E5D">#CEE2FF</span><span style="background:#95C7A4;color:#042E5D">#95C7A4</span><span style="background:#C4D161;color:#042E5D">#C4D161</span></div>
+  </div>
+</section><section class="sec">
+  <div class="sec-k rv"><span>07</span><i>Reflection</i></div>
+  <div class="sec-b">
+    <h2 class="rv">What I'd take into a fintech product.</h2>
+    <p class="rv">Designing for attention taught me that every screen spends a little of the user's focus. The best flows here were the ones with <strong>fewer decisions, clear next steps and forgiving recovery</strong> — the same principles that make money tasks feel calm instead of stressful.</p><p class="rv">Next, I'd run a longitudinal diary study to see whether gentle rewards actually build habits over weeks, and A/B test the breakdown levels to find the right default.</p>
+  </div>
+</section>
+  <section class="next rv">
+    <div class="k"><span>Next project</span><a href="../index.html">All works ↗</a></div>
+    <a class="card-link light" href="mico.html">
+      <img class="bg" src="../assets/mico/cover.webp" alt="" loading="lazy" style="object-position:center 55%">
+      <div class="blur"></div>
+      <div class="copy"><img src="../assets/mico/icon.png" alt=""><div><h3>MICO</h3><p>Recipe app + kitchen companion · iOS + IoT</p></div></div>
+    </a>
+  </section>
+</main>
+<footer class="dotfoot">
+  <canvas data-text="Lucia Guan" aria-label="Lucia Guan" role="img"></canvas>
+  <div class="fine"><span>© 2026 Lucia Guan · Milan, Italy</span><span><a href="mailto:sumitanp76@gmail.com">sumitanp76@gmail.com</a></span></div>
+</footer>
+<script src="../js/common.js"></script>
+</body>
+</html>

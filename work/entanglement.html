@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entanglement — Lucia Guan</title>
+<meta name="claude:search" content="A minimal product-design portfolio website with a stacked card deck of case studies, a curved project index, a typewriter intro and a terminal footer with a small Breakout game. Case study pages walk through research, iteration and testing for mobile, wearable, TV, HMI and tangible projects.">
+<meta name="description" content="A podcast series on digital art and a web player where episodes, artworks and transcript move together on one map.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/inter-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body class="case">
+<main class="page cs">
+  <nav class="nav" aria-label="Primary">
+  <a href="../index.html">Lucia Guan</a>
+  <div class="nav-center"><a href="../index.html">Works</a><a href="../about.html">About</a></div>
+  <a href="mailto:sumitanp76@gmail.com">Contact me</a>
+</nav>
+  <header class="cs-head">
+    <div class="cs-title appear"><img src="../assets/entanglement/icon.png" alt=""><h1>Entanglement</h1></div>
+    <p class="cs-lede appear" style="--appear-delay:50ms">A podcast and an interactive website for exploring digital art. <em>Listen, read and navigate one connected map.</em></p>
+    <div class="cs-meta appear" style="--appear-delay:90ms"><div><b>Role</b>Concept, podcast format, website UI &amp; interaction</div><div><b>Timeline</b>Sep – Dec 2025</div><div><b>Team</b>Group work</div><div><b>Context</b>Digital Art, MSc Digital &amp; Interaction Design, PoliMi</div><div><b>Platforms</b>Responsive web (p5.js) · Spotify · Apple Podcasts</div><div><b>Tools</b>Figma, Illustrator, VS Code, p5.js</div></div>
+  </header>
+  <div class="cs-hero appear" style="--appear-delay:160ms"><img src="../assets/entanglement/laptop.webp" alt="Entanglement hero" fetchpriority="high"></div>
+  <div class="tldr"><div class="rv" style="--d:0ms"><b>Brief</b><p>Create a podcast and a brand that help people explore digital art in a more creative, immersive way.</p></div><div class="rv" style="--d:70ms"><b>Concept</b><p>Entanglement: in physics, linked particles keep affecting each other at any distance. We used it to connect human, non-human and quantum art.</p></div><div class="rv" style="--d:140ms"><b>Solution</b><p>Nine episodes in three thematic sections, and a web player where episodes, artworks and transcript move together on a 3D map of the series.</p></div><div class="rv" style="--d:210ms"><b>Focus here</b><p>The website: information architecture, panel system, audio-synced content and the interaction model.</p></div></div>
+  <section class="sec">
+  <div class="sec-k rv"><span>01</span><i>Concept</i></div>
+  <div class="sec-b">
+    <h2 class="rv">One series, three territories, everything connected.</h2>
+    <p class="rv">We wanted a podcast that does more than talk about art. Each episode moves between two territories, and the brand visualises these links: <strong>pixel lettering, glowing dots and figures rendered in three signal colours</strong>, one per section.</p><p class="rv">The audience: digital natives, design and art students, curators and creative coders interested in post-internet art and the philosophy of technology.</p><div class="secs rv"><div style="--c:#3ce3a6"><img src="../assets/entanglement/f-identities.webp" alt="" loading="lazy"><h4>Encoded identities</h4><p>Digital media redefine the way we see and narrate human cultures.</p></div><div style="--c:#5b8cff"><img src="../assets/entanglement/f-nonhuman.webp" alt="" loading="lazy"><h4>Non-human art</h4><p>Non-anthropocentric artworks that investigate natural systems and their intersection with technology.</p></div><div style="--c:#f1a3f0"><img src="../assets/entanglement/f-quantum.webp" alt="" loading="lazy"><h4>Quantum art</h4><p>Practices that embody indeterminacy, algorithms and computation, blurring human and non-human realities.</p></div></div>
+  </div>
+</section><section class="sec">
+  <div class="sec-k rv"><span>02</span><i>Structure</i></div>
+  <div class="sec-b">
+    <h2 class="rv">Nine episodes, each a bridge between two sections.</h2>
+    <p class="rv">Six core episodes of 20–25 minutes walk from human to quantum, each pairing two sections. Three longer specials (30–40 minutes) are interviews with Olia Lialina, Domenico Quaranta and Paula Gaetano Adi. A single host narrates, with interviews woven in where an artist's voice adds insight.</p><div class="eps rv"><div><span>01</span><i>Human — Human</i><h4>Mirrors &amp; masks</h4><em>20–25 min</em><b class="dots"><s style=background:#3ce3a6></s><s style=background:#3ce3a6></s></b></div><div><span>02</span><i>Human — Non-human</i><h4>The empathy engine</h4><em>20–25 min</em><b class="dots"><s style=background:#3ce3a6></s><s style=background:#5b8cff></s></b></div><div><span>03</span><i>Non-human — Non-human</i><h4>Nature as source code</h4><em>20–25 min</em><b class="dots"><s style=background:#5b8cff></s><s style=background:#5b8cff></s></b></div><div><span>04</span><i>Non-human — Quantum</i><h4>Matter thinking</h4><em>20–25 min</em><b class="dots"><s style=background:#5b8cff></s><s style=background:#f1a3f0></s></b></div><div><span>05</span><i>Quantum — Quantum</i><h4>Ghosts in the algorithm</h4><em>20–25 min</em><b class="dots"><s style=background:#f1a3f0></s><s style=background:#f1a3f0></s></b></div><div><span>06</span><i>Quantum — Human</i><h4>The observer effect</h4><em>20–25 min</em><b class="dots"><s style=background:#f1a3f0></s><s style=background:#3ce3a6></s></b></div><div><span>07</span><i>Special · interview</i><h4>Archeology of the user</h4><em>with Olia Lialina</em><b class="dots"><s style=background:#f1a3f0></s><s style=background:#3ce3a6></s></b></div><div><span>08</span><i>Special · interview</i><h4>Curating the invisible</h4><em>with Domenico Quaranta</em><b class="dots"><s style=background:#3ce3a6></s><s style=background:#3ce3a6></s></b></div><div><span>09</span><i>Special · interview</i><h4>The collaborative earth</h4><em>with Paula Gaetano Adi</em><b class="dots"><s style=background:#3ce3a6></s><s style=background:#5b8cff></s></b></div></div>
+  </div>
+</section><section class="sec">
+  <div class="sec-k rv"><span>03</span><i>Website</i></div>
+  <div class="sec-b">
+    <h2 class="rv">A listening interface, not a list of links.</h2>
+    <p class="rv">Podcast sites usually stop at a play button. Ours turns each episode into a space to explore: <strong>the series is a 3D cloud of dots you can drag and rotate</strong>. Artworks discussed in the episode light up as the audio reaches them.</p><p class="rv">The layout is a small window system: episodes on the left, the artwork in focus, the live transcript on the right and a persistent player at the bottom. Every panel can be collapsed, so the map can take over.</p><figure class="fig full rv"><div class="panel grey"><img src="../assets/entanglement/site.webp" alt="Entanglement website" class="" loading="lazy" decoding="async"></div><figcaption>The web player: episodes, map, artwork, transcript and audio in one view.</figcaption></figure><div class="fig full"><div class="grid3"><figure class="fig rv" style="margin:0;--d:0ms"><div class="panel grey pad ar-3-4"><img src="../assets/entanglement/ui-episodes.webp" alt="Episode list" class="" loading="lazy" decoding="async"></div><figcaption>Episode list: number, sections and title, with colour-coded dots.</figcaption></figure><figure class="fig rv" style="margin:0;--d:80ms"><div class="panel grey pad ar-3-4"><img src="../assets/entanglement/ui-artwork.webp" alt="Artwork window" class="" loading="lazy" decoding="async"></div><figcaption>Artwork window: updates when the narration mentions a new work.</figcaption></figure><figure class="fig rv" style="margin:0;--d:160ms"><div class="panel grey pad ar-3-4"><img src="../assets/entanglement/ui-transcript.webp" alt="Transcript panel" class="" loading="lazy" decoding="async"></div><figcaption>Transcript: read along, or skim before listening.</figcaption></figure></div></div><figure class="fig full rv"><div class="panel grey slim"><img src="../assets/entanglement/ui-player.webp" alt="Audio player" class="" loading="lazy" decoding="async"></div><figcaption>Player: episode tag, play/pause, time and a scrubber marked with chapter points.</figcaption></figure>
+  </div>
+</section><section class="sec">
+  <div class="sec-k rv"><span>04</span><i>Interaction</i></div>
+  <div class="sec-b">
+    <h2 class="rv">Audio is the timeline, everything else follows.</h2>
+    <div class="cards n4"><div class="rv" style="--d:0ms"><b>01</b><h4>Timestamp-driven content</h4><p>Each artwork and section change is tied to a timestamp, so the map, the artwork window and the transcript stay in sync with what you hear.</p></div><div class="rv" style="--d:70ms"><b>02</b><h4>Direct manipulation</h4><p>Drag to rotate the dot cloud, scroll to zoom, hover a dot for details. Exploring feels physical, not like browsing a menu.</p></div><div class="rv" style="--d:140ms"><b>03</b><h4>Collapsible panels</h4><p>Panels minimise to their title bar, so people choose between reading, looking and just listening.</p></div><div class="rv" style="--d:210ms"><b>04</b><h4>Works on mobile</h4><p>On small screens, panels re-stack and touch gestures replace hover, so the same map can be explored on a phone.</p></div></div><div class="fig full"><div class="grid2"><figure class="fig rv" style="margin:0;--d:0ms"><div class="panel grey pad ar-4-3"><img src="../assets/entanglement/ui-mesh.webp" alt="Dot cloud" class="" loading="lazy" decoding="async"></div><figcaption>The map: dots glow as the narration moves through the series.</figcaption></figure><figure class="fig rv" style="margin:0;--d:80ms"><div class="panel ar-4-3"><img src="../assets/entanglement/poster.webp" alt="Event poster" class="cover-img" loading="lazy" decoding="async"></div><figcaption>The identity extended to print, for a live-coding event.</figcaption></figure></div></div>
+  </div>
+</section><section class="sec">
+  <div class="sec-k rv"><span>05</span><i>Reflection</i></div>
+  <div class="sec-b">
+    <h2 class="rv">What a podcast taught me about interface design.</h2>
+    <p class="rv">Designing around audio meant the interface had to <strong>support attention instead of competing for it</strong>. The best decisions were about restraint: one accent colour per section, panels that disappear when not needed, and a single timeline that drives everything.</p><p class="rv">Next, I'd test how people move between listening and reading, and simplify the first-time experience: right now the map is beautiful but needs a short onboarding.</p>
+  </div>
+</section>
+  <section class="next rv">
+    <div class="k"><span>Next project</span><a href="../index.html">All works ↗</a></div>
+    <a class="card-link dark" href="anescape.html">
+      <img class="bg" src="../assets/anescape/cover.webp" alt="" loading="lazy" style="object-position:center 55%">
+      <div class="blur"></div>
+      <div class="copy"><img src="../assets/anescape/icon.png" alt=""><div><h3>AnEscape</h3><p>Kids wearable + game + apps · Wearable</p></div></div>
+    </a>
+  </section>
+</main>
+<footer class="dotfoot">
+  <canvas data-text="Lucia Guan" aria-label="Lucia Guan" role="img"></canvas>
+  <div class="fine"><span>© 2026 Lucia Guan · Milan, Italy</span><span><a href="mailto:sumitanp76@gmail.com">sumitanp76@gmail.com</a></span></div>
+</footer>
+<script src="../js/common.js"></script>
+</body>
+</html>
