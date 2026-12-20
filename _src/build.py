@@ -19,7 +19,7 @@ ICONS = {
 
 
 def head(title, desc, rel="", extra="", og="assets/og.jpg", path=""):
-    SITE = "https://luciaaag.github.io/"
+    SITE = "https://luciaguan.com/"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
