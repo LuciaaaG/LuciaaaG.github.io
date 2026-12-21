@@ -139,40 +139,43 @@ def build_home():
   </section>
 
   <section class="how" aria-label="How I work">
-    <div class="hw-head rv"><h2>How I work</h2><p>A product design process I adapt to the problem, from the first interview to the shipped release.</p></div>
-    <ol class="hw-steps">
-      <li class="hw-row rv">
-        <span class="hw-n">01</span>
-        <div class="hw-main"><p class="hw-k">Understand</p><h3>Research before screens</h3><p>I start with the people, not the interface. Surveys and interviews give me scale; field visits show what people actually do, which is rarely what they say.</p></div>
-        <div class="hw-side"><ul class="hw-tags"><li>Surveys</li><li>Interviews</li><li>Field observation</li><li>Stakeholder maps</li></ul><p class="hw-proof"><b>In practice</b>87 survey responses for OICO; a field study in a rehab hospital in Changsha for StepWise.</p></div>
-      </li>
-      <li class="hw-row rv">
-        <span class="hw-n">02</span>
-        <div class="hw-main"><p class="hw-k">Define</p><h3>Frame the problem, agree on what success looks like</h3><p>I turn findings into problem statements, journeys and an information architecture the team can argue with. I also pick the measures up front, so we know what “better” means before we design.</p></div>
-        <div class="hw-side"><ul class="hw-tags"><li>Problem statements</li><li>Journey maps</li><li>Service blueprints</li><li>Card sorting</li><li>Tree testing</li></ul><p class="hw-proof"><b>In practice</b>OICO's IA came from open card sorting and unmoderated tree testing, not from opinion.</p></div>
-      </li>
-      <li class="hw-row rv">
-        <span class="hw-n">03</span>
-        <div class="hw-main"><p class="hw-k">Prototype</p><h3>Match the fidelity to the question</h3><p>Paper for flows, Figma and ProtoPie for interaction, Arduino when the product has a body. The goal is to learn the next thing quickly, not to polish early.</p></div>
-        <div class="hw-side"><ul class="hw-tags"><li>Paper</li><li>Figma</li><li>ProtoPie</li><li>Arduino</li><li>3D printing</li></ul><p class="hw-proof"><b>In practice</b>For MICO, every device state had a trigger, a screen, an LED pattern and a sound, specified like UI components.</p></div>
-      </li>
-      <li class="hw-row rv">
-        <span class="hw-n">04</span>
-        <div class="hw-main"><p class="hw-k">Test &amp; iterate</p><h3>Let evidence decide</h3><p>I test each round with real users and standard measures, compare against the previous round, and change what the data points to.</p></div>
-        <div class="hw-side"><ul class="hw-tags"><li>Usability tests</li><li>A/B tests</li><li>SEQ</li><li>UEQ</li><li>SUS</li><li>PREMO</li></ul><p class="hw-proof"><b>In practice</b>OICO went through five tested phases; final tests improved task ease and UEQ efficiency, dependability and perspicuity.</p></div>
-      </li>
-      <li class="hw-row rv">
-        <span class="hw-n">05</span>
-        <div class="hw-main"><p class="hw-k">Ship &amp; systematise</p><h3>Make the simple version real</h3><p>Fewer steps, clearer choices, one visual language. I document components and states so the design survives handoff and scales past the first release.</p></div>
-        <div class="hw-side"><ul class="hw-tags"><li>Design systems</li><li>Specs &amp; handoff</li><li>Edge states</li><li>Brand consistency</li></ul><p class="hw-proof"><b>In practice</b>The Twinkly Prime app work and NOI Creative's new website are live.</p></div>
-      </li>
-    </ol>
+    <div class="hw-head rv"><h2>How I work</h2><p>Five steps I adapt to each problem. Every step is backed by real project work. Click a card to see it.</p></div>
+    <div class="hw-flow">
+      <div class="hw-track rv" aria-hidden="true"><ol><li><b>01</b><span>Understand</span></li><li><b>02</b><span>Define</span></li><li><b>03</b><span>Prototype</span></li><li><b>04</b><span>Test</span></li><li><b>05</b><span>Ship</span></li></ol><div class="hw-loop"><span>repeat until it works</span></div></div>
+      <ol class="hw-steps">
+      <li class="rv" style="--d:0ms"><a class="hw-card" href="work/stepwise.html">
+        <figure><img src="assets/stepwise/hospital.webp" alt="" loading="lazy" decoding="async" style="object-position:center"><figcaption>StepWise · field study in a rehab hospital <i>↗</i></figcaption></figure>
+        <h3>Research before screens</h3><p>Talk to people, then watch what they actually do.</p>
+        <ul class="hw-tags"><li>Surveys</li><li>Interviews</li><li>Field visits</li></ul>
+      </a></li>
+      <li class="rv" style="--d:60ms"><a class="hw-card" href="work/stepwise.html">
+        <figure><img src="assets/stepwise/blueprint.webp" alt="" loading="lazy" decoding="async" style="object-position:left center"><figcaption>StepWise · service blueprint <i>↗</i></figcaption></figure>
+        <h3>Frame the problem</h3><p>Turn findings into journeys, blueprints and a clear IA.</p>
+        <ul class="hw-tags"><li>Journey maps</li><li>Blueprints</li><li>Card sorting</li></ul>
+      </a></li>
+      <li class="rv" style="--d:120ms"><a class="hw-card" href="work/mico.html">
+        <figure><img src="assets/mico/p-wiring.webp" alt="" loading="lazy" decoding="async" style="object-position:center 40%"><figcaption>MICO · wiring the prototype <i>↗</i></figcaption></figure>
+        <h3>Fidelity fits the question</h3><p>Paper, Figma, ProtoPie, or Arduino when it has a body.</p>
+        <ul class="hw-tags"><li>Figma</li><li>ProtoPie</li><li>Arduino</li></ul>
+      </a></li>
+      <li class="rv" style="--d:180ms"><a class="hw-card" href="work/oico.html">
+        <figure><img src="assets/oico/db-metrics.webp" alt="" loading="lazy" decoding="async" style="object-position:30% center"><figcaption>OICO · PREMO and SEQ results <i>↗</i></figcaption></figure>
+        <h3>Let evidence decide</h3><p>Real users, standard measures, compare every round.</p>
+        <ul class="hw-tags"><li>Usability</li><li>A/B</li><li>SEQ · UEQ · SUS</li></ul>
+      </a></li>
+      <li class="rv" style="--d:240ms"><a class="hw-card" href="work/twinkly.html">
+        <figure><img src="assets/twinkly/prime-wall.webp" alt="" loading="lazy" decoding="async" style="object-position:center"><figcaption>Twinkly · live app screens <i>↗</i></figcaption></figure>
+        <h3>Make it real</h3><p>One visual language, documented states, clean handoff.</p>
+        <ul class="hw-tags"><li>Design systems</li><li>Specs</li><li>Handoff</li></ul>
+      </a></li>
+      </ol>
+    </div>
     <h2 class="hw-sub rv">Working with people</h2>
-    <ul class="hw-people">
-      <li class="rv" style="--d:0ms"><h3>Run the process</h3><p>Most of my projects are team projects of three to five designers across research, interaction and prototyping. I plan around test checkpoints, so each phase ends with evidence the next one can build on.</p></li>
-      <li class="rv" style="--d:70ms"><h3>Let data settle debates</h3><p>Shared metrics like SEQ and UEQ turn taste arguments into decisions. On OICO they made design discussions faster and kinder.</p></li>
-      <li class="rv" style="--d:140ms"><h3>Facilitate</h3><p>As a teaching assistant at POLI.design I reviewed student work and ran feedback sessions. In projects I've run role-play and co-design workshops, and co-designed with clinicians at IRCCS Eugenio Medea.</p></li>
-      <li class="rv" style="--d:210ms"><h3>Work across functions</h3><p>At NOI Creative I design for a real client, Twinkly, alongside people who build and ship. I've also worked in an interdisciplinary team with Panasonic and across Chinese, Italian and English-speaking teams.</p></li>
+    <ul class="hw-stats">
+      <li class="rv" style="--d:0ms"><b>3–5</b><span>designers per project team</span><p>Research, interaction and prototyping, shared and planned together.</p></li>
+      <li class="rv" style="--d:60ms"><b>5</b><span>tested rounds on OICO</span><p>SEQ and UEQ scores turned taste debates into decisions.</p></li>
+      <li class="rv" style="--d:120ms"><b>2</b><span>workshops with outside partners</span><p>With clinicians at IRCCS Eugenio Medea, and with Panasonic.</p></li>
+      <li class="rv" style="--d:180ms"><b>3</b><span>working languages</span><p>Italian, Mandarin and English, across Italian and Chinese teams.</p></li>
     </ul>
   </section>
 
