@@ -623,7 +623,10 @@ body { background: var(--bg); }
 }
 @media (max-width: 900px) {
   .deckwrap { display: block; height: auto; min-height: 0; padding: 2.5rem 1.25rem 0; }
-  .ix { display: none; }
+  .ix { display: block; margin-bottom: 1.5rem; }
+  .ix ol, .ix-count, .ix-hint { display: none; }
+  .ix-f.chips { max-width: none; flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.25rem; padding: 0 1.25rem; width: calc(100% + 2.5rem); scrollbar-width: none; }
+  .ix-f.chips::-webkit-scrollbar { display: none; }
   .deck { --w: calc((100 * var(--vw) - 2.5rem) / .836); margin-top: 0; aspect-ratio: auto; height: auto; aspect-ratio: 4 / 5; width: 100%; }
   .card .copy { padding: 22px; } .card .copy-in { width: 100%; }
   .card .head img { width: 34px; height: 34px; border-radius: 8px; }
@@ -634,3 +637,11 @@ body { background: var(--bg); }
   .ring-stage { height: 30rem; margin: 3rem 0 -3rem; }
   .ring figure { width: 10rem; height: 7rem; left: -5rem; top: -3.5rem; }
 }
+
+/* filters on top of the project index */
+.ix-f { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 1.75rem; }
+@media (min-width: 901px) { .ix-f { max-width: 13.5rem; } }
+.ix-f .chip { font-size: .6875rem; padding: .28rem .55rem; }
+.ix-f .chip i { font-size: .5625rem; }
+.ix-count i { font-style: normal; }
+.ix li[hidden], .dots button[hidden] { display: none; }

@@ -107,20 +107,6 @@
   };
   $$('.copy-mail').forEach((b) => b.addEventListener('click', copyMail));
 
-  // platform filters
-  const chips = $$('.chip'), cards = $$('.w-card');
-  chips.forEach((c) => c.addEventListener('click', () => {
-    const f = c.dataset.f;
-    chips.forEach((x) => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
-    let n = 0;
-    cards.forEach((card) => {
-      const show = f === 'all' || card.dataset.cats.split(' ').includes(f);
-      card.classList.toggle('hide', !show);
-      card.classList.remove('enter');
-      if (show && !reduce) { void card.offsetWidth; card.style.setProperty('--n', n++); card.classList.add('enter'); }
-    });
-  }));
-
   // cursor-following pill on project covers
   $$('.w-media').forEach((m) => {
     const pill = $('.w-pill', m); if (!pill) return;
@@ -135,7 +121,7 @@
   const rel = S.rel || '';
   const items = [
     ...S.projects.map((p) => ({ g: 'Projects', t: p.name, d: p.kind, icon: rel + 'assets/' + p.key + '/icon.png', go: rel + p.href })),
-    { g: 'Pages', t: 'Work', d: 'All projects', ic: '◫', go: rel + 'index.html#work' },
+    { g: 'Pages', t: 'Work', d: 'All projects', ic: '◫', go: rel + 'index.html' },
     { g: 'Pages', t: 'About', d: 'Experience and education', ic: '☺', go: rel + 'about.html' },
     { g: 'Pages', t: 'Resume', d: 'Printable CV', ic: '≡', go: rel + 'resume.html' },
     { g: 'Actions', t: 'Copy email', d: S.email, ic: '@', run: copyMail },

@@ -1,18 +1,24 @@
 /* Home: stacked card deck driven by wheel, keys and swipe, with a straight
-   project index on the left. Once the last card is reached, the page
+   project index on the left and platform filters above it. Filters narrow
+   both the index and the deck. Once the last card is reached, the page
    scrolls on normally to the rest of the home page. */
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const wraps = $$('.card-wrap');
-  const n = wraps.length;
-  if (!n) return;
+  if (!wraps.length) return;
   const items = $$('.ix li');
   const dots = $$('.dots button');
-  const count = $('.ix-count b');
+  const chips = $$('.ix-f .chip');
+  const count = $('.ix-count b'), total = $('.ix-count i');
   const deckwrap = $('.deckwrap');
-  let active = 0;
-  try { const s = +sessionStorage.getItem('deck-active'); if (s >= 0 && s < n) active = s; } catch (e) {}
+
+  let vis = wraps.map((_, i) => i);   // card indices in the current filter
+  let active = 0;                      // position inside vis
+  try {
+    const s = +sessionStorage.getItem('deck-card');
+    if (s >= 0 && s < wraps.length) active = s;
+  } catch (e) {}
 
   const STATES = {
     exit: { t: 'translateY(-6%) scale(1.035)', o: 0, z: 50, dim: 0 },
@@ -21,8 +27,9 @@
     2: { t: 'translateY(9.3%) scale(.78)', o: 1, z: 20, dim: .32 },
     back: { t: 'translateY(12%) scale(.7)', o: 0, z: 10, dim: .5 },
   };
-  const relOf = (i) => (i - active + n) % n;
-  const stateFor = (r) => (r === 0 ? STATES[0] : r === 1 ? STATES[1] : r === 2 ? STATES[2] : STATES.back);
+  const m = () => vis.length;
+  const relOf = (i) => { const p = vis.indexOf(i); return p < 0 ? -1 : (p - active + m()) % m(); };
+  const stateFor = (r) => (r === 0 ? STATES[0] : r === 1 && m() > 1 ? STATES[1] : r === 2 && m() > 2 ? STATES[2] : STATES.back);
   function apply(el, st, instant) {
     if (instant) el.style.transition = 'none';
     el.style.transform = st.t; el.style.opacity = st.o; el.style.zIndex = st.z;
@@ -30,63 +37,95 @@
     if (instant) { el.offsetHeight; el.style.transition = ''; }
   }
 
-  function renderIndex() {
+  function render() {
+    const cur = vis[active];
     items.forEach((li, i) => {
-      const d = Math.abs(i - active);
+      const p = vis.indexOf(i);
+      li.hidden = p < 0;
+      if (p >= 0) $('.ix-n', li).textContent = String(p + 1).padStart(2, '0');
+      const d = p < 0 ? 99 : Math.abs(p - active);
       li.classList.toggle('on', d === 0);
       li.classList.toggle('near', d === 1);
       const b = $('button', li); if (d === 0) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
-    dots.forEach((d, i) => d.classList.toggle('on', i === active));
+    dots.forEach((d, i) => { d.hidden = !vis.includes(i); d.classList.toggle('on', i === cur); });
     if (count) count.textContent = String(active + 1).padStart(2, '0');
+    if (total) total.textContent = String(m()).padStart(2, '0');
+    wraps.forEach((el, i) => {
+      const front = i === cur;
+      el.classList.toggle('is-front', front);
+      el.setAttribute('aria-hidden', front ? 'false' : 'true');
+      el.style.pointerEvents = vis.includes(i) ? '' : 'none';
+    });
+    try { sessionStorage.setItem('deck-card', cur); } catch (e) {}
   }
 
   let animLock = 0;
   function go(to, dir) {
+    const n = m(); if (n < 2) return;
     to = (to + n) % n; if (to === active) return;
     const prev = active;
     if (dir == null) dir = to > prev ? 1 : -1;
     if (dir > 0) {
-      for (let k = 0; k < n; k++) {
-        const r = (k - prev + n) % n, steps = (to - prev + n) % n;
+      const steps = (to - prev + n) % n;
+      vis.forEach((k, p) => {
+        const r = (p - prev + n) % n;
         if (r < steps) {
           const el = wraps[k]; apply(el, STATES.exit);
-          setTimeout(() => { if (relOf(k) >= 3) apply(el, STATES.back, true); }, 720);
+          setTimeout(() => { const rr = relOf(k); if (rr < 0 || rr >= 3) apply(el, STATES.back, true); }, 720);
         }
-      }
+      });
       active = to;
-      wraps.forEach((el, i) => { const r = relOf(i); if (r <= 2) apply(el, stateFor(r)); });
+      vis.forEach((k) => { const r = relOf(k); if (r <= 2) apply(wraps[k], stateFor(r)); });
     } else {
       active = to;
-      wraps.forEach((el, i) => {
-        const r = relOf(i), oldR = (i - prev + n) % n;
-        if (oldR >= 3 && r === 0) apply(el, STATES.exit, true);
-        else if (oldR >= 3 && r <= 2) apply(el, STATES.back, true);
-        apply(el, stateFor(r));
+      vis.forEach((k, p) => {
+        const r = relOf(k), oldR = (p - prev + n) % n;
+        if (oldR >= 3 && r === 0) apply(wraps[k], STATES.exit, true);
+        else if (oldR >= 3 && r <= 2) apply(wraps[k], STATES.back, true);
+        apply(wraps[k], stateFor(r));
       });
     }
-    wraps.forEach((el, i) => { el.classList.toggle('is-front', i === active); el.setAttribute('aria-hidden', i === active ? 'false' : 'true'); });
-    renderIndex();
-    try { sessionStorage.setItem('deck-active', active); } catch (e) {}
+    render();
     animLock = performance.now();
   }
 
-  wraps.forEach((el, i) => { apply(el, stateFor(relOf(i)), true); el.classList.toggle('is-front', i === active); });
-  renderIndex();
-  wraps.forEach((el, i) => $('.card', el).addEventListener('click', () => { if (i === active) window.__go(el.dataset.href); else go(i); }));
-  items.forEach((li, i) => $('button', li).addEventListener('click', () => go(i)));
-  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  function layout(instant) {
+    wraps.forEach((el, i) => { const r = relOf(i); apply(el, r < 0 ? STATES.back : stateFor(r), instant); });
+    render();
+  }
+
+  // initial: active holds a card index from storage; convert to position
+  active = Math.max(0, vis.indexOf(active));
+  layout(true);
+
+  // filters
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const f = c.dataset.f;
+    chips.forEach((x) => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    const cur = vis[active];
+    vis = wraps.map((_, i) => i).filter((i) => f === 'all' || wraps[i].dataset.cats.split(' ').includes(f));
+    active = Math.max(0, vis.indexOf(cur));
+    layout(false);
+    animLock = performance.now();
+  }));
+
+  wraps.forEach((el, i) => $('.card', el).addEventListener('click', () => {
+    const p = vis.indexOf(i); if (p < 0) return;
+    if (p === active) window.__go(el.dataset.href); else go(p);
+  }));
+  items.forEach((li, i) => $('button', li).addEventListener('click', () => { const p = vis.indexOf(i); if (p >= 0) go(p); }));
+  dots.forEach((d, i) => d.addEventListener('click', () => { const p = vis.indexOf(i); if (p >= 0) go(p); }));
 
   // the deck owns the wheel while the page sits at the top
-  const atTop = () => deckwrap.getBoundingClientRect().top >= -2;
   let acc = 0, lastWheel = 0;
   addEventListener('wheel', (e) => {
-    if (!atTop() || scrollY > 2) return;
+    if (scrollY > 2 || deckwrap.getBoundingClientRect().top < -2) return;
     if (document.querySelector('.kbar.on')) return;
     const now = performance.now();
     const dy = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     const gap = now - lastWheel; lastWheel = now;
-    if (dy > 0 && active === n - 1) return;   // last card: let the page scroll on
+    if (dy > 0 && active === m() - 1) return;   // last card: let the page scroll on
     if (dy < 0 && active === 0) return;
     e.preventDefault();
     if (now - animLock < 750) { acc = 0; return; }
@@ -97,9 +136,9 @@
 
   addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea') || document.querySelector('.kbar.on') || scrollY > 2) return;
-    if (e.key === 'ArrowRight' || (e.key === 'ArrowDown' && active < n - 1)) { e.preventDefault(); go(active + 1, 1); }
+    if (e.key === 'ArrowRight' || (e.key === 'ArrowDown' && active < m() - 1)) { e.preventDefault(); go(active + 1, 1); }
     else if (e.key === 'ArrowLeft' || (e.key === 'ArrowUp' && active > 0)) { e.preventDefault(); go(active - 1, -1); }
-    else if (e.key === 'Enter' && e.target === document.body) window.__go(wraps[active].dataset.href);
+    else if (e.key === 'Enter' && e.target === document.body) window.__go(wraps[vis[active]].dataset.href);
   });
 
   let tx = 0, ty = 0;
