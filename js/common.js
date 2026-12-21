@@ -13,6 +13,21 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 
+  // page transitions (soft veil)
+  const veil = document.createElement('div'); veil.className = 'veil'; document.body.appendChild(veil);
+  addEventListener('pageshow', () => veil.classList.remove('on'));
+  const goTo = (href) => { if (reduce) { location.href = href; return; } veil.classList.add('on'); setTimeout(() => { location.href = href; }, 320); };
+  window.__go = goTo;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
+    const href = a.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || /^https?:/.test(href)) return;
+    const u = new URL(href, location.href);
+    if (u.pathname === location.pathname && u.hash) return;
+    e.preventDefault(); goTo(href);
+  });
+
   // hero parallax / settle
   const hero = document.querySelector('.cs-hero img');
   if (hero && !reduce) {
@@ -139,7 +154,7 @@
     ul.innerHTML = h || '<li class="g">No results</li>';
   };
   const closeK = () => { if (!kb || kb.hidden) return; kb.classList.remove('on'); setTimeout(() => { kb.hidden = true; }, 180); };
-  const run = (i) => { if (!i) return; closeK(); if (i.run) i.run(); else location.href = i.go; };
+  const run = (i) => { if (!i) return; closeK(); if (i.run) i.run(); else if (window.__go) window.__go(i.go); else location.href = i.go; };
   const openK = () => {
     if (!kb) {
       kb = document.createElement('div'); kb.className = 'kbar'; kb.hidden = true;
