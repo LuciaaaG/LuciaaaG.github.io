@@ -139,36 +139,24 @@ def build_home():
   </section>
 
   <section class="how" aria-label="How I work">
-    <div class="hw-head rv"><h2>How I work</h2><p>Five steps I adapt to each problem. Every step is backed by real project work. Click a card to see it.</p></div>
-    <div class="hw-flow">
-      <div class="hw-track rv" aria-hidden="true"><ol><li><b>01</b><span>Understand</span></li><li><b>02</b><span>Define</span></li><li><b>03</b><span>Prototype</span></li><li><b>04</b><span>Test</span></li><li><b>05</b><span>Ship</span></li></ol><div class="hw-loop"><span>repeat until it works</span></div></div>
-      <ol class="hw-steps">
-      <li class="rv" style="--d:0ms"><a class="hw-card" href="work/stepwise.html">
-        <figure><img src="assets/stepwise/hospital.webp" alt="" loading="lazy" decoding="async" style="object-position:center"><figcaption>StepWise · field study in a rehab hospital <i>↗</i></figcaption></figure>
-        <h3>Research before screens</h3><p>Talk to people, then watch what they actually do.</p>
-        <ul class="hw-tags"><li>Surveys</li><li>Interviews</li><li>Field visits</li></ul>
-      </a></li>
-      <li class="rv" style="--d:60ms"><a class="hw-card" href="work/stepwise.html">
-        <figure><img src="assets/stepwise/blueprint.webp" alt="" loading="lazy" decoding="async" style="object-position:left center"><figcaption>StepWise · service blueprint <i>↗</i></figcaption></figure>
-        <h3>Frame the problem</h3><p>Turn findings into journeys, blueprints and a clear IA.</p>
-        <ul class="hw-tags"><li>Journey maps</li><li>Blueprints</li><li>Card sorting</li></ul>
-      </a></li>
-      <li class="rv" style="--d:120ms"><a class="hw-card" href="work/mico.html">
-        <figure><img src="assets/mico/p-wiring.webp" alt="" loading="lazy" decoding="async" style="object-position:center 40%"><figcaption>MICO · wiring the prototype <i>↗</i></figcaption></figure>
-        <h3>Fidelity fits the question</h3><p>Paper, Figma, ProtoPie, or Arduino when it has a body.</p>
-        <ul class="hw-tags"><li>Figma</li><li>ProtoPie</li><li>Arduino</li></ul>
-      </a></li>
-      <li class="rv" style="--d:180ms"><a class="hw-card" href="work/oico.html">
-        <figure><img src="assets/oico/db-metrics.webp" alt="" loading="lazy" decoding="async" style="object-position:30% center"><figcaption>OICO · PREMO and SEQ results <i>↗</i></figcaption></figure>
-        <h3>Let evidence decide</h3><p>Real users, standard measures, compare every round.</p>
-        <ul class="hw-tags"><li>Usability</li><li>A/B</li><li>SEQ · UEQ · SUS</li></ul>
-      </a></li>
-      <li class="rv" style="--d:240ms"><a class="hw-card" href="work/twinkly.html">
-        <figure><img src="assets/twinkly/prime-wall.webp" alt="" loading="lazy" decoding="async" style="object-position:center"><figcaption>Twinkly · live app screens <i>↗</i></figcaption></figure>
-        <h3>Make it real</h3><p>One visual language, documented states, clean handoff.</p>
-        <ul class="hw-tags"><li>Design systems</li><li>Specs</li><li>Handoff</li></ul>
-      </a></li>
-      </ol>
+    <div class="hw-head rv"><h2>How I work</h2><p>A double diamond I adapt to each problem: open up, narrow down, then do it again for the solution.</p></div>
+    <p class="dd-hint">Swipe to follow the process →</p>
+    <div class="dd-scroll">
+      <div class="dd rv">
+        <svg class="dd-svg" viewBox="0 0 1000 340" preserveAspectRatio="none" aria-hidden="true">
+          <path class="dd-a" d="M0 150 L250 12 L500 150 L250 288 Z"/>
+          <path class="dd-b" d="M500 150 L750 12 L1000 150 L750 288 Z"/>
+          <path class="dd-mid" d="M250 12 V288 M750 12 V288"/>
+          <path class="dd-loop" d="M985 168 C 960 336, 540 336, 515 168"/>
+          <path class="dd-arrow" d="M507 180 L515 166 L527 178"/>
+        </svg>
+        <div class="dd-cols"><div class="dd-c dd-out"><ul><li>Surveys</li><li>Interviews</li><li>Field visits</li><li>Stakeholder maps</li></ul></div><div class="dd-c dd-in"><ul><li>Journeys</li><li>Blueprints</li><li>Card sorting</li><li>Tree testing</li></ul></div><div class="dd-c dd-out"><ul><li>Paper</li><li>Figma</li><li>ProtoPie</li><li>Arduino</li></ul></div><div class="dd-c dd-in"><ul><li>Usability</li><li>A/B</li><li>SEQ · UEQ</li><li>SUS · PREMO</li></ul></div><div class="dd-c dd-end"><ul><li>Design system</li><li>Specs</li><li>Handoff</li></ul></div></div>
+        <span class="dd-pt dd-p1"><i></i>Problem</span>
+        <span class="dd-pt dd-p2"><i></i>Solution</span>
+        <span class="dd-ship">Live ↗</span>
+        <span class="dd-rep">repeat until it works · 5 rounds on OICO</span>
+      </div>
+      <ol class="dd-labels"><li class="rv" style="--d:0ms"><b>01</b><h3>Understand</h3><p>Go wide. Talk to people, then watch what they actually do.</p></li><li class="rv" style="--d:60ms"><b>02</b><h3>Define</h3><p>Narrow down to one problem worth solving, and how we'll measure it.</p></li><li class="rv" style="--d:120ms"><b>03</b><h3>Prototype</h3><p>Go wide again. Fidelity matches the question.</p></li><li class="rv" style="--d:180ms"><b>04</b><h3>Test</h3><p>Real users and standard measures decide what stays.</p></li><li class="rv" style="--d:240ms"><b>05</b><h3>Ship</h3><p>One visual language, documented states, clean handoff.</p></li></ol>
     </div>
     <h2 class="hw-sub rv">Working with people</h2>
     <ul class="hw-stats">
