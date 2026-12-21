@@ -538,6 +538,7 @@ img.mult { mix-blend-mode: multiply; }
 .screens.n4 img { width: 20%; }
 .screens.n3 img { width: 25%; }
 .panel.dark .screens img { box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 50px rgba(0,0,0,.5); border-radius: 1.4rem; }
+.screens img.mock, .panel.dark .screens img.mock { box-shadow: none; border-radius: 0; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); }
 .panel.dark.pad img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; border-radius: 1rem; }
 @media (max-width: 900px) { .screens.n4 img { width: 44%; } .screens.n4 { flex-wrap: wrap; row-gap: 1rem; } }
 

@@ -522,9 +522,9 @@ CASES["anescape"] = dict(
 
 
 # =====================================================================  TWINKLY (internship)
-def phones(names, n=None, cap_alt=""):
+def phones(names, n=None, cap_alt="", cls=""):
     n = n or len(names)
-    return f'<div class="screens n{n}">' + "".join(img("{A}" + x, cap_alt) for x in names) + "</div>"
+    return f'<div class="screens n{n}">' + "".join(img("{A}" + x, cap_alt, cls) for x in names) + "</div>"
 
 
 POP = [("#0B0B0F", "#F7F3EA"), ("#FF3EA5", "#0B0B0F"), ("#C6F432", "#0B0B0F"), ("#9B5CF6", "#0B0B0F"), ("#F7F3EA", "#0B0B0F")]
@@ -610,7 +610,7 @@ CASES["twinkly"] = dict(
           + chips(["Bowlby One · display", "Permanent Marker · stickers", "Space Grotesk · text", "Light up your world.", "Big fun. Small price.", "Make it pop."])
           + fig(img("{A}pop-box", "Twinkly Pop box"), "Packaging concept: a box that glows on the shelf, with the essentials readable from two metres.", panel="panel")
           + p("<strong>App: free to start, Premium to keep the magic.</strong> Pop owners use the same Twinkly app with a Pop skin on the first screens. The freemium flow is designed to be honest: everything unlocked for seven days, Premium features clearly marked at home, and on the last day a real choice where <strong>free stays one tap away</strong>.")
-          + fig(phones(["pop-app-1", "pop-app-2", "pop-app-3", "pop-app-4"]), "First launch over Bluetooth, no account needed · trial offer · home with Premium features marked · end of trial.", panel="panel dark")
+          + fig(phones(["pop-app-1", "pop-app-2", "pop-app-3", "pop-app-4"], cls="mock"), "First launch over Bluetooth, no account needed · trial offer · home with Premium features marked · end of trial.", panel="panel dark")
           + fig(img("{A}pop-web", "Twinkly Pop website hero"), "Website hero: one promise, one price, three reasons to believe.", panel="panel"))
     + sec(9, "Launched", "What shipped, and what changed on the way.",
           p("The new Twinkly app is now live on the App Store and Google Play. The screens below are <strong>the shipped product</strong>, taken from Twinkly's App Store listing, not my mock-ups. Several ideas from the work above made it through, reshaped by engineering time, the release plan and the realities of a mobile-first launch.")
