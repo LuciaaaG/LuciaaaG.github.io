@@ -134,19 +134,9 @@ def build_home():
         <div class="deck-shadow"></div>
       </div>
       <div class="dots">{''.join(dots)}</div>
-      <a class="deck-more" href="#intro">More about me ↓</a>
+      <a class="deck-more" href="about.html">More about me →</a>
     </div>
   </section>
-
-  <header class="hero" id="intro">
-    <p class="avail rv"><span class="pulse"></span>Available for a 2027 summer internship</p>
-    <h1 class="hero-h rv">Lucia Guan is a product designer <em>turning research into interfaces people use every day: on the phone, the wrist, the TV and the kitchen counter.</em></h1>
-    <dl class="facts rv">
-      <div><dt>Currently</dt><dd>UI/UX Design Intern at <a href="work/noi.html">NOI Creative</a>, designing for <a href="work/twinkly.html">Twinkly</a></dd></div>
-      <div><dt>Studying</dt><dd>MSc Digital &amp; Interaction Design, Politecnico di Milano</dd></div>
-      <div><dt>Based in</dt><dd>Milan · <span class="clock">--:--</span> local time</dd></div>
-    </dl>
-  </header>
 
   <section class="how" aria-label="How I work">
     <h2 class="rv">How I work</h2>
