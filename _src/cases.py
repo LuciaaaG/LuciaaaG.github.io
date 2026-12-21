@@ -573,7 +573,7 @@ CASES["twinkly"] = dict(
                      (img("{A}profile", "Profile"), "panel dark pad ar-3-4", "Profile with creator badges (see 07).")])
           + figs(2, [(img("{A}d-ai", "AI Studio start"), "panel", "AI Studio: start from text, a voice note or an image."),
                      (img("{A}d-aichat", "AI Studio iteration"), "panel", "Iterate in conversation, then save to My Effects.")])
-          + fig(img("{A}tablet-editor", "Layout editor on a tablet", "cover-img"), "Layout editor: the mapped tree, editable point by point.", panel="panel ar-16"))
+          + fig(img("{A}tablet-editor", "Prime device page on a tablet", "cover-img"), "Prime on a tablet: one device, its mapped tree, power, scheduler and objects.", panel="panel ar-16"))
     + sec(5, "Verification", "The method matters less than what happens after.",
           p("Twinkly needed email verification for both first-time and returning users, plus the email template itself. I compared how other products verify an address and found that every variant reduces to two mechanisms: <strong>a one-time code or a link</strong>. Both are mature, so the experience is decided by everything around them.")
           + cards([("01", "Code, auto-filled", "A 6-digit code with paste and auto-fill, so the user never retypes it."),
