@@ -339,6 +339,7 @@ html[data-intro="leaving"] .main .nav { animation: .45s ease-out backwards appea
 .fig .panel > img { width: 100%; height: auto; }
 .fig .panel > img.cover-img { height: 100%; object-fit: cover; }
 .fig figcaption { margin-top: .75rem; font-size: .75rem; color: var(--sub); line-height: 1.5; }
+.panel.pad img.fit-card { height: 100%; width: auto; max-width: 100%; object-fit: contain; border-radius: .6rem; box-shadow: 0 12px 30px rgba(0,0,0,.08); }
 .panel.pad { padding: 4% 5%; display: flex; align-items: center; justify-content: center; gap: 3%; }
 .panel.dark { background: #0f0f10; }
 .panel.ink { background: #111; }
