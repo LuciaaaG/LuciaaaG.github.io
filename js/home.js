@@ -117,16 +117,71 @@
   items.forEach((li, i) => $('button', li).addEventListener('click', () => { const p = vis.indexOf(i); if (p >= 0) go(p); }));
   dots.forEach((d, i) => d.addEventListener('click', () => { const p = vis.indexOf(i); if (p >= 0) go(p); }));
 
-  // the deck owns the wheel while the page sits at the top
+  // ---- opening caption + scroll control ---------------------------------
+  const opening = $('.opening');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const navH = () => { const nv = $('.nav'); return nv ? nv.offsetHeight : 0; };
+  const deckY = () => (opening ? deckwrap.offsetTop - navH() : 0);
+  const atDeck = () => Math.abs(scrollY - deckY()) < 8;
+  let gliding = 0, glideRaf = 0;
+  const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  function glide(to, dur = 1000) {
+    cancelAnimationFrame(glideRaf);
+    const from = scrollY, d = to - from;
+    if (Math.abs(d) < 2) return;
+    if (reduce) { scrollTo({ top: to, behavior: 'instant' }); return; }
+    const t0 = performance.now(); gliding = 1;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      scrollTo({ top: from + d * ease(k), behavior: 'instant' });
+      if (k < 1) glideRaf = requestAnimationFrame(step);
+      else { gliding = 0; animLock = performance.now(); }
+    };
+    glideRaf = requestAnimationFrame(step);
+  }
+
+  if (opening) {
+    // split caption into words for a staggered reveal
+    let k = 0;
+    $$('.op-in p', opening).forEach((pEl) => {
+      pEl.innerHTML = pEl.textContent.split(' ').map((w) => `<span class="w" style="--k:${k++}">${w}</span>`).join(' ');
+    });
+    requestAnimationFrame(() => opening.classList.add('show'));
+    $('.op-hint', opening).addEventListener('click', () => glide(deckY()));
+    let seen = false;
+    try { seen = !!sessionStorage.getItem('opening-seen'); sessionStorage.setItem('opening-seen', '1'); } catch (e) {}
+    if (scrollY < 4 && !location.hash) {
+      if (seen) scrollTo({ top: deckY(), behavior: 'instant' });
+      else {
+        let touched = false;
+        const stop = () => { touched = true; };
+        addEventListener('wheel', stop, { once: true, passive: true });
+        addEventListener('touchstart', stop, { once: true, passive: true });
+        addEventListener('keydown', stop, { once: true });
+        setTimeout(() => { if (!touched && scrollY < 4) glide(deckY(), 1300); }, 2800);
+      }
+    }
+  }
+
   let acc = 0, lastWheel = 0;
   addEventListener('wheel', (e) => {
-    if (scrollY > 2 || deckwrap.getBoundingClientRect().top < -2) return;
     if (document.querySelector('.kbar.on')) return;
+    if (gliding) { e.preventDefault(); return; }
     const now = performance.now();
     const dy = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    const y = scrollY, dY = deckY();
+    // caption zone: any downward wheel glides to the deck
+    if (opening && y < dY - 8) { if (dy > 0) { e.preventDefault(); glide(dY, 900); } return; }
+    // coming back up from the content below: stop at the deck
+    if (y > dY + 8) { if (dy < 0 && y + dy <= dY) { e.preventDefault(); glide(dY, 400); } return; }
+    // at the deck
     const gap = now - lastWheel; lastWheel = now;
     if (dy > 0 && active === m() - 1) return;   // last card: let the page scroll on
-    if (dy < 0 && active === 0) return;
+    if (dy < 0 && active === 0) {                // first card: back to the caption
+      e.preventDefault();
+      if (opening && now - animLock > 600 && Math.abs(dy) > 4) glide(0, 900);
+      return;
+    }
     e.preventDefault();
     if (now - animLock < 750) { acc = 0; return; }
     if (gap > 200) acc = 0;
@@ -135,9 +190,12 @@
   }, { passive: false });
 
   addEventListener('keydown', (e) => {
-    if (e.target.closest('input, textarea') || document.querySelector('.kbar.on') || scrollY > 2) return;
+    if (e.target.closest('input, textarea') || document.querySelector('.kbar.on')) return;
+    if (opening && scrollY < deckY() - 8) { if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); glide(deckY(), 900); } return; }
+    if (!atDeck()) return;
     if (e.key === 'ArrowRight' || (e.key === 'ArrowDown' && active < m() - 1)) { e.preventDefault(); go(active + 1, 1); }
     else if (e.key === 'ArrowLeft' || (e.key === 'ArrowUp' && active > 0)) { e.preventDefault(); go(active - 1, -1); }
+    else if (e.key === 'ArrowUp' && active === 0 && opening) { e.preventDefault(); glide(0, 900); }
     else if (e.key === 'Enter' && e.target === document.body) window.__go(wraps[vis[active]].dataset.href);
   });
 
