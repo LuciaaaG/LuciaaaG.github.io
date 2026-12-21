@@ -745,3 +745,7 @@ body { background: var(--bg); }
 .dd-p2 i { left: 0; }
 .dd-hint { display: none; }
 @media (max-width: 1100px) { .dd-hint { display: block; margin: 1.5rem 0 -1.5rem; font-size: .75rem; color: var(--sub); } }
+.hw-stats i { display: block; font-style: normal; font-family: var(--mono); font-size: .6875rem; color: var(--sub); }
+.hw-stats b { margin-top: 2.25rem; font-size: 1.625rem; letter-spacing: -.04em; line-height: 1.1; }
+.how .hw-stats p { margin-top: .7rem; }
+@media (max-width: 900px) { .hw-stats b { font-size: 1.3rem; margin-top: 1.5rem; } }
