@@ -139,12 +139,41 @@ def build_home():
   </section>
 
   <section class="how" aria-label="How I work">
-    <h2 class="rv">How I work</h2>
-    <ol>
-      <li class="rv" style="--d:0ms"><span>01</span><h3>Find the real friction</h3><p>Before any screen: surveys, interviews and field visits. 87 people for OICO, a rehab hospital in Changsha for StepWise.</p></li>
-      <li class="rv" style="--d:80ms"><span>02</span><h3>Prototype early, test often</h3><p>Paper, Figma, ProtoPie or Arduino, whatever answers the question fastest. OICO went through five tested rounds.</p></li>
-      <li class="rv" style="--d:160ms"><span>03</span><h3>Ship the simple version</h3><p>Fewer steps, clearer choices, one visual language. The new Twinkly app and NOI site are both live.</p></li>
+    <div class="hw-head rv"><h2>How I work</h2><p>A product design process I adapt to the problem, from the first interview to the shipped release.</p></div>
+    <ol class="hw-steps">
+      <li class="hw-row rv">
+        <span class="hw-n">01</span>
+        <div class="hw-main"><p class="hw-k">Understand</p><h3>Research before screens</h3><p>I start with the people, not the interface. Surveys and interviews give me scale; field visits show what people actually do, which is rarely what they say.</p></div>
+        <div class="hw-side"><ul class="hw-tags"><li>Surveys</li><li>Interviews</li><li>Field observation</li><li>Stakeholder maps</li></ul><p class="hw-proof"><b>In practice</b>87 survey responses for OICO; a field study in a rehab hospital in Changsha for StepWise.</p></div>
+      </li>
+      <li class="hw-row rv">
+        <span class="hw-n">02</span>
+        <div class="hw-main"><p class="hw-k">Define</p><h3>Frame the problem, agree on what success looks like</h3><p>I turn findings into problem statements, journeys and an information architecture the team can argue with. I also pick the measures up front, so we know what “better” means before we design.</p></div>
+        <div class="hw-side"><ul class="hw-tags"><li>Problem statements</li><li>Journey maps</li><li>Service blueprints</li><li>Card sorting</li><li>Tree testing</li></ul><p class="hw-proof"><b>In practice</b>OICO's IA came from open card sorting and unmoderated tree testing, not from opinion.</p></div>
+      </li>
+      <li class="hw-row rv">
+        <span class="hw-n">03</span>
+        <div class="hw-main"><p class="hw-k">Prototype</p><h3>Match the fidelity to the question</h3><p>Paper for flows, Figma and ProtoPie for interaction, Arduino when the product has a body. The goal is to learn the next thing quickly, not to polish early.</p></div>
+        <div class="hw-side"><ul class="hw-tags"><li>Paper</li><li>Figma</li><li>ProtoPie</li><li>Arduino</li><li>3D printing</li></ul><p class="hw-proof"><b>In practice</b>For MICO, every device state had a trigger, a screen, an LED pattern and a sound, specified like UI components.</p></div>
+      </li>
+      <li class="hw-row rv">
+        <span class="hw-n">04</span>
+        <div class="hw-main"><p class="hw-k">Test &amp; iterate</p><h3>Let evidence decide</h3><p>I test each round with real users and standard measures, compare against the previous round, and change what the data points to.</p></div>
+        <div class="hw-side"><ul class="hw-tags"><li>Usability tests</li><li>A/B tests</li><li>SEQ</li><li>UEQ</li><li>SUS</li><li>PREMO</li></ul><p class="hw-proof"><b>In practice</b>OICO went through five tested phases; final tests improved task ease and UEQ efficiency, dependability and perspicuity.</p></div>
+      </li>
+      <li class="hw-row rv">
+        <span class="hw-n">05</span>
+        <div class="hw-main"><p class="hw-k">Ship &amp; systematise</p><h3>Make the simple version real</h3><p>Fewer steps, clearer choices, one visual language. I document components and states so the design survives handoff and scales past the first release.</p></div>
+        <div class="hw-side"><ul class="hw-tags"><li>Design systems</li><li>Specs &amp; handoff</li><li>Edge states</li><li>Brand consistency</li></ul><p class="hw-proof"><b>In practice</b>The Twinkly Prime app work and NOI Creative's new website are live.</p></div>
+      </li>
     </ol>
+    <h2 class="hw-sub rv">Working with people</h2>
+    <ul class="hw-people">
+      <li class="rv" style="--d:0ms"><h3>Run the process</h3><p>Most of my projects are team projects of three to five designers across research, interaction and prototyping. I plan around test checkpoints, so each phase ends with evidence the next one can build on.</p></li>
+      <li class="rv" style="--d:70ms"><h3>Let data settle debates</h3><p>Shared metrics like SEQ and UEQ turn taste arguments into decisions. On OICO they made design discussions faster and kinder.</p></li>
+      <li class="rv" style="--d:140ms"><h3>Facilitate</h3><p>As a teaching assistant at POLI.design I reviewed student work and ran feedback sessions. In projects I've run role-play and co-design workshops, and co-designed with clinicians at IRCCS Eugenio Medea.</p></li>
+      <li class="rv" style="--d:210ms"><h3>Work across functions</h3><p>At NOI Creative I design for a real client, Twinkly, alongside people who build and ship. I've also worked in an interdisciplinary team with Panasonic and across Chinese, Italian and English-speaking teams.</p></li>
+    </ul>
   </section>
 
   {contact_block('')}
