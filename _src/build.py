@@ -162,7 +162,7 @@ def build_home():
     <ul class="hw-stats">
       <li class="rv" style="--d:0ms"><i>01</i><b>Leads the team</b><p>I step up in teams of three to five: I drive group discussions, bring every voice in and turn debate into clear next steps.</p></li>
       <li class="rv" style="--d:60ms"><i>02</i><b>Decides with data</b><p>Across five tested rounds on OICO, SEQ and UEQ scores turned taste debates into decisions.</p></li>
-      <li class="rv" style="--d:120ms"><i>03</i><b>Facilitates workshops</b><p>Co-design with clinicians at IRCCS Eugenio Medea, and an interdisciplinary workshop with Panasonic.</p></li>
+      <li class="rv" style="--d:120ms"><i>03</i><b>Facilitates workshops</b><p>Co-design with clinicians at IRCCS Eugenio Medea, and a design internship workshop with Panasonic.</p></li>
       <li class="rv" style="--d:180ms"><i>04</i><b>Works across cultures</b><p>Italian, Mandarin and English, across Italian and Chinese teams.</p></li>
     </ul>
   </section>
@@ -184,14 +184,14 @@ EXPERIENCE = [
      "Product design for Twinkly (smart lights): the Twinkly Prime desktop and mobile app, onboarding, verification and consent flows, and the Twinkly Pop brand. Designed NOI Creative’s new motion-led website, now live at noicreative.com. Also interfaces for robotics products."),
     ("Teaching Assistant", "POLI.design, Politecnico di Milano", "Sep 2024 – Dec 2025",
      "Supported design studio courses: reviewed student work, ran feedback sessions and helped translate briefs into structured design processes."),
+    ("Product Design Intern", "Panasonic × Politecnico di Milano · Milan", "Jun 2025",
+     "Design internship and workshop, briefed and reviewed by the Panasonic design team and Prof. Suzuki. Created personas, product concepts and colour-material-finish (CMF) explorations in a multidisciplinary team. Outcome: 4 new products for 4 personas, each with its own narrative."),
     ("Conference Assistant", "Tsinghua University × Politecnico di Milano", "Jun 2025",
      "Supported the organisation of a joint design conference, working across Chinese, Italian and English-speaking participants."),
     ("Exhibition Designer", "Huiwang Studio · Marmomac, Verona", "Sep 2022",
      "Designed and set up an exhibition booth for the international stone and design fair."),
 ]
 WORKSHOPS = [
-    ("Interdisciplinary Design Workshop", "Panasonic × Politecnico di Milano", "2025",
-     "Developed a product concept with an interdisciplinary team, from brief to presentation."),
     ("Empathy Design Workshop", "IRCCS Eugenio Medea", "2025",
      "Explored design for children's rehabilitation together with clinicians — research with care for vulnerable users."),
 ]
