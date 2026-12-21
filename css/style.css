@@ -658,3 +658,14 @@ body { background: var(--bg); }
 .op-hint:hover { color: var(--title); }
 @keyframes nudge { 50% { transform: translateY(.25rem); } }
 @media (prefers-reduced-motion: reduce) { .op-in .w { transition: none; opacity: 1; filter: none; transform: none; } .op-hint span { animation: none; } }
+
+/* About: merged CV details */
+.ab-meta{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.5rem;font-size:.8125rem;color:var(--corpo)}
+.ab-meta a{border-bottom:1px solid var(--line)}
+.ab-meta a:hover{color:#000;border-color:currentColor}
+@media print{
+  body{background:#fff}.page{border-radius:0;padding:0}
+  .nav,.veil,.ring-stage,.contact,.foot,.printbtn,.kbar,.toast{display:none!important}
+  .col{margin:0;width:100%}.about-h{margin-top:0}.entry{break-inside:avoid}
+  .rv,.appear{opacity:1!important;transform:none!important}
+}

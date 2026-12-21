@@ -123,7 +123,7 @@
     ...S.projects.map((p) => ({ g: 'Projects', t: p.name, d: p.kind, icon: rel + 'assets/' + p.key + '/icon.png', go: rel + p.href })),
     { g: 'Pages', t: 'Work', d: 'All projects', ic: '◫', go: rel + 'index.html' },
     { g: 'Pages', t: 'About', d: 'Experience and education', ic: '☺', go: rel + 'about.html' },
-    { g: 'Pages', t: 'Resume', d: 'Printable CV', ic: '≡', go: rel + 'resume.html' },
+    { g: 'Pages', t: 'Experience', d: 'CV on the About page', ic: '≡', go: rel + 'about.html#experience' },
     { g: 'Actions', t: 'Copy email', d: S.email, ic: '@', run: copyMail },
     { g: 'Actions', t: 'Open LinkedIn', d: 'New tab', ic: 'in', run: () => window.open(S.linkedin, '_blank', 'noopener') },
   ];

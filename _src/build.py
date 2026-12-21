@@ -2,7 +2,7 @@
     python3 /home/user/portfolio/_src/build.py
 Writes index.html, about.html, resume.html and work/*.html.
 """
-import os, sys, json, html
+import os, sys, json, html, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -10,6 +10,12 @@ from sitedata import *      # noqa
 import cases                # noqa
 
 E = html.escape
+
+
+def ver(rel_path):
+    """Short content hash so browsers fetch a fresh copy after every change."""
+    with open(os.path.join(OUT, rel_path), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
 
 ICONS = {
     "mail": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 4.6L14 4"/></svg>',
@@ -26,9 +32,9 @@ def head(title, desc, rel="", extra="", og="assets/og.jpg", path=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
-<meta name="claude:search" content="A minimal product-design portfolio website with a stacked card deck of case studies, a curved project index, a typewriter intro and a terminal footer with a small Breakout game. Case study pages walk through research, iteration and testing for mobile, wearable, TV, HMI and tangible projects.">
+<meta name="claude:search" content="Product designer portfolio for Lucia Guan: a filterable grid of case studies across mobile, web, wearable, TV, service and physical products, each with research, iteration and testing.">
 <meta name="description" content="{E(desc)}">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#f7f7f5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lucia Guan">
 <meta property="og:title" content="{E(title)}">
@@ -41,36 +47,52 @@ def head(title, desc, rel="", extra="", og="assets/og.jpg", path=""):
 <link rel="canonical" href="{SITE}{path}">
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{rel}fonts/inter-opsz.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{rel}css/style.css">
+<link rel="stylesheet" href="{rel}css/style.css?v={ver('css/style.css')}">
 {extra}
 </head>
 """
 
 
 def nav(rel, current):
-    def a(href, label, key, cls=""):
+    def a(href, label, key):
         cur = ' aria-current="page"' if key == current else ""
-        return f'<a href="{rel}{href}"{cur}{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>{label}</a>'
+        return f'<a href="{rel}{href}"{cur}>{label}</a>'
     return f"""<nav class="nav" aria-label="Primary">
-  {a('index.html', NAME, 'name')}
-  <div class="nav-center">{a('index.html', 'Works', 'works')}{a('about.html', 'About', 'about')}</div>
-  <a href="mailto:{EMAIL}">Contact me</a>
+  <a class="nav-name" href="{rel}index.html"><span class="mono-mark">LG</span>{NAME}</a>
+  <div class="nav-center">{a('index.html', 'Work', 'works')}{a('about.html', 'About', 'about')}</div>
+  <div class="nav-r"><button class="kbar-btn" type="button" aria-label="Open quick menu"><kbd>⌘K</kbd></button><a class="nav-cta" href="mailto:{EMAIL}">Contact</a></div>
 </nav>"""
 
 
-def dotfoot(rel):
-    return f"""<footer class="dotfoot">
-  <canvas data-text="{E(NAME)}" aria-label="{E(NAME)}" role="img"></canvas>
-  <div class="fine"><span>© 2026 {E(NAME)} · {E(LOCATION)}</span><span><a href="mailto:{EMAIL}">{EMAIL}</a></span></div>
-</footer>"""
+def contact_block(rel):
+    return f"""<section class="contact rv" aria-label="Contact">
+    <p class="k">Contact</p>
+    <h2>Let’s make something people actually use.</h2>
+    <div class="c-acts">
+      <button class="btn dark copy-mail" type="button" data-mail="{EMAIL}">{ICONS['mail']}<span>Copy email</span></button>
+      <a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">{ICONS['linkedin']}LinkedIn</a>
+    </div>
+  </section>"""
+
+
+def footer(rel):
+    return f"""<footer class="foot">
+  <span>© 2026 {E(NAME)}</span>
+  <span>{E(LOCATION)} · <span class="clock" data-tz="Europe/Rome">--:--</span></span>
+  <a href="#top" class="totop">Back to top ↑</a>
+</footer>
+<script>window.SITE={json.dumps(dict(email=EMAIL, linkedin=LINKEDIN, rel=rel, projects=[dict(key=p['key'], name=p['name'], kind=p['kind'], href=p['href']) for p in PROJECTS]))};</script>"""
 
 
 # ------------------------------------------------------------------ home
+ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg>'
+
+
 def build_home():
-    cards, labs, majors, minors, dots = [], [], [], [], []
+    deck, idx, dots = [], [], []
     for i, p in enumerate(PROJECTS):
         k = p["key"]
-        cards.append(f"""<div class="card-wrap" data-href="{p['href']}" aria-hidden="{'false' if i == 0 else 'true'}">
+        deck.append(f"""<div class="card-wrap" data-href="{p['href']}" data-cats="{' '.join(p['cats'])}" aria-hidden="{'false' if i == 0 else 'true'}">
       <div class="card {p['theme']}" role="link" aria-label="Open {E(p['name'])} case study" tabindex="-1">
         <div class="base" style="background:{p['base']}"></div>
         <div class="media"><img src="assets/{k}/cover.webp" alt="" decoding="async" {'fetchpriority="high"' if i == 0 else 'loading="eager"'}></div>
@@ -79,69 +101,67 @@ def build_home():
           <div class="head"><img src="assets/{k}/icon.png" alt=""><h2>{E(p['name'])}</h2></div>
           <p>{E(p['desc'])}</p>
         </div></div>
-        <span class="view">View case study <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></span>
+        <span class="view">View case study {ARROW}</span>
         <div class="dim"></div>
       </div>
     </div>""")
-        labs.append(f'<div class="lab"><button type="button" aria-label="Show {E(p["name"])}"><span>{E(p["name"])}</span></button></div>')
-        majors.append('<span class="tick major" aria-hidden="true"></span>')
-        minors.append('<span class="tick minor" aria-hidden="true"></span>')
+        idx.append(f"""<li><button type="button" aria-label="Show {E(p['name'])}"><i></i><span class="ix-n">{i+1:02d}</span><span class="ix-t">{E(p['name'])}</span><span class="ix-k">{E(' · '.join(p['cats']))} · {E(p['year'])}</span></button></li>""")
         dots.append(f'<button aria-label="Go to {E(p["name"])}"></button>')
+    counts = {f: sum(f in p["cats"] for p in PROJECTS) for f in FILTERS}
+    chips = f'<button class="chip on" data-f="all" aria-pressed="true">All <i>{len(PROJECTS)}</i></button>' + "".join(
+        f'<button class="chip" data-f="{f}" aria-pressed="false">{f} <i>{counts[f]}</i></button>' for f in FILTERS if counts[f])
 
-    site_js = json.dumps(dict(email=EMAIL, linkedin=LINKEDIN, bio=BIO_SHORT,
-                              projects=[dict(key=p["key"], name=p["name"], kind=p["kind"], href=p["href"]) for p in PROJECTS]))
-    boot = """<script>(function(){var r=document.documentElement,s='playing';try{if(sessionStorage.getItem('intro-seen'))s='seen'}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)s='seen';r.dataset.intro=s})();</script>"""
-    page = head(f"{NAME} — {ROLE}", BIO_SHORT, "", boot) + f"""<body class="home">
-<h1 class="sr-only">{E(NAME)}, {E(ROLE)}</h1>
-
-<div class="intro" aria-hidden="true">
-  <div class="intro-surface">
-    <div class="intro-line"><span class="intro-type"></span><span class="caret"></span>
-      <span class="intro-note">Press any key to skip</span></div>
-  </div>
-</div>
-
-<div class="home-scroll">
-  <div class="sheet">
-    <div class="rail appear" style="--appear-delay:65ms">
-      <nav class="dial" aria-label="Projects">
-        {''.join(m + l for m, l in zip(majors, labs))}
-        {''.join(minors)}
-        <span class="marker" aria-hidden="true"></span>
-      </nav>
-      <div class="dots">{''.join(dots)}</div>
+    page = head(f"{NAME} — {ROLE}", BIO_SHORT, "") + f"""<body class="home2">
+<main class="page">
+  {nav('', 'works')}
+  <section class="opening" aria-label="Introduction">
+    <div class="op-in">
+      <p class="op-l1">Hi, I'm Lucia.</p>
+      <p class="op-l1">I design how products feel to use.</p>
+      <p class="op-l2">User experience and product design, across mobile, web and connected devices.</p>
     </div>
-    <div class="main">
-      {nav('', 'works')}
-      <div class="stage appear" style="--appear-delay:0ms">
-        <div class="deck">
-          {''.join(cards)}
-          <div class="deck-shadow"></div>
-        </div>
-        <div class="socials appear" style="--appear-delay:180ms">
-          <a href="mailto:{EMAIL}" aria-label="Email">{ICONS['mail']}</a>
-          <a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn">{ICONS['linkedin']}</a>
-          <a href="resume.html" aria-label="Resume">{ICONS['doc']}</a>
-        </div>
+    <button class="op-hint" type="button">See my work <span>↓</span></button>
+  </section>
+  <section class="deckwrap" aria-label="Featured projects">
+    <nav class="ix appear" aria-label="Projects" style="--appear-delay:80ms">
+      <p class="ix-count"><b>01</b> / <i>{len(PROJECTS):02d}</i></p>
+      <ol>{''.join(idx)}</ol>
+      <p class="ix-hint">Scroll or use ← → to browse</p>
+    </nav>
+    <div class="stage appear">
+      <div class="deck">
+        {''.join(deck)}
+        <div class="deck-shadow"></div>
       </div>
+      <div class="dots">{''.join(dots)}</div>
+      <a class="deck-more" href="#intro">More about me ↓</a>
     </div>
-  </div>
-  <div class="home-spacer"></div>
-  <footer class="term" aria-label="Terminal">
-    <div class="term-in">
-      <div class="term-head">~/lucia-guan $</div>
-      <canvas aria-label="Breakout game"></canvas>
-      <div class="term-out" aria-live="polite"></div>
-      <div class="term-status"><b>Ready</b></div>
-      <label class="term-box"><span class="p">→</span><input type="text" placeholder="Run breakout" aria-label="Terminal command" autocomplete="off" spellcheck="false"></label>
-      <div class="term-hint">breakout · lucia-guan · enter to run · type help</div>
-    </div>
-  </footer>
-</div>
+  </section>
 
-<script>window.SITE={site_js};</script>
-<script src="js/common.js"></script>
-<script src="js/home.js"></script>
+  <header class="hero" id="intro">
+    <p class="avail rv"><span class="pulse"></span>Available for a 2027 summer internship</p>
+    <h1 class="hero-h rv">Lucia Guan is a product designer <em>turning research into interfaces people use every day: on the phone, the wrist, the TV and the kitchen counter.</em></h1>
+    <dl class="facts rv">
+      <div><dt>Currently</dt><dd>UI/UX Design Intern at <a href="work/noi.html">NOI Creative</a>, designing for <a href="work/twinkly.html">Twinkly</a></dd></div>
+      <div><dt>Studying</dt><dd>MSc Digital &amp; Interaction Design, Politecnico di Milano</dd></div>
+      <div><dt>Based in</dt><dd>Milan · <span class="clock">--:--</span> local time</dd></div>
+    </dl>
+  </header>
+
+  <section class="how" aria-label="How I work">
+    <h2 class="rv">How I work</h2>
+    <ol>
+      <li class="rv" style="--d:0ms"><span>01</span><h3>Find the real friction</h3><p>Before any screen: surveys, interviews and field visits. 87 people for OICO, a rehab hospital in Changsha for StepWise.</p></li>
+      <li class="rv" style="--d:80ms"><span>02</span><h3>Prototype early, test often</h3><p>Paper, Figma, ProtoPie or Arduino, whatever answers the question fastest. OICO went through five tested rounds.</p></li>
+      <li class="rv" style="--d:160ms"><span>03</span><h3>Ship the simple version</h3><p>Fewer steps, clearer choices, one visual language. The new Twinkly app and NOI site are both live.</p></li>
+    </ol>
+  </section>
+
+  {contact_block('')}
+</main>
+{footer('')}
+<script src="js/common.js?v={ver('js/common.js')}"></script>
+<script src="js/home.js?v={ver('js/home.js')}"></script>
 </body>
 </html>
 """
@@ -204,6 +224,13 @@ ARCHIVE = [
 ]
 
 
+def entries(items):
+    out = []
+    for t, org, yr, d in items:
+        out.append(f"""<div class="entry rv"><h3>{E(t)}</h3><p class="org">{E(org)} <span>· {E(yr)}</span></p>{f'<p class="d">{E(d)}</p>' if d else ''}</div>""")
+    return "\n".join(out)
+
+
 def build_about():
     ring = "\n".join(f'<figure><figcaption>{i+1:02d}</figcaption><img src="assets/{a}.webp" alt="{E(c)}" loading="lazy" decoding="async"></figure>'
                      for i, (a, c) in enumerate(RING))
@@ -217,9 +244,16 @@ def build_about():
       <p>I'm a product designer based in Milan, currently studying <strong>Digital and Interaction Design</strong> at Politecnico di Milano and working as a UI/UX design intern at NOI Creative.</p>
       <p>I started in industrial design, so I think about products as whole systems — the screen, the object, the service around it and the person using all three. Most of my work lives where digital meets physical: phone and watch, TV and remote, a touchscreen on a machine.</p>
       <p>What I enjoy most is the loop: talk to people, find the real friction, prototype quickly, test, and make it simpler. I grew up between Italy and China and work fluently in Italian, Mandarin and English.</p>
+      <p>Available for a full-time summer internship in 2027.</p>
+    </div>
+    <div class="ab-meta appear" style="--appear-delay:120ms">
+      <span>{E(LOCATION)} · open to relocate</span>
+      <a href="mailto:{EMAIL}">{EMAIL}</a>
+      <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="printbtn" href="#" onclick="print();return false">Save as PDF ↓</a>
     </div>
 
-    <p class="lbl rv">Experience</p>
+    <p class="lbl rv" id="experience">Experience</p>
     {entries(EXPERIENCE)}
     <p class="lbl rv">Workshops</p>
     {entries(WORKSHOPS)}
@@ -228,27 +262,21 @@ def build_about():
     <p class="lbl rv">Recognition</p>
     {entries(AWARDS)}
     <p class="lbl rv">Toolkit</p>
-    <div class="prose rv"><p>Figma, prototyping and design systems · user interviews, surveys, usability testing (SUS, UEQ, SEQ) · Adobe CC · Rhino, Blender, KeyShot · Unity, Arduino, C++ · Premiere, CapCut.</p>
+    <div class="prose rv"><p>Figma, prototyping and design systems · user interviews, surveys, usability testing (SUS, UEQ, SEQ, PREMO) · journey mapping, service blueprints · Adobe CC · Rhino, Blender, KeyShot · Unity, Arduino, C++ · Premiere, CapCut.</p>
     <p>Languages: Italian and Mandarin (native), English (professional, TOEIC 810), Spanish (basic).</p></div>
 
     <p class="lbl rv">Also made</p>
     {arch}
-
-    <div class="rule"></div>
-    <div class="links rv">
-      <a href="mailto:{EMAIL}">{ICONS['mail']}Mail</a>
-      <a href="{LINKEDIN}" target="_blank" rel="noopener">{ICONS['linkedin']}LinkedIn</a>
-      <a href="resume.html">{ICONS['doc']}Resume</a>
-    </div>
   </div>
 
   <div class="ring-stage" aria-label="Photographs and process images">
     <div class="ring">{ring}</div>
   </div>
+  {contact_block('')}
 </main>
-{dotfoot('')}
-<script src="js/common.js"></script>
-<script src="js/about.js"></script>
+{footer('')}
+<script src="js/common.js?v={ver('js/common.js')}"></script>
+<script src="js/about.js?v={ver('js/about.js')}"></script>
 </body>
 </html>
 """
@@ -257,33 +285,14 @@ def build_about():
 
 # ------------------------------------------------------------------ resume (printable)
 def build_resume():
-    def rows(items):
-        return "\n".join(f"""<div class="entry"><h3>{E(t)}</h3><p class="org">{E(org)} <span>· {E(yr)}</span></p>{f'<p class="d">{E(d)}</p>' if d else ''}</div>""" for t, org, yr, d in items)
-    page = head(f"Resume — {NAME}", BIO_SHORT, "", path="resume.html", extra="""<style>
-@media print { body{background:#fff} .page{border-radius:0;padding:0} .nav,.printbtn{display:none} .col{margin:0;width:100%} .about-h{margin-top:0} .entry{break-inside:avoid} }
-.rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;width:min(52rem,100%)} .rs-top{display:flex;justify-content:space-between;align-items:flex-end;width:min(52rem,100%);margin-top:7rem}
-.rs-top .c{font-size:.8125rem;color:var(--corpo);text-align:right;line-height:1.6} .printbtn{font-size:.8125rem;color:var(--corpo);border-bottom:1px solid var(--line)}
-@media (max-width:767px){.rs-grid{grid-template-columns:1fr}.rs-top{flex-direction:column;align-items:flex-start;gap:1rem;margin-top:4rem}.rs-top .c{text-align:left}}
-</style>""") + f"""<body>
-<main class="page" style="padding-bottom:5rem">
-  {nav('', '')}
-  <div class="col" style="width:auto;margin-left:14%">
-    <div class="rs-top"><div><h1 class="about-h" style="margin:0 0 .4rem">{E(NAME)}</h1><p style="margin:0;color:var(--corpo);font-size:.9375rem">{E(ROLE)} · MSc Digital & Interaction Design, Politecnico di Milano</p></div>
-      <div class="c">{E(LOCATION)} · open to relocate<br><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="{LINKEDIN}">{LINKEDIN.replace('https://www.', '')}</a><br><a class="printbtn" href="#" onclick="print();return false">Save as PDF ↓</a></div></div>
-    <div class="prose" style="width:min(52rem,100%);margin-top:2rem"><p>Product designer working end-to-end — research, flows, prototyping and testing — across mobile, wearable, TV and physical products. Available for a full-time summer internship in 2027.</p></div>
-    <div class="rs-grid">
-      <div><p class="lbl">Experience</p>{rows(EXPERIENCE)}<p class="lbl">Workshops</p>{rows(WORKSHOPS)}</div>
-      <div><p class="lbl">Education</p>{rows(EDUCATION)}<p class="lbl">Recognition</p>{rows(AWARDS)}
-        <p class="lbl">Selected projects</p>{rows([(p['name'], p['kind'], p['tag'].split(' ')[0], '') for p in PROJECTS])}
-        <p class="lbl">Skills</p><div class="prose"><p>Figma · prototyping · design systems · user interviews · surveys · usability testing (SUS, UEQ, SEQ, PREMO) · journey mapping · service blueprints · Adobe CC · Rhino · Blender · KeyShot · Unity · Arduino</p><p>Italian, Mandarin (native) · English (TOEIC 810) · Spanish (basic)</p></div></div>
-    </div>
-  </div>
-</main>
-<script src="js/common.js"></script>
-</body>
-</html>
-"""
-    open(os.path.join(OUT, "resume.html"), "w").write(page)
+    """resume.html now lives inside about.html; keep the old URL working."""
+    open(os.path.join(OUT, "resume.html"), "w").write(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Resume — {E(NAME)}</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="about.html">
+<meta http-equiv="refresh" content="0; url=about.html#experience">
+<script>location.replace('about.html#experience')</script></head>
+<body><a href="about.html#experience">Resume has moved to About →</a></body></html>
+""")
 
 
 # ------------------------------------------------------------------ case studies
@@ -298,6 +307,12 @@ def build_cases():
         page = head(f"{p['name']} — {NAME}", p["desc"], "../", og=f"assets/{p['key']}/og.jpg", path=f"work/{p['key']}.html") + f"""<body class="case">
 <main class="page cs">
   {nav('../', '')}
+  <div class="cbar" aria-label="Case study navigation">
+    <a class="cb-name" href="../index.html" aria-label="Back to all work"><span class="cb-back">←</span><img src="../assets/{p['key']}/icon.png" alt="">{E(p['name'])}</a>
+    <div class="cb-mid"><button class="cb-sec" type="button" aria-haspopup="true" aria-expanded="false"><span class="cb-cur">Overview</span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2.5 4 2.5 2.5L7.5 4"/></svg></button><ol class="cb-menu" hidden></ol></div>
+    <a class="cb-next" href="{nxt['key']}.html">Next: {E(nxt['name'])} →</a>
+    <i class="cb-prog" aria-hidden="true"></i>
+  </div>
   <header class="cs-head">
     <div class="cs-title appear"><img src="../assets/{p['key']}/icon.png" alt=""><h1>{E(p['name'])}</h1></div>
     <p class="cs-lede appear" style="--appear-delay:50ms">{c['lede']}</p>
@@ -315,8 +330,8 @@ def build_cases():
     </a>
   </section>
 </main>
-{dotfoot('../')}
-<script src="../js/common.js"></script>
+{footer('../')}
+<script src="../js/common.js?v={ver('js/common.js')}"></script>
 </body>
 </html>
 """
