@@ -1,5 +1,4 @@
-/* Shared behaviour: viewport unit, scroll reveal, page transitions,
-   hero parallax, dot-matrix name footer. */
+/* Shared behaviour: viewport unit, scroll reveal, hero parallax. */
 (function () {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,21 +13,6 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 
-  // page transitions (soft veil)
-  const veil = document.createElement('div'); veil.className = 'veil'; document.body.appendChild(veil);
-  addEventListener('pageshow', () => veil.classList.remove('on'));
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href]');
-    if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    const href = a.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || /^https?:/.test(href)) return;
-    e.preventDefault();
-    if (reduce) { location.href = href; return; }
-    veil.classList.add('on');
-    setTimeout(() => { location.href = href; }, 320);
-  });
-  window.__go = (href) => { if (reduce) { location.href = href; return; } veil.classList.add('on'); setTimeout(() => { location.href = href; }, 320); };
-
   // hero parallax / settle
   const hero = document.querySelector('.cs-hero img');
   if (hero && !reduce) {
@@ -40,54 +24,6 @@
     onS(); addEventListener('scroll', onS, { passive: true });
   }
 
-  // dot-matrix name
-  const cv = document.querySelector('.dotfoot canvas');
-  if (cv) {
-    const ctx = cv.getContext('2d');
-    let pts = [], W = 0, H = 0, dpr = 1, mx = -9999, my = -9999, raf = 0;
-    const text = cv.dataset.text || 'Lucia Guan';
-    const build = () => {
-      dpr = Math.min(2, devicePixelRatio || 1);
-      W = cv.clientWidth; H = Math.round(W * 0.16);
-      cv.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr;
-      const off = document.createElement('canvas'); off.width = W; off.height = H;
-      const o = off.getContext('2d');
-      let fs = H * 1.05; o.font = `600 ${fs}px Inter, sans-serif`;
-      const tw = o.measureText(text).width; fs = fs * Math.min(1, W / tw * 0.995); o.font = `600 ${fs}px Inter, sans-serif`;
-      o.textBaseline = 'alphabetic'; o.fillStyle = '#fff';
-      o.letterSpacing = '-0.04em';
-      const w2 = o.measureText(text).width;
-      o.fillText(text, (W - w2) / 2, H * 0.86);
-      const data = o.getImageData(0, 0, W, H).data;
-      const step = Math.max(4, Math.round(W / 260));
-      pts = [];
-      for (let y = step / 2; y < H; y += step) for (let x = step / 2; x < W; x += step) {
-        const a = data[((y | 0) * W + (x | 0)) * 4 + 3];
-        if (a > 40) pts.push({ x, y, a: a / 255, ox: x, oy: y });
-      }
-      cv._step = step;
-      draw();
-    };
-    const draw = () => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      const s = cv._step, R = s * 9;
-      let moving = false;
-      for (const p of pts) {
-        const dx = p.ox - mx, dy = p.oy - my, d = Math.hypot(dx, dy);
-        let tx = p.ox, ty = p.oy, r = s * 0.32, c = 0.42;
-        if (d < R) { const f = 1 - d / R; tx += dx / (d || 1) * f * s * 1.6; ty += dy / (d || 1) * f * s * 1.6; r = s * (0.32 + f * 0.18); c = 0.42 + f * 0.58; }
-        p.x += (tx - p.x) * 0.18; p.y += (ty - p.y) * 0.18;
-        if (Math.abs(tx - p.x) > 0.05 || Math.abs(ty - p.y) > 0.05) moving = true;
-        ctx.fillStyle = `rgba(255,255,255,${c * p.a})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.283); ctx.fill();
-      }
-      if (moving || mx > -999) raf = requestAnimationFrame(draw); else raf = 0;
-    };
-    cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (!raf) raf = requestAnimationFrame(draw); });
-    cv.addEventListener('pointerleave', () => { mx = my = -9999; if (!raf) raf = requestAnimationFrame(draw); });
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(build);
-    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 150); });
-  }
 })();
 
 /* Motion media: play videos in view, auto-scrolling page shots, mosaic hover */
@@ -122,5 +58,153 @@
       if (m.matches(':hover')) return;
       const t = tiles[(k = (k + 7) % tiles.length)]; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1200);
     }, 650);
+  });
+})();
+
+/* V2 interactions: sticky nav, clock, copy email, filters, cursor pill,
+   command menu, case bar, draggable strip */
+(() => {
+  const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = window.SITE || { projects: [], rel: '' };
+
+  // sticky nav hairline
+  const nav = $('.nav');
+  if (nav) { const f = () => nav.classList.toggle('stuck', scrollY > 8); f(); addEventListener('scroll', f, { passive: true }); }
+
+  // local clock (Milan)
+  const clocks = $$('.clock');
+  if (clocks.length) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
+    const tick = () => clocks.forEach((c) => { c.textContent = fmt.format(new Date()); });
+    tick(); setInterval(tick, 15000);
+  }
+
+  // toast + copy email
+  let toastEl, tt;
+  const toast = (msg) => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
+    toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 1800);
+  };
+  const copyMail = async () => {
+    try { await navigator.clipboard.writeText(S.email); toast('Email copied to clipboard'); }
+    catch (e) { location.href = 'mailto:' + S.email; }
+  };
+  $$('.copy-mail').forEach((b) => b.addEventListener('click', copyMail));
+
+  // platform filters
+  const chips = $$('.chip'), cards = $$('.w-card');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const f = c.dataset.f;
+    chips.forEach((x) => { const on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    let n = 0;
+    cards.forEach((card) => {
+      const show = f === 'all' || card.dataset.cats.split(' ').includes(f);
+      card.classList.toggle('hide', !show);
+      card.classList.remove('enter');
+      if (show && !reduce) { void card.offsetWidth; card.style.setProperty('--n', n++); card.classList.add('enter'); }
+    });
+  }));
+
+  // cursor-following pill on project covers
+  $$('.w-media').forEach((m) => {
+    const pill = $('.w-pill', m); if (!pill) return;
+    m.addEventListener('pointermove', (e) => {
+      const r = m.getBoundingClientRect();
+      m.style.setProperty('--px', (e.clientX - r.left - pill.offsetWidth / 2) + 'px');
+      m.style.setProperty('--py', (e.clientY - r.top - pill.offsetHeight / 2) + 'px');
+    });
+  });
+
+  // command menu (Cmd/Ctrl + K)
+  const rel = S.rel || '';
+  const items = [
+    ...S.projects.map((p) => ({ g: 'Projects', t: p.name, d: p.kind, icon: rel + 'assets/' + p.key + '/icon.png', go: rel + p.href })),
+    { g: 'Pages', t: 'Work', d: 'All projects', ic: '◫', go: rel + 'index.html#work' },
+    { g: 'Pages', t: 'About', d: 'Experience and education', ic: '☺', go: rel + 'about.html' },
+    { g: 'Pages', t: 'Resume', d: 'Printable CV', ic: '≡', go: rel + 'resume.html' },
+    { g: 'Actions', t: 'Copy email', d: S.email, ic: '@', run: copyMail },
+    { g: 'Actions', t: 'Open LinkedIn', d: 'New tab', ic: 'in', run: () => window.open(S.linkedin, '_blank', 'noopener') },
+  ];
+  let kb, sel = 0, shown = [];
+  const render = (q) => {
+    const ul = $('ul', kb); q = (q || '').toLowerCase();
+    shown = items.filter((i) => !q || (i.t + ' ' + (i.d || '')).toLowerCase().includes(q));
+    sel = Math.min(sel, Math.max(0, shown.length - 1));
+    let g = '', h = '';
+    shown.forEach((i, k) => {
+      if (i.g !== g) { g = i.g; h += `<li class="g">${g}</li>`; }
+      h += `<li class="it${k === sel ? ' sel' : ''}" data-k="${k}">${i.icon ? `<img src="${i.icon}" alt="">` : `<span class="ic">${i.ic}</span>`}${i.t}<small>${i.d || ''}</small></li>`;
+    });
+    ul.innerHTML = h || '<li class="g">No results</li>';
+  };
+  const closeK = () => { if (!kb || kb.hidden) return; kb.classList.remove('on'); setTimeout(() => { kb.hidden = true; }, 180); };
+  const run = (i) => { if (!i) return; closeK(); if (i.run) i.run(); else location.href = i.go; };
+  const openK = () => {
+    if (!kb) {
+      kb = document.createElement('div'); kb.className = 'kbar'; kb.hidden = true;
+      kb.innerHTML = '<div class="kbar-box" role="dialog" aria-label="Quick menu"><input type="text" placeholder="Jump to a project, page or action…" aria-label="Search"><ul role="listbox"></ul><div class="kfoot"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div></div>';
+      document.body.appendChild(kb);
+      const inp = $('input', kb);
+      inp.addEventListener('input', () => { sel = 0; render(inp.value); });
+      inp.addEventListener('keydown', (e) => {
+        if (!shown.length) return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % shown.length; render(inp.value); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + shown.length) % shown.length; render(inp.value); }
+        else if (e.key === 'Enter') { e.preventDefault(); run(shown[sel]); }
+      });
+      kb.addEventListener('click', (e) => { const li = e.target.closest('li.it'); if (li) run(shown[+li.dataset.k]); else if (e.target === kb) closeK(); });
+      kb.addEventListener('pointermove', (e) => { const li = e.target.closest('li.it'); if (li && +li.dataset.k !== sel) { sel = +li.dataset.k; $$('li.it', kb).forEach((x) => x.classList.toggle('sel', x === li)); } });
+    }
+    sel = 0; const inp = $('input', kb); inp.value = ''; render('');
+    kb.hidden = false; requestAnimationFrame(() => kb.classList.add('on')); inp.focus();
+  };
+  $$('.kbar-btn').forEach((b) => b.addEventListener('click', openK));
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (kb && !kb.hidden) closeK(); else openK(); }
+    else if (e.key === 'Escape') closeK();
+  });
+
+  // case bar: current section, jump menu, reading progress
+  const bar = $('.cbar');
+  if (bar) {
+    const secs = $$('.sec'), head = $('.cs-hero') || $('.cs-head');
+    const cur = $('.cb-cur', bar), menu = $('.cb-menu', bar), btn = $('.cb-sec', bar), prog = $('.cb-prog', bar);
+    secs.forEach((s, i) => {
+      const lab = $('.sec-k i', s), num = $('.sec-k span', s);
+      s.id = s.id || 'sec-' + (i + 1); s.style.scrollMarginTop = '5rem';
+      const li = document.createElement('li');
+      li.innerHTML = `<a href="#${s.id}"><span>${num ? num.textContent : ''}</span>${lab ? lab.textContent : ''}</a>`;
+      menu.appendChild(li);
+    });
+    const links = $$('a', menu);
+    const setMenu = (o) => { menu.hidden = !o; btn.setAttribute('aria-expanded', String(o)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setMenu(menu.hidden); });
+    document.addEventListener('click', (e) => { if (!bar.contains(e.target)) setMenu(false); });
+    links.forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    let last = -2;
+    const upd = () => {
+      const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+      bar.classList.toggle('on', head ? head.getBoundingClientRect().bottom < 60 : y > 400);
+      prog.style.setProperty('--p', Math.min(1, y / Math.max(1, H)));
+      let idx = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) idx = i; });
+      if (idx !== last) {
+        last = idx;
+        const lab = idx < 0 ? null : $('.sec-k i', secs[idx]);
+        cur.textContent = lab ? lab.textContent : 'Overview';
+        cur.classList.remove('swap'); void cur.offsetWidth; cur.classList.add('swap');
+        links.forEach((a, i) => a.classList.toggle('cur', i === idx));
+      }
+    };
+    upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+  }
+
+  // draggable photo strip (mouse); touch scrolls natively
+  $$('.strip').forEach((st) => {
+    let down = false, x0 = 0, s0 = 0;
+    st.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; x0 = e.clientX; s0 = st.scrollLeft; st.setPointerCapture(e.pointerId); st.classList.add('drag'); });
+    st.addEventListener('pointermove', (e) => { if (down) st.scrollLeft = s0 - (e.clientX - x0); });
+    const up = () => { down = false; st.classList.remove('drag'); };
+    st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
   });
 })();
