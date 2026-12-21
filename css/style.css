@@ -623,10 +623,7 @@ body { background: var(--bg); }
 }
 @media (max-width: 900px) {
   .deckwrap { display: block; height: auto; min-height: 0; padding: 2.5rem 1.25rem 0; }
-  .ix { display: block; margin-bottom: 1.5rem; }
-  .ix ol, .ix-count, .ix-hint { display: none; }
-  .ix-f.chips { max-width: none; flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.25rem; padding: 0 1.25rem; width: calc(100% + 2.5rem); scrollbar-width: none; }
-  .ix-f.chips::-webkit-scrollbar { display: none; }
+  .ix { display: none; }
   .deck { --w: calc((100 * var(--vw) - 2.5rem) / .836); margin-top: 0; aspect-ratio: auto; height: auto; aspect-ratio: 4 / 5; width: 100%; }
   .card .copy { padding: 22px; } .card .copy-in { width: 100%; }
   .card .head img { width: 34px; height: 34px; border-radius: 8px; }
@@ -645,6 +642,7 @@ body { background: var(--bg); }
 .ix-f .chip i { font-size: .5625rem; }
 .ix-count i { font-style: normal; }
 .ix li[hidden], .dots button[hidden] { display: none; }
+
 
 /* opening caption above the deck */
 .opening { position: relative; height: calc(100svh - 4.15rem); display: grid; place-items: center; padding: 0 2.5rem; text-align: center; }
