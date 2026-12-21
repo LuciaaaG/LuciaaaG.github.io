@@ -350,6 +350,9 @@ html[data-intro="leaving"] .main .nav { animation: .45s ease-out backwards appea
 .phones { display: flex; justify-content: center; align-items: flex-end; gap: 2.5%; padding: 6% 4% 0; }
 .phones img { width: 22%; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.18)); }
 .phones.tight img { width: 26%; }
+.phones.trio { align-items: center; gap: 3%; padding: 7% 4%; }
+.phones.trio img { width: 21%; }
+.phones.trio img:nth-child(2) { width: 23.5%; }
 .screens { display: flex; justify-content: center; gap: 2.2%; padding: 6% 4%; }
 .screens img { width: 15%; border-radius: 1.1rem; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 18px 40px rgba(0,0,0,.12); }
 .ui-wide { padding: 5% 6%; }
