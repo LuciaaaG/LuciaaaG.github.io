@@ -546,7 +546,8 @@ CASES["twinkly"] = dict(
         + cards([("01", "Twinkly Prime", "A new app for desktop and mobile: home, devices, scenes, a community feed and an AI studio."),
                  ("02", "Onboarding flows", "Account creation, email verification for new and returning users, and the marketing-consent step."),
                  ("03", "Profile", "A profile that reflects what people create with their lights, not just their account details."),
-                 ("04", "Brand", "Twinkly Pop: identity, packaging, app skin and website for a new entry-level line.")]))
+                 ("04", "Brand", "Twinkly Pop: identity, packaging, app skin and website for a new entry-level line.")])
+        + fig(img("{A}tree-room", "Twinkly Prime on a tablet next to a lit Christmas tree", "cover-img"), "Twinkly Prime in context: the app sits next to the lights it controls.", panel="panel ar-16"))
     + sec(2, "Twinkly Prime", "A home for people who own more than one light.",
           p("Power users run many devices across rooms, and the mobile app made them jump between lists. Prime is a <strong>desktop-first</strong> app built around five places, always one click away in a quiet left rail:")
           + flow(["Home", "Devices", "Scenes", "Feed", "AI Studio"])
@@ -571,7 +572,8 @@ CASES["twinkly"] = dict(
                      (img("{A}m-aichat", "AI Studio conversation"), "panel dark pad ar-3-4", "AI Studio: “a cozy ambience with warm colours”."),
                      (img("{A}profile", "Profile"), "panel dark pad ar-3-4", "Profile with creator badges (see 07).")])
           + figs(2, [(img("{A}d-ai", "AI Studio start"), "panel", "AI Studio: start from text, a voice note or an image."),
-                     (img("{A}d-aichat", "AI Studio iteration"), "panel", "Iterate in conversation, then save to My Effects.")]))
+                     (img("{A}d-aichat", "AI Studio iteration"), "panel", "Iterate in conversation, then save to My Effects.")])
+          + fig(img("{A}tablet-editor", "Layout editor on a tablet", "cover-img"), "Layout editor: the mapped tree, editable point by point.", panel="panel ar-16"))
     + sec(5, "Verification", "The method matters less than what happens after.",
           p("Twinkly needed email verification for both first-time and returning users, plus the email template itself. I compared how other products verify an address and found that every variant reduces to two mechanisms: <strong>a one-time code or a link</strong>. Both are mature, so the experience is decided by everything around them.")
           + cards([("01", "Code, auto-filled", "A 6-digit code with paste and auto-fill, so the user never retypes it."),
