@@ -196,7 +196,7 @@ WORKSHOPS = [
      "Explored design for children's rehabilitation together with clinicians — research with care for vulnerable users."),
 ]
 EDUCATION = [
-    ("MSc, Digital and Interaction Design", "Politecnico di Milano", "2025 – 2027", ""),
+    ("MSc, Digital and Interaction Design", "Politecnico di Milano", "2025 – 2028", ""),
     ("BSc, Industrial Product Design", "Politecnico di Milano", "2022 – 2025", ""),
     ("Google UX Design Professional Certificate", "Google · Coursera", "2025", ""),
 ]
