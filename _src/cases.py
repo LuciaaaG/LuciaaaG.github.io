@@ -536,20 +536,21 @@ CASES["twinkly"] = dict(
           ("Timeline", "Jul 2026 – present"), ("Team", "NOI Creative design team, with Twinkly's marketing, product and tech leads"),
           ("Platforms", "Desktop · iOS · Android · Web · Packaging"), ("Methods", "Competitive analysis, IA, user flows, UI, components, brand identity")],
     tldr=[("Context", "Twinkly makes app-controlled LED lights. Its app had grown feature by feature, and each new need, from sign-up to marketing, was solved in isolation."),
-          ("Work", "Twinkly Prime (a new desktop and mobile app), email verification, marketing consent, the user profile, a 10th-anniversary concept and the Twinkly Pop brand."),
+          ("Work", "Twinkly Prime (a concept for a new desktop and mobile app), email verification, marketing consent, the user profile, a 10th-anniversary concept and the Twinkly Pop brand."),
           ("Approach", "Map the whole journey first, then design each screen as one step in it: fewer dead ends, clearer choices, one visual language."),
           ("My part", "Research, flows, wireframes and hi-fi UI across all workstreams, inside Twinkly's own design system, plus the full Twinkly Pop brand book. The new app is now live on the App Store and Google Play.")],
     body=
     sec(1, "Context", "One brand, many small journeys that did not yet connect.",
         p("Twinkly's lights are mapped by the phone camera, so every effect follows the real shape of a tree, a wall or a room. The product is magical; the software around it had grown in layers. New users met a long sign-up, a consent screen written like a contract, and a profile page that said nothing about them.",
           "At NOI Creative I worked on Twinkly as our main client, in weekly cycles with their marketing and product teams and regular alignment calls with the CTO and developers. The work came in parallel streams, so I treated them as <strong>one journey</strong>: discover, sign up, verify, agree, set up, create, share.")
-        + cards([("01", "Twinkly Prime", "A new app for desktop and mobile: home, devices, scenes, a community feed and an AI studio."),
-                 ("02", "Onboarding flows", "Account creation, email verification for new and returning users, and the marketing-consent step."),
+        + cards([("01", "Twinkly Prime", "A concept for a new desktop and mobile app: home, devices, scenes, a community feed and an AI studio."),
+                 ("02", "Onboarding flows", "Account creation, email verification for new and returning users, and the marketing-consent step, in the current app's design system."),
                  ("03", "Profile", "A profile that reflects what people create with their lights, not just their account details."),
                  ("04", "Brand", "Twinkly Pop: identity, packaging, app skin and website for a new entry-level line.")])
-        + fig(img("{A}tree-room", "Twinkly Prime on a tablet next to a lit Christmas tree", "cover-img"), "Twinkly Prime in context: the app sits next to the lights it controls.", panel="panel ar-16"))
+        + fig(img("{A}tree-room", "Twinkly Prime on a tablet next to a lit Christmas tree", "cover-img"), "Twinkly Prime in context (concept): the app sits next to the lights it controls.", panel="panel ar-16"))
     + sec(2, "Twinkly Prime", "A home for people who own more than one light.",
-          p("Power users run many devices across rooms, and the mobile app made them jump between lists. Prime is a <strong>desktop-first</strong> app built around five places, always one click away in a quiet left rail:")
+          p("<strong>Prime is a concept for a new direction, not the shipped app.</strong> It explores a new visual language for Twinkly, so it looks different from the onboarding and profile screens below, which were designed inside the current app's design system. What actually shipped is shown in <em>Launched</em>.",
+            "Power users run many devices across rooms, and the mobile app made them jump between lists. Prime is a <strong>desktop-first</strong> app built around five places, always one click away in a quiet left rail:")
           + flow(["Home", "Devices", "Scenes", "Feed", "AI Studio"])
           + p("The interface stays dark and neutral so the only strong colour on screen comes from the effects themselves. Gradients in the background are tinted by the scene that is playing, so the app <strong>feels lit by your own lights</strong>.")
           + fig(img("{A}prime-wall", "Twinkly Prime mobile screens: devices, effects and mood scenes", "cover-img"), "Prime on mobile: devices grouped by room, full-screen effect previews (Wave, Sparkle, Sunset) and mood scenes over the mapped tree.", panel="panel ar-16")
