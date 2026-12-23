@@ -135,7 +135,7 @@ def build_home():
         <span class="dd-pt dd-p1"><i></i>Problem</span>
         <span class="dd-pt dd-p2"><i></i>Solution</span>
         <span class="dd-ship">Live ↗</span>
-        <span class="dd-rep">repeat until it works · 5 rounds on OICO</span>
+        <span class="dd-rep">repeat until it works</span>
       </div>
       <ol class="dd-labels"><li class="rv" style="--d:0ms"><b>01</b><h3>Understand</h3><p>Go wide. Talk to people, then watch what they actually do.</p></li><li class="rv" style="--d:60ms"><b>02</b><h3>Define</h3><p>Narrow down to one problem worth solving, and how we'll measure it.</p></li><li class="rv" style="--d:120ms"><b>03</b><h3>Prototype</h3><p>Go wide again. Fidelity matches the question.</p></li><li class="rv" style="--d:180ms"><b>04</b><h3>Test</h3><p>Real users and standard measures decide what stays.</p></li><li class="rv" style="--d:240ms"><b>05</b><h3>Ship</h3><p>Pitch the work, align with developers and clients, hand off clean specs.</p></li></ol>
     </div>

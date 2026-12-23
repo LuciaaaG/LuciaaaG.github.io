@@ -31,7 +31,7 @@
   let pos = active, target = active;   // position along the ring, in cards
 
   // ---- geometry ----------------------------------------------------------
-  let W, H, cx, cy, w1, wn, w0, R0, R1, reach;
+  let W, H, cx, cy, w1, wn, w0, R0, R1, reach, h1;
   const AR = 1.7764;
   function measure() {
     W = wrap.clientWidth; H = wrap.clientHeight;
@@ -39,10 +39,11 @@
     const area = small ? H - 12 * rem : H;
     cx = W / 2; cy = area / 2; reach = small ? 1.9 : 2.6;   // cards further along the arc fade out
     w1 = small ? Math.min(W * .82, area * .42 * AR) : Math.min(H * .44 * AR, W - 36 * rem);
+    w1 = 2 * Math.round(w1 / 2); h1 = 2 * Math.round(w1 / AR / 2);
     wn = w1 * (small ? .58 : .5);
     R0 = Math.min(area * .38, W * .36); w0 = R0 * .6;
     R1 = ((w1 + wn) / 2 / AR + (small ? 14 : 26)) / Math.sin(STEP);
-    cells.forEach((c) => { c.style.width = w1 + 'px'; c.style.height = w1 / AR + 'px'; });
+    cells.forEach((c) => { c.style.width = w1 + 'px'; c.style.height = h1 + 'px'; });
     wrap.style.setProperty('--cw', w1 + 'px');
   }
   // z: 0 = small ring in the middle, 1 = big arc with its right edge in the middle
@@ -52,8 +53,8 @@
       const r = mod(i - pos + M / 2, M) - M / 2, th = -r * STEP;
       const f = 1 - clamp(Math.abs(r)), front = f * f * (3 - 2 * f);
       const s = (base + (w1 - base) * front * z * z) / w1 * (grow ? grow[i] : 1);
-      const x = ox + R * Math.cos(th) - w1 / 2, y = y0 + R * Math.sin(th) - w1 / AR / 2;
-      c.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${(-2.5 * (1 - z)).toFixed(2)}deg) scale(${s.toFixed(4)})`;
+      const x = ox + R * Math.cos(th) - w1 / 2, y = y0 + R * Math.sin(th) - h1 / 2, still = z === 1 && pos === target ? 0 : 2;
+      c.style.transform = `translate3d(${x.toFixed(still)}px,${y.toFixed(still)}px,0) rotate(${(-2.5 * (1 - z)).toFixed(2)}deg) scale(${s.toFixed(4)})`;
       c.style.opacity = grow && !grow[i] ? 0 : Math.max(1 - z, clamp((reach - Math.abs(r)) / .4));
       c.style.zIndex = front > .5 ? 3 : 1;
       c.style.visibility = c.style.opacity < .01 ? 'hidden' : 'visible';
@@ -74,11 +75,14 @@
     try { sessionStorage.setItem('deck-card', active); } catch (e) {}
   }
 
-  let phase = 'wait', raf = 0, last = 0, lock = 0;   // wait | intro | ready
+  const DAMP = 5.6, HOLD = 850;   // lower DAMP = heavier; HOLD = ms before the next wheel step
+  let vel = 0, phase = 'wait', raf = 0, last = 0, lock = 0;   // wait | intro | ready
   function tick(t) {
     const dt = Math.min(.05, (t - last) / 1000); last = t;
-    pos += (target - pos) * (1 - Math.exp(-dt * 8));
-    if (Math.abs(target - pos) < .0008) pos = target;
+    // critically damped spring: gathers speed slowly, brakes long, never overshoots
+    const x = pos - target, k = vel + DAMP * x, e = Math.exp(-DAMP * dt);
+    pos = target + (x + k * dt) * e; vel = (vel - DAMP * k * dt) * e;
+    if (Math.abs(target - pos) < .0008 && Math.abs(vel) < .01) { pos = target; vel = 0; }
     draw(1);
     raf = pos === target ? 0 : requestAnimationFrame(tick);
   }
@@ -186,13 +190,13 @@
     // coming back up from the content below: stop at the deck
     if (y > dY + 8) { if (dy < 0 && y + dy <= dY) { e.preventDefault(); glide(dY, 400); } return; }
     const gap = now - lastWheel; lastWheel = now;
-    if (dy > 0 && active === N - 1 && now - lock > 700) return;   // last project: scroll on
+    if (dy > 0 && active === N - 1 && now - lock > HOLD) return;   // last project: scroll on
     e.preventDefault();
-    if (now - lock < 700) { acc = 0; return; }
+    if (now - lock < HOLD) { acc = 0; return; }
     if (dy < 0 && active === 0) { if (opening && Math.abs(dy) > 4) glide(0, 900); return; }   // first: back to the caption
     if (gap > 200) acc = 0;
     acc += dy;
-    if (Math.abs(acc) > 38) { turn(acc > 0 ? 1 : -1); acc = 0; }
+    if (Math.abs(acc) > 60) { turn(acc > 0 ? 1 : -1); acc = 0; }
   }, { passive: false });
 
   addEventListener('keydown', (e) => {

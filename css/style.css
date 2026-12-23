@@ -538,7 +538,7 @@ body { background: var(--bg); }
 .ready .rg.front:hover img { transform: scale(1.025); }
 .deckwrap:not(.ready) .rg { pointer-events: none; }
 .ring-cap { position: absolute; z-index: 5; left: calc(50% + var(--cw, 40rem) / 2 + 2.5rem); right: 2.5rem; top: 50%; max-width: 19rem; transform: translateY(-50%); }
-.rc { animation: rc-in .5s var(--ease) backwards; }
+.rc { animation: rc-in .6s var(--ease) .22s backwards; }
 .rc h2 { margin: 0; font-size: 1.25rem; font-weight: 500; letter-spacing: -.025em; line-height: 1.2; color: var(--title); }
 .rc p { margin: .6rem 0 0; font-size: .875rem; line-height: 1.5; color: var(--corpo); text-wrap: pretty; }
 .rc a { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1rem; padding-bottom: .1rem; font-size: .8125rem; color: var(--title); border-bottom: 1px solid var(--line); transition: border-color .2s; }
