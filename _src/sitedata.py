@@ -13,8 +13,8 @@ BIO_SHORT = ("Product designer and Digital & Interaction Design MSc student at P
 
 # order = order on the home deck
 PROJECTS = [
-    dict(key="twinkly", name="Twinkly", kind="Smart-lights app, flows + brand · Internship",
-         desc="Internship work for Twinkly: a new desktop and mobile app, onboarding and consent flows, and the Twinkly Pop brand.",
+    dict(key="twinkly", name="Twinkly", kind="Smart-lights app and flows · Internship",
+         desc="Internship work for Twinkly: a concept for a new desktop and mobile app, plus onboarding, consent and profile flows.",
          theme="dark", base="#120a24", tag="2026 · Internship"),
     dict(key="noi", name="NOI Creative", kind="Agency website, motion design · Internship",
          desc="Website redesign for NOI Creative: two directions, the shipped motion-led site and a pixel-mosaic journal.",

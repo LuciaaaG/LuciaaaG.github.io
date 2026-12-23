@@ -751,3 +751,4 @@ body { background: var(--bg); }
 .how .hw-stats p { margin-top: .7rem; }
 @media (max-width: 900px) { .hw-stats b { font-size: 1.3rem; margin-top: 1.5rem; } }
 @media (max-width: 900px) { .screens.n2 img { width: 44%; } }
+.sec-b .cards + p { margin-top: 2.25rem; }

@@ -571,25 +571,24 @@ POP = [("#0B0B0F", "#F7F3EA"), ("#FF3EA5", "#0B0B0F"), ("#C6F432", "#0B0B0F"), (
 
 CASES["twinkly"] = dict(
     hero="twinkly/hero",
-    lede='Five months of product design for Twinkly, the Milan smart-lights brand: <em>a new app for desktop and mobile, the flows every new user passes through, and an identity for a new product line.</em>',
+    lede='Five months of product design for Twinkly, the Milan smart-lights brand: <em>a concept for a new desktop and mobile app, and the flows every new user passes through.</em>',
     meta=[("Role", "UI/UX Design Intern · NOI Creative"), ("Client", "Twinkly S.r.l., Milan"),
           ("Timeline", "Jul 2026 – present"), ("Team", "NOI Creative design team, with Twinkly's marketing, product and tech leads"),
-          ("Platforms", "Desktop · iOS · Android · Web · Packaging"), ("Methods", "Competitive analysis, IA, user flows, UI, components, brand identity")],
+          ("Platforms", "Desktop · iOS · Android · Web"), ("Methods", "Competitive analysis, IA, user flows, UI, components")],
     tldr=[("Context", "Twinkly makes app-controlled LED lights. Its app had grown feature by feature, and each new need, from sign-up to marketing, was solved in isolation."),
-          ("Work", "Twinkly Prime (a concept for a new desktop and mobile app), email verification, marketing consent, the user profile, a 10th-anniversary concept and the Twinkly Pop brand."),
+          ("Work", "Twinkly Prime (a concept for a new desktop and mobile app), email verification, marketing consent, and the user profile."),
           ("Approach", "Map the whole journey first, then design each screen as one step in it: fewer dead ends, clearer choices, one visual language."),
-          ("My part", "Research, flows, wireframes and hi-fi UI across all workstreams, inside Twinkly's own design system, plus the full Twinkly Pop brand book. The new app is now live on the App Store and Google Play.")],
+          ("My part", "Research, flows, wireframes and hi-fi UI across all workstreams, inside Twinkly's own design system. The new app is now live on the App Store and Google Play.")],
     body=
     sec(1, "Context", "One brand, many small journeys that did not yet connect.",
         p("Twinkly's lights are mapped by the phone camera, so every effect follows the real shape of a tree, a wall or a room. The product is magical; the software around it had grown in layers. New users met a long sign-up, a consent screen written like a contract, and a profile page that said nothing about them.",
           "At NOI Creative I worked on Twinkly as our main client, in weekly cycles with their marketing and product teams and regular alignment calls with the CTO and developers. The work came in parallel streams, so I treated them as <strong>one journey</strong>: discover, sign up, verify, agree, set up, create, share.")
         + cards([("01", "Twinkly Prime", "A concept for a new desktop and mobile app: home, devices, scenes, a community feed and an AI studio."),
                  ("02", "Onboarding flows", "Account creation, email verification for new and returning users, and the marketing-consent step, in the current app's design system."),
-                 ("03", "Profile", "A profile that reflects what people create with their lights, not just their account details."),
-                 ("04", "Brand", "Twinkly Pop: identity, packaging, app skin and website for a new entry-level line.")])
+                 ("03", "Profile", "A profile that reflects what people create with their lights, not just their account details.")])
         + fig(img("{A}tree-room", "Twinkly Prime on a tablet next to a lit Christmas tree", "cover-img"), "Twinkly Prime (concept)", panel="panel ar-16"))
     + sec(2, "Twinkly Prime", "A home for people who own more than one light.",
-          p("<strong>Prime is a concept for a new direction, not the shipped app.</strong> It explores a new visual language for Twinkly, so it looks different from the onboarding and profile screens below, which were designed inside the current app's design system. What actually shipped is shown in <em>Launched</em>. Twinkly's newest live feature, AI Studio, has since moved the same way, with a violet gradient instead of the app's usual coral: a sign that the more expressive direction Prime proposed is where the product is heading.",
+          p("<strong>Prime is a concept for a new direction, not the shipped app.</strong> It explores a new visual language for Twinkly, so it looks different from the onboarding and profile screens below, which were designed inside the current app's design system. Screens from the live app are shown in <em>Marketing consent</em> and <em>Profile</em>. Twinkly's newest live feature, AI Studio, has since moved the same way, with a violet gradient instead of the app's usual coral: a sign that the more expressive direction Prime proposed is where the product is heading.",
             "Power users run many devices across rooms, and the mobile app made them jump between lists. Prime is a <strong>desktop-first</strong> app built around five places, always one click away in a quiet left rail:")
           + flow(["Home", "Devices", "Scenes", "Feed", "AI Studio"])
           + p("The interface stays dark and neutral so the only strong colour on screen comes from the effects themselves. Gradients in the background are tinted by the scene that is playing, so the app <strong>feels lit by your own lights</strong>.")
@@ -646,37 +645,13 @@ CASES["twinkly"] = dict(
           + p("<strong>Live today.</strong> The shipped account page opens with identity and a level badge, then general settings, subscription and support. Settings is its own quiet page, grouped into device control, privacy and account, with marketing consent always within reach.")
           + fig(phones(["pf-live-account", "pf-live-settings"], cap_alt="Twinkly account and settings, captured from the live app"), "Account and settings, live app", panel="panel dark")
           + p("All of these screens were built with Twinkly's existing design system (8px grid, colour, type, controls, FX Wizard elements), extending components only where a new pattern was needed."))
-    + sec(8, "Twinkly Pop", "A louder sub-brand for an entry-level line.",
-          p("Twinkly Pop is the entry line: smart, colourful lights at a pop price, with the Twinkly app inside. The audience is younger and buys in the aisle or on Amazon, so the identity had to <strong>stand out on a shelf and stay unmistakably Twinkly</strong>. I built the full brand book: logo system, colour, type, graphic elements, tone of voice, packaging, retail, app, website, social and seasonal campaigns.")
-          + fig(img("{A}pop-logo", "Twinkly Pop logo"), "Logo", panel="panel")
-          + p("<strong>Black stage, neon lights.</strong> Pop Black is the stage, three neons are the lights, cream is for reading. Every text pairing passes WCAG AA, from lime on black (15.3:1) to violet on black (4.9:1).")
-          + swatches(POP)
-          + chips(["Bowlby One · display", "Permanent Marker · stickers", "Space Grotesk · text", "Light up your world.", "Big fun. Small price.", "Make it pop."])
-          + fig(img("{A}pop-box", "Twinkly Pop box"), "Packaging (concept)", panel="panel")
-          + p("<strong>App: free to start, Premium to keep the magic.</strong> Pop owners use the same Twinkly app with a Pop skin on the first screens. The freemium flow is designed to be honest: everything unlocked for seven days, Premium features clearly marked at home, and on the last day a real choice where <strong>free stays one tap away</strong>.")
-          + fig(phones(["pop-app-1", "pop-app-2", "pop-app-3", "pop-app-4"], cls="mock"), "App with Pop skin", panel="panel dark")
-          + fig(img("{A}pop-web", "Twinkly Pop website hero"), "Website hero", panel="panel"))
-    + sec(9, "Launched", "What shipped, and what changed on the way.",
-          p("The new Twinkly app is now live on the App Store and Google Play. The screens below are <strong>the shipped product</strong>, taken from Twinkly's App Store listing, not my mock-ups. Several ideas from the work above made it through, reshaped by engineering time, the release plan and the realities of a mobile-first launch.")
-          + fig(phones(["live-01", "live-02", "live-03"], cap_alt="Twinkly app as shipped"), "Mapping, gallery, ranking", panel="panel dark")
-          + fig(phones(["live-08", "live-07", "live-09"], cap_alt="Twinkly app as shipped"), "AI Studio, FX Wizard, controls", panel="panel dark")
-          + p("I also installed the live app and walked through it myself (December 2026). The first run is a welcome screen, a four-step tour (control, mapping, create, music), log-in, then pairing: choose the controller, search the network, done. Day-to-day use sits in five tabs: <strong>Controls, Gallery, Discover, Layout and Devices</strong>. Discover leads with seasonal stories (an Advent house, a “Twinkly, Twinkly, Little Star” tree), then the Top 10 ranking and effect bundles such as Frozen and Christmas.",
-              "The live app speaks the same visual language as my onboarding, consent and profile screens: a dotted night-sky background, one coral primary action, a dark secondary button and white line illustrations. Those screens were designed to drop into this system without a seam.")
-          + fig(phones(["app-welcome", "app-intro", "app-login", "app-done"], cap_alt="Twinkly app first run, captured from the live app"), "First run", panel="panel dark")
-          + fig(phones(["app-choose", "app-gallery", "app-layout", "app-controls"], cap_alt="Twinkly app main screens, captured from the live app"), "Pairing, gallery, layout, controls", panel="panel dark")
-          + figs(2, [(img("{A}app-discover", "Discover tab in the live Twinkly app"), "panel dark pad ar-3-4", "Discover"),
-                     (img("{A}app-ai", "Meet AI Studio, live Twinkly app"), "panel dark pad ar-3-4", "Meet AI Studio")])
-          + ba(["AI Studio as an open conversation, with a history of every result", "Feed: a social stream of photos of people's setups", "Profile with creator levels, achievements and rewards", "Desktop-first Prime with a left rail"],
-               ["AI Studio starts from a mood: “What's the mood today?” with chips (Chill, Romantic, Energetic, Christmas), a picture or a prompt", "Community became a ranking: Top 10 effects, weekly, monthly and Hall of Fame, downloadable in one tap", "Sharing moved to the effect itself: send by link or publish to the community", "Mobile-first release, with five tabs: Controls, Gallery, Discover, Layout, Devices"],
-               lb="My design", la="Shipped")
-          + p("The biggest lesson is in the right-hand column. The shipped app keeps the <strong>intent</strong> of each idea (start from a feeling, learn from other owners, share what you make) but chooses the cheapest form that delivers it. A ranking needs no moderation; mood chips need no blank page. That is a trade-off I would now propose myself, earlier.")
-          + figs(3, [(img("{A}live-04", "Share effects"), "panel dark pad ar-3-4", "Sharing"),
-                     (img("{A}live-05", "Paint light with a flick"), "panel dark pad ar-3-4", "Flick to cast light"),
-                     (img("{A}live-06", "All lights as one"), "panel dark pad ar-3-4", "All lights as one")])
-          + p('<small style="color:var(--sub)">Shipped screenshots: Twinkly app, App Store listing, 2026. © Twinkly S.r.l.</small>'))
-    + sec(10, "Reflection", "Designing inside a real product.",
-          p("Working for a live brand meant designing with constraints I never had at university: legal copy, existing components, developer effort, marketing calendars. The most useful habit I built was <strong>tracing every screen back to the journey around it</strong>. The consent screen, the verification step and the profile are small on their own; together they decide how a new owner feels in their first ten minutes.",
-            "Seeing the app ship taught me the second habit: <strong>design the intent, then offer the cheapest version of it</strong>, so the idea survives the roadmap.")),
+    + sec(8, "Outcome", "From separate screens to one first-run journey.",
+          p("The new Twinkly app is live on the App Store and Google Play. This is where each part of the work stands today.")
+          + cards([("Live", "Marketing consent", "Three benefit cards and two clear choices, in the app today with full-colour visuals."),
+                   ("Live", "Account and settings", "Identity first, then general settings and support. Privacy and consent sit on one page."),
+                   ("Concept", "Twinkly Prime", "Not shipped as designed. Some of its ideas, such as AI Studio, reached the live app in a simpler form.")])
+          + p("<strong>What I learned.</strong> Legal copy, existing components and developer time shaped every screen. The versions that shipped are simpler than my first designs, and they keep the same purpose. Next time I would bring that simpler version to the table earlier, next to the ambitious one.",
+              "<strong>What I would measure next.</strong> How many new users finish sign-up, how many accept marketing consent, and how many come back to their profile after the first week.")),
 )
 
 
