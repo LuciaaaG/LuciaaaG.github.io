@@ -287,40 +287,66 @@ CASES["oico"] = dict(
           p("Our answer is OICO: an IoT ecosystem that turns the TV into the centre of the room. <strong>Scenes</strong> like Work, Cinema or Relax reshape lights, devices and the TV itself, and <strong>low-friction co-presence</strong> lets friends watch and talk together from different homes.")
           + fig(img("{A}db-solution", "OICO solution overview"), "Home scenes", panel="panel dark")
           + fig('<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/0uxp0fZ4XHg" title="OICO concept video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>', "Concept video", panel="panel dark"))
-    + sec(5, "Scenes", "The whole screen changes with what you are doing.",
+    + sec(5, "Structure", "People think of the person first, then the action.",
+          p("Before drawing screens I needed to know where people expect things to be. An <strong>open card sort</strong> with 5 target users shaped the first structure, and an <strong>unmoderated tree test</strong> with 27 participants checked it across TV, remote and phone.",
+            "To reach a friend, people looked for the friend, as they do in a messaging app, not for a “call” menu. They also read Settings as a place for things that rarely change, so anything live had to sit somewhere else.")
+          + ba(["Friends", "Settings, for live actions", "Connected devices", "Next events", "Disconnect"],
+               ["Contacts", "Controls", "Scene devices", "Events calendar", "Forget device"], "First labels", "After testing")
+          + lst([("Weak spots", "Only half of the participants found how to call a friend, and 45% how to add a device to a scene. Both paths were redrawn."),
+                 ("Camera off", "In a call nobody should search a menu for privacy, so turning the camera off needed a direct control.")]))
+    + sec(6, "Scenes", "The whole screen changes with what you are doing.",
           p("The home dashboard adapts its colours, background and widgets to the active scene: <strong>productivity tools during working hours, immersive entertainment by evening</strong>, a calm clock at night.",
             "Creating a scene takes a few steps: pick the connected devices, set how they behave, and choose which TV widgets appear. When the scene starts, the whole room changes with it.")
           + fig(img("{A}db-scenes", "Home in four scenes"), "Work, None, Cinema, Sleep", panel="panel dark")
           + figs(2, [(img("{A}db-scene-active", "Active scene"), "panel dark ar-1", "Active scene"),
                      (img("{A}db-scene-create", "Create a scene"), "panel dark ar-1", "New scene")])
-          + fig(img("{A}db-store-room", "App store on the TV"), "App store", panel="panel dark"))
-    + sec(6, "Social", "Company without the effort of a call.",
+          + fig(img("{A}db-store-room", "App store on the TV"), "App store", panel="panel dark")
+          + figs(2, [(img("{A}ext-warm", "Alarm clock, lamp and diffuser in warm light", "cover-img"), "panel ar-1", "Alarm clock, lamp and diffuser"),
+                     (img("{A}ext-blue", "The same devices in blue light", "cover-img"), "panel ar-1", "Same devices, blue scene")]))
+    + sec(7, "Social", "Company without the effort of a call.",
           p("The social layer brings contacts, a shared events calendar and <strong>watch-together</strong> sessions into the TV itself, so inviting someone is as easy as choosing a film. Hands-free video calls on the big screen let friends share a moment without holding a phone.")
           + figs(2, [(img("{A}db-social", "Social home"), "panel dark ar-1", "Social home"),
                      (img("{A}db-friend", "Friend profile"), "panel dark ar-1", "Friend page")])
           + fig(img("{A}db-call", "Video call on the TV"), "Video call", panel="panel dark")
           + fig(img("{A}tv-social", "Home with social widgets"), "Home screen", panel="panel ink"))
-    + sec(7, "Companion", "The phone does what the remote does badly.",
+    + sec(8, "Remote", "Designed with the people who would hold it.",
+          p("I gave 11 people a blank remote and a sheet of buttons, without explaining the icons, and asked them to build their own. <strong>Nine added direct buttons for the core features</strong>, seven left out the number pad, and six chose a D-pad with a scroll wheel.",
+            "Foam models came next, to settle size and grip, then a first 3D print. Its walls were too thin to hold the lights, so the shell was thickened. In the final version the translucent resin <strong>glows in the colour of the active scene</strong>, power and volume sit on the sides, and the OK button doubles as a trackpad.")
+          + figs(2, [(img("{A}rm-foam", "Paper and foam models of the remote", "cover-img"), "panel ar-1", "Foam models"),
+                     (img("{A}rm-print", "First 3D print of the remote", "cover-img"), "panel ar-1", "First 3D print")])
+          + figs(2, [(img("{A}rm-glow-warm", "Final remote with warm light", "cover-img"), "panel ar-1", "Final remote, warm scene"),
+                     (img("{A}rm-glow-blue", "Final remote with blue light", "cover-img"), "panel ar-1", "Final remote, blue scene")]))
+    + sec(9, "Companion", "The phone does what the remote does badly.",
           p("Research showed that <strong>typing on a TV is the biggest source of friction</strong>. The companion app takes it away: onboarding, adding contacts and sending co-watching invites happen on the phone. It also controls ambience and devices, and works as the store for compatible lights and accessories.",
             "It uses the same warm, low-light visual language as the TV (Work Sans, amber accents on dark).")
           + fig(img("{A}db-app-screens", "Companion app screens"), "Companion app", panel="panel dark")
           + fig('<div class="phones trio">' + img("{A}app-ambience", "Ambience") + img("{A}app-ac", "Climate control") + img("{A}app-shop", "Shop") + '</div>', "Ambience, devices and shop", panel="panel dark")
           + fig(img("{A}db-app-hand", "Companion app in hand"), "App home", panel="panel dark"))
-    + sec(8, "Iteration", "Five phases, each one built on the last test.",
+    + sec(10, "Iteration", "Five phases, each one built on the last test.",
           p("We moved from information architecture to lo-fi, mid-fi, hi-fi and the final product, <strong>testing mostly with target users</strong> at every step: open card sorting and unmoderated tree testing for the IA, participatory prototyping and A/B tests for early drafts, then usability tests with SEQ, PREMO and UEQ.",
             "Two problems kept recurring: <strong>ambiguous labelling</strong> and a <strong>lack of confirmation</strong> after actions like starting a scene or sending an invite.")
           + fig(img("{A}db-process", "Prototyping process"), "Prototyping process", panel="panel dark")
+          + p("For the high-fidelity test, 15 people used OICO in a room set up like a home, with lamps that changed with the scene. A phone web app stood in for the remote: each press went through a small Node.js server to the Figma prototype on the TV, so it reacted like a real one.")
+          + fig(img("{A}proto-net", "Connections in the Figma prototype"), "Figma prototype, every D-pad step wired", panel="panel dark")
+          + figs(2, [(img("{A}show-setup", "Test room with TV, lamp and remote", "cover-img"), "panel ar-4-3", "Test room"),
+                     (img("{A}show-test", "Participants using the TV prototype", "cover-img"), "panel ar-4-3", "Test session")])
+          + p("<strong>Creating a scene.</strong> Moving between steps meant going down to a button each time. Now left and right on the D-pad do it, and a bar shows how many steps are left.")
+          + figs(2, [(img("{A}it-create-a", "Scene creation before"), "panel", "Before"), (img("{A}it-create-b", "Scene creation after"), "panel", "After")])
+          + p("<strong>Finding invites.</strong> Seven of the 15 could not find a pending invite. I first added a bell, which was still easy to miss, then gave invites their own banner on the Social page.")
+          + figs(2, [(img("{A}it-social-a", "Social page with the bell"), "panel", "Bell"), (img("{A}it-social-b", "Social page with the pending invites banner"), "panel", "Banner")])
+          + p("<strong>Adding a scene.</strong> The plus icon alone was easy to miss, so it got a label.")
+          + figs(2, [(img("{A}it-new-a", "Scenes page with a plus icon"), "panel", "Before"), (img("{A}it-new-b", "Scenes page with a Create new button"), "panel", "After")])
           + ba(["Labels described technology, not intent", "Actions gave no visible confirmation", "Scene and invite buried in menus", "A call button users rarely needed"],
                ["Labels rewritten around what people want to do", "Clear feedback after every state change", "Scene and invite shortcuts moved to the top of the remote", "Call button removed, simplifying the remote"]))
-    + sec(9, "Validation", "Measured improvements, not just better-looking screens.",
-          p("Target users tested the complete ecosystem with heuristic and usability evaluations, and we compared the results with the legacy smart TVs tested during research.")
+    + sec(11, "Validation", "Measured improvements, not just better-looking screens.",
+          p("Target users tested the complete ecosystem with heuristic and usability evaluations, and we compared the results with the legacy smart TVs tested during research. <strong>Everyone completed all seven tasks.</strong> The comparison is a guide, not a proof: in the first round people used TVs they already knew.")
           + fig(img("{A}db-metrics", "PREMO and SEQ results"), "PREMO and SEQ results", panel="panel dark")
-          + lst([("Task ease (SEQ)", "Core tasks became easier: screen mirroring, downloading an app and setting a timer all improved."),
-                 ("Emotion (PREMO)", "More positive emotions overall; the one spike in boredom pointed us to onboarding pace."),
-                 ("Experience (UEQ)", "Improvements across scales, especially efficiency, dependability and perspicuity."),
+          + lst([("Task ease (SEQ)", "Screen mirroring improved the most and scored the full 7. Downloading an app also got easier; setting a timer was already easy and changed little."),
+                 ("Emotion (PREMO)", "Shame, anger and contempt dropped. Boredom went up, and people traced it to the long manual setup of a scene. Ready-made templates for Sleep, Work and Movie are the next step."),
+                 ("Experience (UEQ)", "Improvements across scales, especially efficiency, dependability and perspicuity. Stimulation stayed the lowest, in line with the boredom result."),
                  ("Companion app", "Validated with no major usability issues across Ambience, Social, Shop and device control.")])
           + fig(img("{A}kit-scene2", "OICO kit next to a TV"), "Final concept"))
-    + sec(10, "Reflection", "What I learned.",
+    + sec(12, "Reflection", "What I learned.",
           p("The pivot was the most valuable decision of the project: it came from looking at cost and adoption, not just user desirability. Working in a team of five, I learned to <strong>let metrics settle debates</strong>: SEQ and UEQ results made design discussions faster and kinder.",
             "Team: Diana Berselli, Diletta B. Canè, Lucia Guan, Vittorio Paltrinieri, Denny Shu.")),
 )
