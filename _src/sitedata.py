@@ -46,3 +46,20 @@ PROJECTS = [
 ]
 for p in PROJECTS:
     p["href"] = f"work/{p['key']}.html"
+
+# home grid: outcome-led headline, platform filters, year, context
+EXTRA = {
+    "twinkly": ("A clearer app and first-run journey for a smart-lights brand, now live on iOS and Android.", ["Mobile", "Web", "Brand"], "2026", "Internship"),
+    "noi": ("A motion-led studio website: two directions, one chosen and shipped.", ["Web"], "2026", "Internship · Live"),
+    "flowy": ("Helping people with ADHD start tasks sooner and recover from distraction.", ["Mobile", "Wearable"], "2025", "iOS + watchOS"),
+    "mico": ("Following a recipe on your phone without touching it.", ["Mobile", "Physical"], "2025", "iOS + IoT"),
+    "oico": ("Turning a passive TV into a social hub, tested over five prototype rounds.", ["TV", "Mobile", "Physical"], "2026", "TV + companion app"),
+    "entanglement": ("A web player where audio, artworks and transcript move on one map.", ["Web"], "2025", "Responsive web"),
+    "anescape": ("A wearable game that gets kids moving and caring about endangered animals.", ["Wearable", "Mobile"], "2025", "Solo project"),
+    "stepwise": ("Keeping stroke rehabilitation going at home, as a hospital service.", ["Service", "Mobile", "Physical"], "2024", "Service design"),
+    "huo": ("Candles that respond to a conversation and keep phones off the table.", ["Physical"], "2025", "Tangible"),
+    "cubi": ("Letting children keep playing with what they build, through AR.", ["Physical"], "2025", "AR + Unity"),
+}
+FILTERS = ["Mobile", "Web", "Wearable", "TV", "Service", "Physical"]
+for p in PROJECTS:
+    p["headline"], p["cats"], p["year"], p["ctx"] = EXTRA[p["key"]]

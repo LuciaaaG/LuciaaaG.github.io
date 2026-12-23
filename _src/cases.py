@@ -147,48 +147,74 @@ CASES["oico"] = dict(
     lede='A TV kit, remote, camera and app for <em>watching together, even when apart.</em>',
     meta=[("Role", "Research, interaction design, UI, testing"), ("Timeline", "Feb – Jun 2026"),
           ("Team", "5 designers"), ("Context", "MSc Digital &amp; Interaction Design, PoliMi"),
-          ("Platforms", "TV OS · iOS companion · hardware kit"), ("Methods", "Expert review, card sorting, co-design, usability tests, A/B, SUS, UEQ, SEQ, PREMO")],
-    tldr=[("Problem", "More people live alone or far from family. Co-presence tools are fragmented, and shared screens at home turn into isolated ones."),
-          ("Approach", "Mixed-method research, card sorting and co-design, then three rounds of prototypes tested with standard UX metrics."),
-          ("Solution", "A plug-in kit that turns any TV into a social, scene-aware hub, with a companion app for ambience, devices and friends."),
+          ("Platforms", "TV OS · iOS companion · hardware kit"), ("Methods", "Expert review, card sorting, tree testing, co-design, usability tests, A/B, SUS, UEQ, SEQ, PREMO")],
+    tldr=[("Problem", "Remote workers in small apartments struggle to switch off and feel isolated, while the biggest screen at home, the TV, sits passive."),
+          ("Approach", "Expert reviews of 7 TV systems, tests with 10 target users, an 87-person survey, then five prototyping phases, each one tested."),
+          ("Solution", "A plug-in kit and companion app that turn any TV into a scene-aware, social hub: Work, Cinema, Relax, and co-watching with friends."),
           ("Outcome", "Final tests improved task ease (SEQ) on core flows and UEQ efficiency, dependability and perspicuity; the app showed no major usability issues.")],
     body=
     sec(1, "Context", "The living-room TV used to bring people together. Now it mostly doesn't.",
-        p("Single-person households keep growing, and families are spread across cities and countries. Video calls exist, streaming exists, but <strong>watching something together at a distance</strong> still means juggling apps, links and phones.",
-          "At home, multipurpose rooms make it hard to switch between watching, working and relaxing — the TV doesn't know what the room is for.")
+        p("Single-person households keep growing, and more people work from home in small apartments. The same room is office, cinema and living room, so it is hard to <strong>detach from work</strong>, and days pass with little real contact with anyone.",
+          "Meanwhile the largest display in the home, the TV, sits passive. Video calls exist, streaming exists, but <strong>watching something together at a distance</strong> still means juggling apps, links and phones.")
         + stats([("29%", "of US households were single-person in 2022"), ("60%", "of surveyed users find current co-presence tools fragmented"), ("80%", "struggle to separate activities in multipurpose spaces")])
         + fig(img("{A}tv-room", "TV in a living room"), "The starting point: a normal TV in a normal living room."))
-    + sec(2, "Research", "Research methods chosen for each question, not for the checklist.",
-          p("We started with expert reviews and heuristic evaluation of existing TV systems, then used <strong>card sorting</strong> to shape the information architecture and <strong>co-design sessions</strong> to explore what “together” means for different people.",
-            "Questionnaires and semi-structured interviews defined our priorities; a feature prioritisation matrix kept scope honest.")
-          + chips(["Expert review", "Heuristic evaluation", "Cognitive walkthrough", "Card sorting", "Questionnaire", "Co-design", "Semi-structured interviews", "Usability testing", "A/B testing", "SUS", "UEQ", "SEQ", "PREMO", "Prioritisation matrix"]))
+    + sec(2, "Research", "Three methods, one question: what do today's smart TVs get wrong?",
+          p("We ran <strong>expert reviews of 7 TV ecosystems</strong> (heuristic evaluation and cognitive walkthrough), <strong>user tests with 10 remote workers</strong> followed by semi-structured interviews, and a <strong>questionnaire with 87 respondents</strong> on smart-TV habits.",
+            "The insights were consistent: people want the room to adapt to their routine, want company that feels natural rather than scheduled, and want to stay in control of what others can see.")
+          + fig(img("{A}db-research", "Research process"), "Research process: expert reviews → user tests (usability, hierarchical task analysis, SEQ, UEQ, PREMO) → interviews, plus a questionnaire.", panel="panel dark")
+          + cards([("01", "Flexible ambience", "Use IoT to adapt the home to the user's different daily activities."),
+                   ("02", "Remote social moments", "Enable meaningful co-presence and co-watching with people who are far away."),
+                   ("03", "Privacy and autonomy", "Let users control their visibility status in every social feature.")])
+          + chips(["Expert review", "Heuristic evaluation", "Cognitive walkthrough", "Hierarchical task analysis", "Questionnaire", "Semi-structured interviews", "Card sorting", "Tree testing", "Co-design", "Usability testing", "A/B testing", "5-second test", "SUS", "UEQ", "SEQ", "PREMO"]))
     + sec(3, "Pivot", "From a whole new TV to a kit that upgrades the one you have.",
-          p("Our first direction was a complete smart TV. Technical and commercial analysis showed it would be expensive and slow to adopt. We pivoted to an <strong>external kit</strong> — a hub, camera, remote and ambient lights — that plugs into any existing TV.",
+          p("Our first direction was a complete smart TV. Technical and commercial analysis showed it would be expensive and slow to adopt. We pivoted to an <strong>external kit</strong> that plugs into any existing TV.",
             "The decision cut the cost of entry and let the experience live mostly in software, where we could iterate quickly.")
+          + fig(img("{A}db-hardware", "TV stick, remote and webcam"), "The kit: a plug-and-play TV stick, a remote with a trackpad and shortcuts, and a webcam with a physical tilt-back privacy hinge.", panel="panel dark")
+          + cards([("Stick", "Plug and play", "Connects to any TV through HDMI; no new screen to buy."),
+                   ("Remote", "Trackpad and shortcuts", "Scene and invite shortcuts sit on top, so the main actions are one press away."),
+                   ("Webcam", "Privacy by hinge", "Tilting the camera back physically covers the lens: privacy you can see.")])
           + figs(2, [(img("{A}kit-box", "OICO kit packaging", "cover-img"), "panel ar-4-3", "The kit: hub, camera, remote and lights."),
                      (img("{A}hands", "Prototype of the remote", "cover-img"), "panel ar-4-3", "Testing the physical remote prototype.")]))
-    + sec(4, "Design", "Scenes, widgets and a social layer on the TV.",
-          p("The home screen adapts to the current <strong>scene</strong> — Cinema, Work, Relax — adjusting lights and devices and surfacing what matters now. Widgets bring recent apps, next events and friends within one click of the remote.",
-            "The social layer brings contacts, a shared events calendar and <strong>watch-together</strong> sessions into the TV itself, so inviting someone is as easy as choosing a film.")
-          + fig('<div class="ui-stack">' + img("{A}tv-home", "TV home with scenes") + img("{A}tv-social", "Social home") + '</div>', "Scene-aware home and social home on the TV.", panel="panel ink")
-          + figs(2, [(img("{A}tv-contacts"), "panel ink ui-wide", "Contacts, events calendar and invites."),
-                     (img("{A}tv-store"), "panel ink ui-wide", "App store with entertainment, fitness and productivity.")]))
-    + sec(5, "Iteration", "Three rounds: lo-fi, mid-fi, hi-fi — each one tested.",
-          p("We moved from sketches and lo-fi wireframes to mid-fi and hi-fi prototypes, running usability tests and an A/B test at each step. Two problems kept recurring: <strong>ambiguous labelling</strong> and a <strong>lack of confirmation</strong> after actions like starting a scene or sending an invite.")
+    + sec(4, "Solution", "How might we help remote workers in small apartments feel less alone in their daily routines?",
+          p("Our answer is OICO: an IoT ecosystem that turns the TV into the centre of the room. <strong>Scenes</strong> like Work, Cinema or Relax reshape lights, devices and the TV itself, and <strong>low-friction co-presence</strong> lets friends watch and talk together from different homes.")
+          + fig(img("{A}db-solution", "OICO solution overview"), "One home, several scenes: the TV suggests what to do next, and lights and devices follow.", panel="panel dark")
+          + fig('<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/0uxp0fZ4XHg" title="OICO concept video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>', "Concept video.", panel="panel dark"))
+    + sec(5, "Scenes", "The whole screen changes with what you are doing.",
+          p("The home dashboard adapts its colours, background and widgets to the active scene: <strong>productivity tools during working hours, immersive entertainment by evening</strong>, a calm clock at night.",
+            "Creating a scene takes a few steps: pick the connected devices, set how they behave, and choose which TV widgets appear. When the scene starts, the whole room changes with it.")
+          + fig(img("{A}db-scenes", "Home in four scenes"), "The same home in Work, None, Cinema and Sleep.", panel="panel dark")
+          + figs(2, [(img("{A}db-scene-active", "Active scene"), "panel dark ar-1", "Active scene: what is on now, what comes next, and the devices involved."),
+                     (img("{A}db-scene-create", "Create a scene"), "panel dark ar-1", "Create a scene: choose what the TV should do when the scene starts.")])
+          + fig(img("{A}db-store-room", "App store on the TV"), "The app store in context: recents, entertainment, productivity and fitness.", panel="panel dark"))
+    + sec(6, "Social", "Company without the effort of a call.",
+          p("The social layer brings contacts, a shared events calendar and <strong>watch-together</strong> sessions into the TV itself, so inviting someone is as easy as choosing a film. Hands-free video calls on the big screen let friends share a moment without holding a phone.")
+          + figs(2, [(img("{A}db-social", "Social home"), "panel dark ar-1", "Social home: contacts, events calendar, pending invites and suggestions."),
+                     (img("{A}db-friend", "Friend profile"), "panel dark ar-1", "A friend's page: what you will watch together next, and pending invites.")])
+          + fig(img("{A}db-call", "Video call on the TV"), "Hands-free video call on the TV, with the webcam on top of the screen.", panel="panel dark")
+          + fig(img("{A}tv-social", "Home with social widgets"), "The home screen keeps friends close: the next cinema event, what to keep watching, and who is online.", panel="panel ink"))
+    + sec(7, "Companion", "The phone does what the remote does badly.",
+          p("Research showed that <strong>typing on a TV is the biggest source of friction</strong>. The companion app takes it away: onboarding, adding contacts and sending co-watching invites happen on the phone. It also controls ambience and devices, and works as the store for compatible lights and accessories.",
+            "It uses the same warm, low-light visual language as the TV (Work Sans, amber accents on dark).")
+          + fig(img("{A}db-app-screens", "Companion app screens"), "Companion app: calls, screen mirroring, device detail and pairing a new device.", panel="panel dark")
+          + fig('<div class="phones trio">' + img("{A}app-ambience", "Ambience") + img("{A}app-ac", "Climate control") + img("{A}app-shop", "Shop") + '</div>', "Ambience, device control and shop.", panel="panel dark")
+          + fig(img("{A}db-app-hand", "Companion app in hand"), "Home: mirroring, remote control, contacts and the next shared event.", panel="panel dark"))
+    + sec(8, "Iteration", "Five phases, each one built on the last test.",
+          p("We moved from information architecture to lo-fi, mid-fi, hi-fi and the final product, <strong>testing mostly with target users</strong> at every step: open card sorting and unmoderated tree testing for the IA, participatory prototyping and A/B tests for early drafts, then usability tests with SEQ, PREMO and UEQ.",
+            "Two problems kept recurring: <strong>ambiguous labelling</strong> and a <strong>lack of confirmation</strong> after actions like starting a scene or sending an invite.")
+          + fig(img("{A}db-process", "Prototyping process"), "Prototyping process: methods and number of participants in each phase.", panel="panel dark")
           + ba(["Labels described technology, not intent", "Actions gave no visible confirmation", "Scene and invite buried in menus", "A call button users rarely needed"],
                ["Labels rewritten around what people want to do", "Clear feedback after every state change", "Scene and invite shortcuts moved to the top of the remote", "Call button removed, simplifying the remote"]))
-    + sec(6, "Validation", "Measured improvements, not just better-looking screens.",
-          p("In the final round we compared the new design against the previous iteration on the same core tasks.")
-          + lst([("Task ease (SEQ)", "Core tasks became easier — screen mirroring, downloading an app and setting a timer all improved."),
+    + sec(9, "Validation", "Measured improvements, not just better-looking screens.",
+          p("Target users tested the complete ecosystem with heuristic and usability evaluations, and we compared the results with the legacy smart TVs tested during research.")
+          + fig(img("{A}db-metrics", "PREMO and SEQ results"), "PREMO emotions and SEQ task ease: final OICO tests (yellow) against the research-phase tests (grey).", panel="panel dark")
+          + lst([("Task ease (SEQ)", "Core tasks became easier: screen mirroring, downloading an app and setting a timer all improved."),
                  ("Emotion (PREMO)", "More positive emotions overall; the one spike in boredom pointed us to onboarding pace."),
                  ("Experience (UEQ)", "Improvements across scales, especially efficiency, dependability and perspicuity."),
-                 ("Companion app", "Validated with no major usability issues across Ambience, Social, Shop and device control.")]))
-    + sec(7, "Companion", "The phone as remote, room controller and social inbox.",
-          p("The companion app controls ambience and devices, extends the social features and offers a shop for compatible lights and accessories — designed with the same warm, low-light visual language as the TV (Work Sans, amber accents on dark).")
-          + fig('<div class="phones">' + img("{A}app-ambience", "Ambience") + img("{A}app-ac", "Climate control") + img("{A}app-shop", "Shop") + '</div>', "Ambience, device control and shop.", panel="panel dark")
+                 ("Companion app", "Validated with no major usability issues across Ambience, Social, Shop and device control.")])
           + fig(img("{A}kit-scene2", "OICO kit next to a TV"), "Final concept: the kit upgrades any TV into a shared space."))
-    + sec(8, "Reflection", "What I learned.",
-          p("The pivot was the most valuable decision of the project: it came from looking at cost and adoption, not just user desirability. Working in a team of five, I learned to <strong>let metrics settle debates</strong> — SEQ and UEQ results made design discussions faster and kinder.")),
+    + sec(10, "Reflection", "What I learned.",
+          p("The pivot was the most valuable decision of the project: it came from looking at cost and adoption, not just user desirability. Working in a team of five, I learned to <strong>let metrics settle debates</strong>: SEQ and UEQ results made design discussions faster and kinder.",
+            "Team: Diana Berselli, Diletta B. Canè, Lucia Guan, Vittorio Paltrinieri, Denny Shu.")),
 )
 
 # =====================================================================  BARSETTO
@@ -245,7 +271,7 @@ CASES["stepwise"] = dict(
         p("Most post-stroke rehabilitation happens at home, and climbing stairs is one of the hardest daily activities to regain. At home, patients lose professional feedback and the fear of falling makes them avoid practice.")
         + stats([("80%", "continue rehabilitation at home after discharge"), ("85%", "of stroke survivors experience gait disorders"), ("6+ mo", "of rehabilitation typically needed"), ("60%", "have difficulty climbing stairs")])
         + figs(2, [(img("{A}hospital", "Rehabilitation hospital", "cover-img"), "panel ar-4-3", "Field study, San Zhi Rehabilitation Hospital, Feb 2024."),
-                   ('<div style="padding:8%">' + img("{A}stakeholders", "Stakeholder map") + '</div>', "panel ar-4-3", "Stakeholder map around the patient.")]))
+                   (img("{A}stakeholders", "Stakeholder map", "fit-card"), "panel pad ar-4-3", "Stakeholder map around the patient.")]))
     + sec(2, "Insight", "The hospital-to-home transition is where continuity breaks.",
           p("Interviews with patients, families and therapists pointed to the same moment: discharge. In hospital there is equipment and feedback; at home, there is uncertainty.")
           + quote("Professional feedback boosts confidence. Fear of falling limits independent practice.", "Key insight from interviews")
@@ -271,6 +297,10 @@ CASES["stepwise"] = dict(
     + sec(6, "Service", "Designing the whole journey, not just the touchpoints.",
           p("A storyboard and service blueprint described every step from discharge to recovery — who does what, which touchpoint is involved and what happens behind the scenes.")
           + fig(img("{A}storyboard", "Service storyboard"), "Storyboard: from hospital discharge to independent training at home.", panel="panel")
+          + p("The <strong>service blueprint</strong> follows the patient through four phases (hospital, transition, home rehabilitation, follow-up) and lays out, for each step, the physical evidence, what the patient does, what caregivers and hospital staff do on stage, and the backstage actions and support systems that make it work.")
+          + fig('<a href="{A}blueprint.webp" target="_blank" rel="noopener">' + img("{A}blueprint", "Service blueprint") + '</a>', "Service blueprint: hospital phase → transition plan → home rehabilitation → follow-up and optimisation. Open for full size.", panel="panel")
+          + p("The <strong>business model canvas</strong> makes the service viable: the kit is rented rather than sold, hospitals and community rehabilitation centres are the main channels, and revenue comes from equipment rental, hospital partnerships, healthcare funding and insurance reimbursement, and subscription-based programmes.")
+          + fig('<a href="{A}bmc.webp" target="_blank" rel="noopener">' + img("{A}bmc", "Business model canvas") + '</a>', "Business model canvas: partners, activities, resources, value proposition, relationships, channels, segments, costs and revenue. Open for full size.", panel="panel")
           + figs(3, [(img("{A}illu-1", "", "cover-img"), "panel ar-1", ""), (img("{A}illu-2", "", "cover-img"), "panel ar-1", ""), (img("{A}illu-4", "", "cover-img"), "panel ar-1", "")]))
     + sec(7, "Reflection", "Service thinking for product design.",
           p("StepWise showed me that the most important design work often sits between touchpoints — in handovers, roles and trust. It's how I now approach any product with multiple actors, whether a patient and a therapist or a customer and a support team.")),
@@ -453,7 +483,11 @@ CASES["entanglement"] = dict(
     + sec(3, "Website", "A listening interface, not a list of links.",
           p("Podcast sites usually stop at a play button. Ours turns each episode into a space to explore: <strong>the series is a 3D cloud of dots you can drag and rotate</strong>. Artworks discussed in the episode light up as the audio reaches them.",
             "The layout is a small window system: episodes on the left, the artwork in focus, the live transcript on the right and a persistent player at the bottom. Every panel can be collapsed, so the map can take over.")
-          + fig(img("{A}site", "Entanglement website"), "The web player: episodes, map, artwork, transcript and audio in one view.", panel="panel grey")
+          + fig('<div class="browser"><i><b></b><b></b><b></b><span>at-tom.github.io/ENTANGLEMENT-webplayer</span></i>'
+                '<video class="mv" src="{A}site-demo.mp4" poster="{A}site-demo-poster.webp" muted loop playsinline preload="none"></video></div>',
+                'The live web player: hover a dot for the artwork’s details, drag to rotate the map, hover an episode to light up its two sections, then press play and the artwork window follows the narration. <a href="https://at-tom.github.io/ENTANGLEMENT-webplayer/" target="_blank" rel="noopener">Try it live</a>.', panel="panel grey pad")
+          + fig(img("{A}mock-desk", "Web player on a laptop and a phone", "cover-img"), "One player for desktop and mobile.", panel="panel ar-3-2")
+          + fig(img("{A}site", "Entanglement website"), "The full layout: episodes, map, artwork, transcript and audio in one view.", panel="panel grey")
           + figs(3, [(img("{A}ui-episodes", "Episode list"), "panel grey pad ar-3-4", "Episode list: number, sections and title, with colour-coded dots."),
                      (img("{A}ui-artwork", "Artwork window"), "panel grey pad ar-3-4", "Artwork window: updates when the narration mentions a new work."),
                      (img("{A}ui-transcript", "Transcript panel"), "panel grey pad ar-3-4", "Transcript: read along, or skim before listening.")])
@@ -464,8 +498,14 @@ CASES["entanglement"] = dict(
                  ("03", "Collapsible panels", "Panels minimise to their title bar, so people choose between reading, looking and just listening."),
                  ("04", "Works on mobile", "On small screens, panels re-stack and touch gestures replace hover, so the same map can be explored on a phone.")])
           + figs(2, [(img("{A}ui-mesh", "Dot cloud"), "panel grey pad ar-4-3", "The map: dots glow as the narration moves through the series."),
-                     (img("{A}poster", "Event poster", "cover-img"), "panel ar-4-3", "The identity extended to print, for a live-coding event.")]))
-    + sec(5, "Reflection", "What a podcast taught me about interface design.",
+                     (img("{A}mock-mobile", "Mobile web player", "cover-img"), "panel ar-4-3", "On mobile the panels stack: artwork, episode list and the event poster, with the player always at the bottom.")]))
+    + sec(5, "Identity &amp; launch", "From a web player to a live event.",
+          p("The pixel-dot lettering and the three signal colours carry the brand beyond the screen. To launch the series we planned a <strong>live-coding performance at Spazio Maiocchi in Milan</strong> (18.12.25), with the episode figures projected at room scale.")
+          + fig(img("{A}ev-launch", "Live-coding launch event", "cover-img"), "Launch event concept: the identity projected at room scale.", panel="panel ar-3-2")
+          + figs(2, [(img("{A}posters-wall", "Event posters on a wall", "cover-img"), "panel ar-4-3", "Posters for the launch, one colour pairing per episode."),
+                     (img("{A}poster-pillar", "Event poster on a pillar", "cover-img"), "panel ar-4-3", "In context, in the venue.")])
+          + fig(img("{A}tote", "Entanglement tote bag", "cover-img"), "Merchandise for the launch event.", panel="panel ar-3-2"))
+    + sec(6, "Reflection", "What a podcast taught me about interface design.",
           p("Designing around audio meant the interface had to <strong>support attention instead of competing for it</strong>. The best decisions were about restraint: one accent colour per section, panels that disappear when not needed, and a single timeline that drives everything.",
             "Next, I'd test how people move between listening and reading, and simplify the first-time experience: right now the map is beautiful but needs a short onboarding.")),
 )
@@ -586,8 +626,9 @@ CASES["twinkly"] = dict(
     + sec(6, "Marketing consent", "From a legal step to a reason to say yes.",
           p("Right after sign-up, the app asked users to accept emails and notifications. The original screen was one envelope icon and a paragraph. I rewrote it around <strong>what the user gets</strong> and turned it into a short, swipeable carousel of three concrete benefits, each with its own illustration.")
           + ba(["Generic copy: “stay one step ahead”", "One icon, no example of what you receive", "Feels like a terms-and-conditions step"],
-               ["Three concrete benefits, one per card", "Illustrations show the actual content: new products, holidays, offers", "Same honest choice: “Yes, agree” or “Maybe later”"])
-          + fig(phones(["mc-old", "mc-new", "mc-2", "mc-3"]), "Before → after: earlier access to new products, holiday reminders &amp; ideas, exclusive offers &amp; rewards.", panel="panel dark"))
+               ["Three concrete benefits, one per card", "Pictures show the actual content: new effects, offers, new products", "Same honest choice: “Yes, agree” or “Maybe later”"])
+          + fig(phones(["mc-old", "mc-live-1", "mc-live-2", "mc-live-3"], cap_alt="Twinkly marketing consent, before and live"), "Before → live in the app today: discover the upcoming magic · exclusive deals &amp; special offers · earlier access to new products.", panel="panel dark")
+          + p("The live version keeps the structure: three swipeable cards, one benefit each, and the same two choices. The line illustrations I started from became full-colour product visuals."))
     + sec(7, "Profile", "A profile that shows what you make, and gives a reason to come back.",
           p("The old profile listed account fields. Before drawing anything I benchmarked the existing Twinkly app against smart-home apps (Philips Hue, LG ThinQ and others) and asked a simple question: <strong>why should Twinkly change its profile at all?</strong> The answers became the brief: better retention, more effect downloads, more members, a second set of lights, more sharing and referrals.",
             "So the profile had to reflect <strong>the relationship between a person and their lights</strong>, not their email address. I organised it around five pillars:")
@@ -601,7 +642,9 @@ CASES["twinkly"] = dict(
           + quote("This month you explored 10 new effects, created 3 playlists and lit up your home with Twinkly for 72 hours.", "Monthly reflection, written for the profile")
           + p("<strong>Completing the profile is a game, not a form.</strong> New users see how many steps are left and what they win. Each step is short (about you, what you use Twinkly for, what you want to hear about), says why it is asked, and ends with a reward effect that can be tried on the lights immediately.")
           + fig(phones(["pf-profile", "pf-left", "pf-about", "pf-reward"]), "My profile with “4 steps left” · what is left and what is done · about you, with the reason it is asked · “You did!”, the reward effect ready to try.", panel="panel dark")
-          + fig(phones(["pf-newver", "pf-prefs", "pf-join", "pf-settings"]), "“A new Twinkly is coming” invitation for existing users · preferences that shape recommendations and consent · join Twinkly · settings, with privacy and account actions in one place.", panel="panel dark")
+          + fig(phones(["pf-newver", "pf-prefs", "pf-join"]), "“A new Twinkly is coming” invitation for existing users · preferences that shape recommendations and consent · join Twinkly.", panel="panel dark")
+          + p("<strong>Live today.</strong> The shipped account page opens with identity and a level badge, then general settings, subscription and support. Settings is its own quiet page, grouped into device control, privacy and account, with marketing consent always within reach.")
+          + fig(phones(["pf-live-account", "pf-live-settings"], cap_alt="Twinkly account and settings, captured from the live app"), "My Account and Settings, captured from the live app.", panel="panel dark")
           + p("All of these screens were built with Twinkly's existing design system (8px grid, colour, type, controls, FX Wizard elements), extending components only where a new pattern was needed."))
     + sec(8, "Twinkly Pop", "A louder sub-brand for an entry-level line.",
           p("Twinkly Pop is the entry line: smart, colourful lights at a pop price, with the Twinkly app inside. The audience is younger and buys in the aisle or on Amazon, so the identity had to <strong>stand out on a shelf and stay unmistakably Twinkly</strong>. I built the full brand book: logo system, colour, type, graphic elements, tone of voice, packaging, retail, app, website, social and seasonal campaigns.")
