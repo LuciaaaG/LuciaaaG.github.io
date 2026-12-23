@@ -13,6 +13,9 @@ BIO_SHORT = ("Product designer and Digital & Interaction Design MSc student at P
 
 # order = order on the home deck
 PROJECTS = [
+    dict(key="oico", name="OICO", kind="Cross-device TV ecosystem · TV + mobile",
+         desc="A connected TV kit and companion app that turns passive viewing into time shared with people far away.",
+         theme="dark", base="#160b06", focus="0%", card_focus="0%", tag="2026 · TV + Mobile"),
     dict(key="twinkly", name="Twinkly", kind="Smart-lights app and flows · Internship",
          desc="Internship work for Twinkly: a concept for a new desktop and mobile app, plus onboarding, consent and profile flows.",
          theme="dark", base="#120a24", tag="2026 · Internship"),
@@ -25,9 +28,6 @@ PROJECTS = [
     dict(key="mico", name="MICO", kind="Recipe app + kitchen companion · iOS + IoT",
          desc="A recipe app and a gesture-controlled kitchen companion that let beginners cook without touching their phone.",
          theme="light", base="#fffcf8", tag="2025 · Mobile + IoT"),
-    dict(key="oico", name="OICO", kind="Cross-device TV ecosystem · TV + mobile",
-         desc="A connected TV kit and companion app that turns passive viewing into time shared with people far away.",
-         theme="dark", base="#160b06", focus="0%", card_focus="0%", tag="2026 · TV + Mobile"),
     dict(key="entanglement", name="Entanglement", kind="Podcast + interactive web player · Web",
          desc="A podcast series on digital art and a web player where episodes, artworks and transcript move together on one map.",
          theme="dark", base="#1a1a1c", tag="2025 · Web + Audio"),
