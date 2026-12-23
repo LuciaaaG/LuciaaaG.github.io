@@ -692,10 +692,10 @@ CASES["noi"] = dict(
     lede='A new website for NOI Creative, the Milan and Shanghai industrial-design studio I intern at: <em>two directions, one chosen and now live at noicreative.com, built around motion that comes from the brand’s own pixel mark.</em>',
     meta=[("Role", "Web designer · UI/UX Design Intern"), ("Client", "NOI Creative (in-house)"),
           ("Timeline", "Autumn 2026 · live"), ("Team", "Founders, design team and web developer"),
-          ("Platform", "Responsive web · Webflow + GSAP"), ("Methods", "Benchmarking, IA, art direction, UI, motion specs, prototyping")],
+          ("Platform", "Responsive web · Webflow + GSAP"), ("Methods", "Brand research, benchmarking, IA, art direction, UI, motion specs, prototyping")],
     tldr=[("Context", "NOI's old site undersold ten years of award-winning product work and gave no sense of the studio behind it."),
           ("Work", "Two full homepage directions, the shipped site (home, work, services, about, flow, case pages) and a new journal now in design."),
-          ("Approach", "Let the products carry the page; use one blue and the pixel “N” of the logo as the only graphic devices, and make them move."),
+          ("Approach", "Study the studio’s culture, branding and ten years of products first; distil them into four keywords; then let the products carry the page, with one blue and the pixel “N” as the only graphic devices."),
           ("Outcome", "Direction A was chosen and is live. The journal’s pixel-mosaic concept was approved as the next phase.")],
     body=
     sec(1, "Context", "A studio that designs objects needed a site that moves like one.",
@@ -706,36 +706,61 @@ CASES["noi"] = dict(
                  ("03", "Studio", "About, services and the FLOW collection: who NOI are and how they work."),
                  ("04", "Journal", "A new space for process, materials and people, in design as the next phase.")])
         + fig(vid("intro"), "Intro animation", panel="panel stage"))
-    + sec(2, "Two directions", "Same content, two very different voices.",
-          p("I benchmarked a dozen agency and product sites, from editorial black layouts to research-led consultancies, and pulled two directions to test with the founders. Both use the same sitemap and assets; they differ in <strong>tone, type and motion</strong>.")
+    + sec(2, "Research", "Before drawing a page, I studied the studio.",
+          p("I started with the company, not the screen. I wanted to know what NOI believes in, how it already presents itself and what its products have in common, so the website would look like it came from the same hands.",
+            "The culture came first. The core team <strong>met in Milan</strong>, grew from three people to fifteen, and opened in Shanghai in 2022 to help Chinese companies go global. The word that keeps coming back in how NOI describes its work is <strong>bridge</strong>: between Europe and Asia, between an idea and production, between a brand and its audience.",
+            "Then I laid the past work side by side: heaters, lamps, a robotic arm, a dashcam, a coffee bag, and the sketches behind them.")
+          + fig('<a href="{A}rs-wall.webp" target="_blank" rel="noopener">'
+                    + img("{A}rs-wall", "Collage of NOI products and sketches") + '</a>', "NOI products and process, 2017–2025 ↗")
+          + p("The categories have little in common, but the objects do. I kept grouping the images until four patterns were left.")
+          + figs(2, [('<a href="{A}rs-dark.webp" target="_blank" rel="noopener">'
+                    + img("{A}rs-dark", "Lamp, robotic arm and earbuds on dark backgrounds") + '</a>', "panel", "Dark stage, one light"),
+                     ('<a href="{A}rs-shape.webp" target="_blank" rel="noopener">'
+                    + img("{A}rs-shape", "Dashcam and two heaters with rounded square forms") + '</a>', "panel", "Soft squares, few details"),
+                     ('<a href="{A}rs-sense.webp" target="_blank" rel="noopener">'
+                    + img("{A}rs-sense", "Pixel heater, scent projector and humidifier") + '</a>', "panel", "Light, warmth, air, scent"),
+                     ('<a href="{A}rs-blue.webp" target="_blank" rel="noopener">'
+                    + img("{A}rs-blue", "Six products as blue 3D models") + '</a>', "panel", "Blue explains how it works")])
+          + p("The fourth was the most useful. NOI’s case pages already used <strong>blue 3D models</strong> to explain form and assembly, and Filo, one of its award-winning heaters, shows fire as a <strong>grid of glowing pixels</strong>. Blue and the pixel were already part of how NOI talks. They only needed to become the system."))
+    + sec(3, "Distillation", "Four keywords, each with a job on the page.",
+          p("I turned what I found into four keywords. Each one had to come from something I had seen in the studio, and each had to decide something in the interface.")
+          + lst([("Bridge", "From the culture. It became the opening line, “We build bridges to global success”, and the Milan and Shanghai thread across the pages."),
+                 ("Quiet stage", "From the product photography. Black backgrounds, large images and very little interface, so the object is always the brightest thing on screen."),
+                 ("Pixel", "From the logo and Filo. One square unit for the loader, page transitions, hovers and, later, the journal."),
+                 ("Alive", "From products that work with light, heat and air. Motion is slow and physical, and starts when you scroll or touch.")])
+          + fig('<a href="{A}rs-system.webp" target="_blank" rel="noopener">'
+                    + img("{A}rs-system", "Design system board") + '</a>', "Type, colour, pixel, product, motion ↗")
+          + p("With this in place, I could start designing. Every later choice had something to be checked against."))
+    + sec(4, "Two directions", "Same content, two very different voices.",
+          p("With the keywords set, I benchmarked a dozen agency and product sites, from editorial black layouts to research-led consultancies, and pulled two directions to test with the founders. Both use the same sitemap and assets; they differ in <strong>tone, type and motion</strong>.")
           + figs(2, [(shot("pA-home", "Direction A · We build bridges", "Direction A homepage"), "panel stage", "Direction A"),
                      (shot("pB-home", "Direction B · Research-led", "Direction B homepage"), "panel stage", "Direction B")])
           + p("We chose <strong>A</strong>. It matched how NOI sells itself to international brands: confident, product-first, with motion that could feel premium without hiding the work. B’s idea of showing the journey from data to object moved into the services page.")
           + fig(shot("pA-blog", "Direction A · Blog", "Direction A blog page"), "Direction A, inner pages", panel="panel stage"))
-    + sec(3, "Motion system", "Four moves, used everywhere.",
+    + sec(5, "Motion system", "Four moves, used everywhere.",
           p("Instead of animating each section differently, I defined a small motion vocabulary and specified it for development: timing, easing and what triggers each move.")
           + lst([("Pixel build", "The logo is made of squares, so loaders, page transitions and hovers assemble and dissolve in the same grid."),
                  ("Type that sets itself", "Headlines enter word by word and spread to their final layout, so the statement is read, not just seen."),
                  ("Depth on scroll", "Product images drift at different speeds over large type, giving a sense of objects in space."),
-                 ("One blue", "#0a5cff is the only colour accent: links, numbers, active states and the transition wipe.")])
+                 ("One blue", "#0068E2 is the only colour accent: links, numbers, active states and the transition wipe.")])
           + figs(2, [(bimg("live-hero2", "noicreative.com", "Homepage headline spread"), "panel stage", "Headline spread"),
                      (bimg("live-services", "noicreative.com/services", "Services hero"), "panel stage", "Two-colour statement")]))
-    + sec(4, "Shipped: home", "The homepage as one continuous story.",
+    + sec(6, "Shipped: home", "The homepage as one continuous story.",
           p("Each block answers one question a client has, in order: <strong>what do you make</strong> (work), <strong>what can you do for me</strong> (services), <strong>who trusts you</strong> (clients and quotes).")
           + fig(vid("works"), "Our work", panel="panel stage")
           + figs(2, [(vid("services"), "panel stage", "Services"),
                      (vid("whyus"), "panel stage", "Clients and testimonials")]))
-    + sec(5, "Shipped: studio pages", "Showing the people and the process, not just the portfolio.",
+    + sec(7, "Shipped: studio pages", "Showing the people and the process, not just the portfolio.",
           p("The old site never showed a face. On About, sketches, prototypes and portraits slide over the titles so the page <strong>feels like a studio wall</strong>. Services turns NOI’s three offers into 3D blue pixel objects, one for each audience. FLOW, NOI’s own product collection, slows everything down into a gallery.")
           + figs(2, [(vid("about", "noicreative.com/about"), "panel stage", "About"),
                      (vid("team", "noicreative.com/about"), "panel stage", "Team")])
           + figs(2, [(vid("svc3d", "noicreative.com/services"), "panel stage", "Services, glass N"),
                      (vid("flow", "noicreative.com/flow"), "panel stage", "FLOW collection")]))
-    + sec(6, "Shipped: work", "Thirty cases, browsable in one scroll.",
+    + sec(8, "Shipped: work", "Thirty cases, browsable in one scroll.",
           p("The work index stays fixed in the centre while cases scroll past in two columns, so you always know which category you are in. Each case page follows the same template: <strong>hero, story, details, impact, quote, next project</strong>.")
           + figs(2, [(vid("cases", "noicreative.com/case-studies"), "panel stage", "Work index"),
                      (vid("case", "noicreative.com/case-studies/aurora"), "panel stage", "Case template")]))
-    + sec(7, "Next: the journal", "Designing a blog that feels like the studio.",
+    + sec(9, "Next: the journal", "Designing a blog that feels like the studio.",
           p("NOI wanted to share process, materials and people. I explored eight concepts, from a bookshelf of categories to a photo collage, and kept refining towards the one that best fit the brand: <strong>a pixel mosaic</strong>, where categories are blue tiles among studio photos.")
           + figs(4, [(img("{A}bl-shelf", "Bookshelf concept", "cover-img top"), "panel ar-16", "Bookshelf"),
                      (img("{A}bl-collage", "Collage concept", "cover-img top"), "panel ar-16", "Collage"),
@@ -751,7 +776,7 @@ CASES["noi"] = dict(
                 "Article hover", panel="panel stage")
           + figs(2, [(bimg("b8", "Journal · concept", "Journal index with mosaic"), "panel stage", "Journal index"),
                      (bimg("bl-final", "Journal · concept", "Journal list"), "panel stage", "Featured stories")]))
-    + sec(8, "Reflection", "What designing for motion taught me.",
+    + sec(10, "Reflection", "What designing for motion taught me.",
           p("Designing a site whose main material is motion meant I could not hand over static frames. I learned to <strong>spec motion like a component</strong>: trigger, duration, easing and what it reveals, with keyframes in Figma so the developer could match them.",
             "It also taught me restraint. Every idea had to pass one test: does this help a client understand NOI faster? The pixel and the blue passed; many prettier effects did not. For Revolut, that is the habit I would bring: <strong>motion that explains, in a system that scales</strong>.",
             'The site is live at <a href="https://www.noicreative.com" target="_blank" rel="noopener">noicreative.com</a>. Shown with NOI Creative’s permission; product images belong to NOI and its clients.')),
