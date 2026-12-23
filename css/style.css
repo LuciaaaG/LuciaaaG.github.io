@@ -752,3 +752,7 @@ body { background: var(--bg); }
 @media (max-width: 900px) { .hw-stats b { font-size: 1.3rem; margin-top: 1.5rem; } }
 @media (max-width: 900px) { .screens.n2 img { width: 44%; } }
 .sec-b .cards + p { margin-top: 2.25rem; }
+/* the home deck's .stage height must not reach case panels: it pushed captions out of their figure */
+.fig .panel.stage { height: auto; }
+.sec-b > .fig + p, .sec-b > .fig + .chips, .sec-b > .cards + .chips { margin-top: 2.25rem; }
+.sec-b > .flow + p, .sec-b > .quote + p, .sec-b > .chips + p { margin-top: 1.75rem; }

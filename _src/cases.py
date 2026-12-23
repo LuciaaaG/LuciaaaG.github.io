@@ -597,11 +597,15 @@ CASES["twinkly"] = dict(
           + figs(2, [(img("{A}d-devices", "Devices overview"), "panel", "Devices"),
                      (img("{A}d-device", "Single device with scheduler"), "panel", "Device detail")])
           + figs(2, [(img("{A}d-gallery", "Gallery of effects"), "panel", "Gallery"),
-                     (img("{A}d-setup", "My setups and create a post"), "panel", "My setups")]))
+                     (img("{A}d-setup", "My setups and create a post"), "panel", "My setups")])
+          + p("<strong>Layout editor.</strong> Twinkly maps each light with the phone camera. When a few LEDs land in the wrong place, people can rotate the tree, select them one by one or as a group, move them, and confirm.")
+          + fig(phones(["layout-1", "layout-2", "layout-3"], cap_alt="Layout editor, mobile", cls="mock"), "Layout editor", panel="panel dark"))
     + sec(3, "Navigation", "Which five things deserve a tab?",
           p("Alongside Prime, I worked on the structure of the mobile app. Gallery, Scenes, Prime and Layout had a clear place in the bar. The fifth tab was the real decision, so I mapped the full structure for two options.")
           + cards([("Option A", "Devices in the bar", "Every light is one tap away. Profile and settings open from the Devices screen."),
                    ("Option B", "Profile in the bar", "Posts, saved effects and account are one tap away. Devices move inside Scenes.")])
+          + figs(2, [('<a href="{A}ia-a.webp" target="_blank" rel="noopener">' + img("{A}ia-a", "Mobile app structure, option A") + '</a>', "panel", "Structure, option A ↗"),
+                     ('<a href="{A}ia-b.webp" target="_blank" rel="noopener">' + img("{A}ia-b", "Mobile app structure, option B") + '</a>', "panel", "Structure, option B ↗")])
           + p("The live app keeps <strong>Devices in the bar</strong>, next to Controls, Gallery, Discover and Layout. For an app that people open to control their lights, the lights come first."))
     + sec(4, "Scenes", "From five steps on a list to one clear flow.",
           p("A scene is a mood across several devices: “Gaming” on the wall and the desk strip, “Sunset” on the tree. Before, users had to set each device separately. I designed a single flow that works the same on mobile and desktop: <strong>pick devices, choose an effect, name it</strong>.")
@@ -610,8 +614,7 @@ CASES["twinkly"] = dict(
           + fig(img("{A}scenes-room", "Scenes changing a room", "cover-img"), "Two scenes, one room", panel="panel ar-16"))
     + sec(5, "Feed &amp; AI Studio", "Making the lights social, and effects easier to create.",
           p("Twinkly owners already share photos of their setups on social media. The <strong>Feed</strong> brings that inside the app, and every post links to the effects and products used, so inspiration turns into one tap to try it at home.",
-            "<strong>AI Studio</strong> answers the most common block: “I don't know how to make an effect.” Users describe a mood in words or with a reference image, get a first effect, and keep iterating in the same conversation. Every result is saved to a history so nothing gets lost.",
-            "<strong>Upgrade after the first result.</strong> AI Studio is a paid feature, so I placed the upgrade prompt at the moment someone saves a generated effect. They see what it can do before they are asked to pay. The live app now offers AI Studio as a subscription.")
+            "<strong>AI Studio</strong> answers the most common block: “I don't know how to make an effect.” Users describe a mood in words or with a reference image, get a first effect, and keep iterating in the same conversation. Every result is saved to a history so nothing gets lost.")
           + figs(2, [(img("{A}d-feed", "Feed on desktop"), "panel", "Feed"),
                      (img("{A}community", "Community posts", "cover-img"), "panel ar-16", "Community cards")])
           + figs(3, [(img("{A}m-feed", "Feed on mobile"), "panel dark pad ar-3-4", "Feed, mobile"),
@@ -619,6 +622,8 @@ CASES["twinkly"] = dict(
                      (img("{A}profile", "Profile"), "panel dark pad ar-3-4", "Creator profile")])
           + figs(2, [(img("{A}d-ai", "AI Studio start"), "panel", "AI Studio, prompt"),
                      (img("{A}d-aichat", "AI Studio iteration"), "panel", "AI Studio, chat")])
+          + p("<strong>Upgrade after the first result.</strong> AI Studio is a paid feature, so I placed the upgrade prompt at the moment someone saves a generated effect. They see what it can do before they are asked to pay. The live app now offers AI Studio as a subscription.")
+          + fig(phones(["upgrade-1", "upgrade-2", "upgrade-3", "upgrade-4"], cap_alt="Upgrade flow", cls="mock"), "Upgrade flow (concept)", panel="panel dark")
           + fig(img("{A}tablet-editor", "Prime device page on a tablet", "cover-img"), "Prime, tablet", panel="panel ar-16"))
     + sec(6, "Verification", "The method matters less than what happens after.",
           p("Twinkly needed email verification for both first-time and returning users, plus the email template itself. I compared how other products verify an address and found that every variant reduces to two mechanisms: <strong>a one-time code or a link</strong>. Both are mature, so the experience is decided by everything around them.")
