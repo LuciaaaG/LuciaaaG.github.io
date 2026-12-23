@@ -89,12 +89,14 @@ ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="cur
 
 
 def build_home():
-    deck, idx, caps = [], [], []
+    deck, idx = [], []
     for i, p in enumerate(PROJECTS):
         k = p["key"]
         pos = f' style="object-position:center {p["card_focus"]}"' if p.get("card_focus") else ""
-        deck.append(f"""<a class="rg" href="{p['href']}" tabindex="-1" aria-hidden="true" draggable="false" style="background:{p['base']}"><img src="assets/{k}/cover.webp" alt="" decoding="async" draggable="false"{pos}></a>""")
-        caps.append(f"""<div class="rc"{'' if i == 0 else ' hidden'}><h2>{E(p['name'])}</h2><p>{E(p['desc'])}</p><a href="{p['href']}">View case study {ARROW}</a></div>""")
+        shot = "cover"
+        if k == "noi":   # heading kept clear of the project name
+            shot, pos = "cover-home", ' style="object-position:left center"'
+        deck.append(f"""<a class="rg {p['theme']}" href="{p['href']}" aria-label="Open {E(p['name'])} case study" tabindex="-1" aria-hidden="true" draggable="false" style="background:{p['base']}"><img src="assets/{k}/{shot}.webp" alt="" decoding="async" draggable="false"{pos}><span class="rg-b"></span><span class="rg-t"><span class="rg-h"><img src="assets/{k}/icon.png" alt="" draggable="false">{E(p['name'])}</span><span class="rg-p">{E(p['desc'])}</span></span><span class="rg-v">View case study {ARROW}</span></a>""")
         idx.append(f"""<li><button type="button" aria-label="Show {E(p['name'])}"><i></i><span class="ix-n">{i+1:02d}</span><span class="ix-t">{E(p['name'])}</span><span class="ix-k">{E(p['label'])}</span></button></li>""")
 
     page = head(f"{NAME} — {ROLE}", BIO_SHORT, "") + f"""<body class="home2">
@@ -115,7 +117,6 @@ def build_home():
       <ol>{''.join(idx)}</ol>
       <p class="ix-hint">Scroll or use ← → to browse</p>
     </nav>
-    <div class="ring-cap" aria-live="polite">{''.join(caps)}</div>
     <p class="ix-count ix-count-m" aria-hidden="true"><b>01</b> / <i>{len(PROJECTS):02d}</i></p>
   </section>
 

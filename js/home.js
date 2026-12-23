@@ -6,7 +6,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const wrap = $('.deckwrap'), deck = $('.ring-deck');
   if (!deck) return;
-  const items = $$('.ix li'), caps = $$('.rc'), counts = $$('.ix-count b');
+  const items = $$('.ix li'), counts = $$('.ix-count b');
   const opening = $('.opening');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -32,19 +32,19 @@
 
   // ---- geometry ----------------------------------------------------------
   let W, H, cx, cy, w1, wn, w0, R0, R1, reach, h1;
-  const AR = 1.7764;
+  let AR = 1.7764;
   function measure() {
     W = wrap.clientWidth; H = wrap.clientHeight;
     const small = innerWidth <= 900, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const area = small ? H - 12 * rem : H;
+    const area = small ? H - 3.5 * rem : H;
+    AR = innerWidth <= 560 ? 1.12 : 1.7764;   // taller cards on phones so the text fits
     cx = W / 2; cy = area / 2; reach = small ? 1.9 : 2.6;   // cards further along the arc fade out
-    w1 = small ? Math.min(W * .82, area * .42 * AR) : Math.min(H * .44 * AR, W - 36 * rem);
+    w1 = small ? Math.min(W * .82, area * .46 * AR) : Math.min(H * .48 * AR, W - 34 * rem);
     w1 = 2 * Math.round(w1 / 2); h1 = 2 * Math.round(w1 / AR / 2);
     wn = w1 * (small ? .58 : .5);
-    R0 = Math.min(area * .38, W * .36); w0 = R0 * .6;
+    R0 = Math.min(area * .38, W * .36); w0 = R0 * (AR < 1.5 ? .44 : .6);
     R1 = ((w1 + wn) / 2 / AR + (small ? 14 : 26)) / Math.sin(STEP);
     cells.forEach((c) => { c.style.width = w1 + 'px'; c.style.height = h1 + 'px'; });
-    wrap.style.setProperty('--cw', w1 + 'px');
   }
   // z: 0 = small ring in the middle, 1 = big arc with its right edge in the middle
   function draw(z, grow) {
@@ -68,10 +68,12 @@
       li.classList.toggle('on', d === 0); li.classList.toggle('near', d === 1);
       if (d === 0) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
-    caps.forEach((c, i) => { c.hidden = i !== active; });
     counts.forEach((c) => { c.textContent = String(active + 1).padStart(2, '0'); });
     const k = mod(target, M);
-    cells.forEach((c, i) => c.classList.toggle('front', i === k));
+    cells.forEach((c, i) => {
+      c.classList.toggle('front', i === k);
+      c.setAttribute('aria-hidden', i !== k); c.tabIndex = i === k ? 0 : -1;
+    });
     try { sessionStorage.setItem('deck-card', active); } catch (e) {}
   }
 
