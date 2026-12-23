@@ -114,6 +114,26 @@ def reel(ids):
     return f'<div class="reel"><div>{im}{im.replace("<img ", "<img aria-hidden=true ")}</div></div>'
 
 
+def still(i, alt):
+    """a prototype screen in its device, not interactive"""
+    return f'<div class="dev {"watch" if i[0] == "w" else "phone"} still"><div class="scr"><div class="lay"><img src="{{A}}p/{i}.webp" alt="{alt}" loading="lazy" decoding="async"></div></div></div>'
+
+
+def noted(i, title, text, pts):
+    """pts: (x, y, label), x and y in the 402 x 874 screen"""
+    li = "".join(f'<li style="--x:{x / 402:.4f};--y:{y / 874:.4f}">{t}</li>' for x, y, t in pts)
+    return f'<div class="noted"><h3>{title}</h3><p>{text}</p><div class="noted-s">{still(i, title + " screen")}<ul>{li}</ul></div></div>'
+
+
+def ai_note(i, title, text):
+    return f'<div class="ai-n"><div class="ai-t"><h3>{title}</h3><p>{text}</p></div><div class="ai-s">{still(i, title)}</div></div>'
+
+
+def wflow(title, text, items):
+    li = "".join(f'<li>{still(i, t)}<span>{t}</span></li>' for i, t in items)
+    return f'<div class="wflow"><div><h3>{title}</h3><p>{text}</p></div><ol>{li}</ol></div>'
+
+
 CASES["flowy"] = dict(
     hero="flowy/hero",
     lede='A focus companion for people with ADHD. <em>Less friction to start, gentler ways to recover.</em>',
@@ -183,19 +203,43 @@ CASES["flowy"] = dict(
                  [("s13", "Reward dialog"), ("w14", "Watch, all done")],
                  [["s13", 0, 1700, [274, 547]], ["s14", 1, 1700, [183, 128]], ["s15", 2, 1500, [39, 86]], ["s14", 2, 500, [39, 86], "back"], ["s3", 3, 1000, [201, 541], "back"], ["s23", 3, 1700, [201, 416]], ["s24", 3, 1800, 0],
                   ["w14", 4, 1200, [57, 105]], ["w15", 4, 1900, 0]]))
-    + sec(6, "Prototype", "Try it yourself.",
+    + sec(6, "Key screens", "What each screen is for.",
+          p("Four main screens on the phone, three places where the AI helps, and two short flows on the watch.")
+          + fig('<div class="noted-2">'
+                + noted("s2", "Home", "The task management page. Users add tasks, view and edit everything they have entered, and open the task calendar.",
+                        [(373, 83, "Add a task"), (382, 235, "Week view and calendar"), (392, 372, "Progress and widgets"), (362, 520, "Edit by time of day"), (374, 716, "Ask Flowy")])
+                + noted("s1", "Today’s tasks", "The to-do list for today. Users choose which task to start with, then enter the immersive focus page.",
+                        [(377, 215, "Estimated time"), (374, 326, "Start in one tap"), (377, 440, "Let the system choose"), (190, 560, "Finished tasks"), (374, 716, "Ask Flowy")])
+                + '</div>', "Home and Today’s tasks", panel="panel keys")
+          + fig('<div class="noted-2">'
+                + noted("s10", "Focus", "The screen users see while working on a task. They can turn on music, finish early, or extend and postpone the timer.",
+                        [(288, 145, "Current step"), (368, 198, "Music"), (330, 420, "Time left"), (290, 649, "Pause or add a minute"), (244, 741, "Finish early")])
+                + noted("s3", "History", "A jar of badges for completed tasks, with stress tracking, focus history and badge history on the same page.",
+                        [(322, 300, "Badge jar"), (322, 449, "Task history"), (377, 541, "Stress history"), (358, 655, "Daily check-in")])
+                + '</div>', "Focus and History", panel="panel keys")
+          + fig('<div class="ai-3">'
+                + ai_note("s18", "Task breakdown", "AI helps users overcome the difficulty of starting by <strong>automatically breaking down large tasks</strong> into smaller, more manageable actions.")
+                + ai_note("s28", "AI assistant", "Instant <strong>support throughout the app</strong>. Users can ask about app features or <strong>seek emotional guidance</strong> whenever they need help.")
+                + ai_note("s23", "Stress awareness", "Wearable sensing and behaviour analysis let the system <strong>adapt the interface</strong> and task suggestions to the user’s stress and focus levels in real time.")
+                + '</div>', "AI features", panel="panel keys ai")
+          + fig(wflow("Add a task by voice", "Users can add a task anytime, anywhere, by speaking to the watch.",
+                      [("w1", "Home"), ("w2", "Tap to speak"), ("w3", "Flowy listens"), ("w6", "Task added")])
+                + wflow("Start a focus session", "Users start a task in focus mode, and the system analyses their stress and attention levels at any time.",
+                        [("w8", "Choose a step"), ("w9", "Focus timer"), ("w11", "Stress detected"), ("w12", "Step done")]),
+                "Watch flows", panel="panel keys"))
+    + sec(7, "Prototype", "Try it yourself.",
           p("Both devices below are clickable and follow the flow of the Figma prototype. Tap an empty area to see where you can go.")
           + '<p class="rv"><a class="btn try-figma" href="https://www.figma.com/proto/WmdLqZBKLUMtshiTBWoJZD/Flowy?node-id=6-6092&amp;page-id=0%3A3&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Try in Figma <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a></p>'
           + play("Flowy, phone and watch", "Start anywhere on the phone, or pick a starting point.",
                  [("s32b", "Meet Flowy"), ("s27", "Add a task by voice"), ("s6", "Break a task into steps"), ("s1", "Start a focus session"), ("s3", "Open the task jar"), ("w1", "Use the watch")],
                  [("s2", "Flowy on the phone"), ("w7", "Flowy on the watch")])
           + fig(reel(["s32b", "s2", "s1", "s27", "s28", "s29", "s6", "s16", "s18", "s7", "s9", "s10", "s12", "s20", "s21", "s13", "s14", "s15", "s3", "s23", "s24", "s4"]), "All main screens", panel="panel dark"))
-    + sec(7, "Structure", "A small, predictable information architecture.",
+    + sec(8, "Structure", "A small, predictable information architecture.",
           p("We kept navigation to four areas — <strong>Today, Focus, AI helper and Profile</strong> — and mirrored the most urgent actions on the watch. User flows were designed around two entry points: a sudden thought (capture) and a planned session (start task), both converging on the same focus experience and reward loop.")
           + chips(["Sign-up &amp; pairing", "Today's tasks", "Task capture", "AI breakdown", "Immersive focus", "Stress tracking", "Badges", "History", "AI companion"])
           + p("The visual system uses a calm deep-blue palette, soft gradients and generous type (Bricolage Grotesque) to lower visual noise.")
           + swatches([("#042E5D", "#fff"), ("#67BBFF", "#042E5D"), ("#7FB2E9", "#042E5D"), ("#CEE2FF", "#042E5D"), ("#95C7A4", "#042E5D"), ("#C4D161", "#042E5D")]))
-    + sec(8, "Reflection", "What I'd take into a fintech product.",
+    + sec(9, "Reflection", "What I'd take into a fintech product.",
           p("Designing for attention taught me that every screen spends a little of the user's focus. The best flows here were the ones with <strong>fewer decisions, clear next steps and forgiving recovery</strong> — the same principles that make money tasks feel calm instead of stressful.",
             "Next, I'd run a longitudinal diary study to see whether gentle rewards actually build habits over weeks, and A/B test the breakdown levels to find the right default.")),
 )

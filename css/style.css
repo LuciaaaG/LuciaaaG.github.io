@@ -820,3 +820,48 @@ body { background: var(--bg); }
 .sec-b .btn.try-figma:hover { background: #333; border-color: #333; }
 .btn.try-figma svg { width: .65rem; height: .65rem; }
 .btn.try-figma:focus-visible { outline: 2px solid #0068e2; outline-offset: 3px; }
+/* Flowy annotated screens */
+.fig .panel.keys { padding: 5% 6%; background: #0f0f10; color: #fff; }
+.fig .panel.keys + figcaption { margin-top: .8rem; }
+.sec-b > .fig + .fig:has(.keys) { margin-top: 1.25rem; }
+.keys h3 { margin: 0 0 .6rem; font-size: 1.25rem; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; color: #fff; }
+.keys p { margin: 0; font-size: .9375rem; line-height: 1.55; color: #b4b4ba; }
+.keys p strong { color: #fff; font-weight: 500; }
+.dev.still .lay::after { content: none; }
+.noted-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 7%; }
+.noted { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 0; }
+.noted p { max-width: 27rem; margin-bottom: 2.4rem; }
+.noted-s { --w: 56%; position: relative; }
+.noted-s .dev.phone { width: var(--w); }
+.noted-s ul { list-style: none; margin: 0; padding: 0; }
+/* device: 2.8cqw margin around the screen, so the screen spans 2.8% - 97.2% of its width */
+.noted-s li { position: absolute; top: calc(1.4% + var(--y) * 97.2%); left: calc(var(--w) + 1.6rem); right: 0; margin: 0; transform: translateY(-50%); font-size: .8125rem; line-height: 1.3; color: #fff; }
+.noted-s { container-type: inline-size; }
+.noted-s li::before { content: ""; position: absolute; top: 50%; right: calc(100% + .5rem); width: calc(56cqw + 1.1rem - 56cqw * (.028 + .944 * var(--x))); height: 1px; background: rgba(255,255,255,.75); }
+.noted-s li::after { content: ""; position: absolute; top: 50%; right: calc(100% + .5rem + 56cqw + 1.1rem - 56cqw * (.028 + .944 * var(--x))); width: 7px; height: 7px; border-radius: 50%; background: #fff; transform: translate(50%, -46%); box-shadow: 0 0 0 3px rgba(255,255,255,.22); }
+.fig .panel.keys.ai { padding-bottom: 0; }
+.ai-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 5%; }
+.ai-n { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+.ai-s { position: relative; padding: 2.6rem 0 0 18%; height: 27rem; overflow: hidden; }
+.ai-s .dev.phone { width: min(15rem, 100%); }
+.ai-s::before { content: ""; position: absolute; left: 5%; top: .9rem; width: 13%; height: 6.4rem; border: solid rgba(255,255,255,.75); border-width: 0 0 1px 1px; border-radius: 0 0 0 9px; }
+.ai-s::after { content: ""; position: absolute; left: 18%; top: calc(7.3rem - 4px); width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.wflow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); align-items: center; gap: 6%; }
+.wflow + .wflow { margin-top: 2.6rem; padding-top: 2.6rem; border-top: 1px solid rgba(255,255,255,.12); }
+.wflow ol { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin: 0; padding: 0; max-width: none; }
+.wflow li { position: relative; margin: 0; padding: 0; text-align: center; }
+.wflow li .dev.watch { width: 100%; }
+.wflow li span { display: block; margin-top: .7rem; font-size: .8125rem; line-height: 1.3; color: #fff; }
+.wflow li:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + .3rem); width: 1rem; top: calc(50% - .9rem); height: 1px; background: rgba(255,255,255,.75); }
+@media (max-width: 900px) {
+  .fig .panel.keys { padding: 2rem 1.4rem 2.4rem; }
+  .noted-2 { grid-template-columns: minmax(0, 1fr); gap: 3.2rem; }
+  .noted { display: block; grid-row: auto; } .noted p { margin-bottom: 1.6rem; }
+  .noted-s { max-width: 27rem; } .noted-s li { font-size: .75rem; left: calc(var(--w) + 1.1rem); }
+  .noted-s li::before { width: calc(56cqw + .75rem - 56cqw * (.028 + .944 * var(--x))); right: calc(100% + .35rem); }
+  .noted-s li::after { right: calc(100% + .35rem + 56cqw + .75rem - 56cqw * (.028 + .944 * var(--x))); width: 6px; height: 6px; }
+  .ai-3 { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; } .ai-n { display: block; }
+  .ai-s { height: 23rem; border-bottom: 1px solid rgba(255,255,255,.12); } .ai-n:last-child .ai-s { border: 0; }
+  .wflow { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+}
+@media (max-width: 560px) { .wflow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.8rem; max-width: 19rem; } .wflow li:nth-child(2)::after { content: none; } }
