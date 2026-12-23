@@ -105,7 +105,7 @@ def build_home():
         <div class="dim"></div>
       </div>
     </div>""")
-        idx.append(f"""<li><button type="button" aria-label="Show {E(p['name'])}"><i></i><span class="ix-n">{i+1:02d}</span><span class="ix-t">{E(p['name'])}</span><span class="ix-k">{E(' · '.join(p['cats']))} · {E(p['year'])}</span></button></li>""")
+        idx.append(f"""<li><button type="button" aria-label="Show {E(p['name'])}"><i></i><span class="ix-n">{i+1:02d}</span><span class="ix-t">{E(p['name'])}</span><span class="ix-k">{E(p['label'])}</span></button></li>""")
         dots.append(f'<button aria-label="Go to {E(p["name"])}"></button>')
     counts = {f: sum(f in p["cats"] for p in PROJECTS) for f in FILTERS}
     chips = f'<button class="chip on" data-f="all" aria-pressed="true">All <i>{len(PROJECTS)}</i></button>' + "".join(

@@ -63,6 +63,18 @@ EXTRA = {
     "huo": ("Candles that respond to a conversation and keep phones off the table.", ["Physical"], "2025", "Tangible"),
     "cubi": ("Letting children keep playing with what they build, through AR.", ["Physical"], "2025", "AR + Unity"),
 }
+# small line under each project name in the home sidebar
+LABEL = {
+    "twinkly": "Mobile & Web Product",
+    "noi": "Web Design",
+    "flowy": "AI Product Envisioning",
+    "mico": "HCI & IoT Design",
+    "oico": "TV & IoT Product",
+    "entanglement": "Event & Web Design",
+    "huo": "Embodied Interaction",
+    "cubi": "AR & Metaverse",
+}
 FILTERS = ["Mobile", "Web", "Wearable", "TV", "Service", "Physical"]
 for p in PROJECTS:
     p["headline"], p["cats"], p["year"], p["ctx"] = EXTRA[p["key"]]
+    p["label"] = LABEL[p["key"]]
