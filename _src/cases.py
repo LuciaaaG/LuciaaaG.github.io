@@ -268,7 +268,8 @@ CASES["flowy"] = dict(
 
 # =====================================================================  OICO
 CASES["oico"] = dict(
-    hero="oico/kit-scene",
+    hero="oico/hero-room",
+    hero_ar="1764 / 710",
     lede='A TV kit, remote, camera and app for <em>watching together, even when apart.</em>',
     meta=[("Role", "Research, interaction design, UI, testing"), ("Timeline", "Feb – Jun 2026"),
           ("Team", "5 designers"), ("Context", "MSc Digital &amp; Interaction Design, PoliMi"),

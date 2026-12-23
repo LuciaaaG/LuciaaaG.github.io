@@ -332,7 +332,7 @@ def build_cases():
     <p class="cs-lede appear" style="--appear-delay:50ms">{c['lede']}</p>
     <div class="cs-meta appear" style="--appear-delay:90ms">{meta}</div>
   </header>
-  <div class="cs-hero appear" style="--appear-delay:160ms"><img src="../assets/{c['hero']}.webp" alt="{E(p['name'])} hero" fetchpriority="high"></div>
+  <div class="cs-hero appear" style="--appear-delay:160ms{';--ar:' + c['hero_ar'] if c.get('hero_ar') else ''}"><img src="../assets/{c['hero']}.webp" alt="{E(p['name'])} hero" fetchpriority="high"></div>
   <div class="tldr">{tldr}</div>
   {body}
   <section class="next rv">
