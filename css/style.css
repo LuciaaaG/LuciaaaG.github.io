@@ -783,7 +783,12 @@ body { background: var(--bg); }
 .dev.watch .scr { aspect-ratio: 114 / 140; border-radius: 24cqw; box-shadow: 0 0 0 4cqw #050506, 0 0 0 5.4cqw #5a5a60, 0 24px 50px rgba(0,0,0,.5); }
 .dev.watch::after { content: ""; position: absolute; right: -2.4%; top: 30%; width: 3%; height: 15%; border-radius: 0 4px 4px 0; background: #77777d; }
 .dev .lay { position: absolute; inset: 0; background: #111113; }
-.fig .dev .lay img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; border-radius: 0; user-select: none; }
+.dev .lay, .dev .ov.sheet { transition: filter .5s cubic-bezier(.22,.8,.24,1); }
+.dev.phone .lay::after { content: ""; position: absolute; inset: 0 0 auto; height: 5.5%; background: #19191b; }
+.dev .ov, .dev .dim, .dev .sbar, .dev .piece { position: absolute; inset: 0; pointer-events: none; }
+.dev .dim { background: rgba(171,171,171,.17); opacity: 0; transition: opacity .5s ease; }
+.dev .dim.v2 { background: rgba(150,150,150,.1); }
+.fig .dev .lay img, .fig .dev .piece img, .fig .dev .sbar img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; border-radius: 0; user-select: none; }
 .dev .live.breathe { animation: fl-breathe 3.2s ease-in-out infinite; }
 .dev .live.wave { animation: fl-wave .7s ease-in-out infinite alternate; }
 @keyframes fl-breathe { 50% { transform: scale(1.045); } }
@@ -810,4 +815,4 @@ body { background: var(--bg); }
   .stage-d.duo .dev.phone { width: 56%; } .stage-d.duo .dev.watch { width: 36%; }
   .fig .reel img { width: 8rem; border-radius: 1.05rem; } .reel { padding: 2rem 0; }
 }
-@media (prefers-reduced-motion: reduce) { .reel { overflow-x: auto; } .reel div, .hots.hint button { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .dev .lay, .dev .ov.sheet, .dev .dim { transition: none; } .reel { overflow-x: auto; } .reel div, .hots.hint button { animation: none; } }

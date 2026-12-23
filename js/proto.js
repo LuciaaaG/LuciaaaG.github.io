@@ -3,13 +3,15 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SIZE = { s: [402, 874], w: [114, 140] };
-  // regions that move on their own when a screen opens: pop = dialog, sheet = bottom sheet
-  const PART = {
-    s6: ['sheet', 0, 228, 402, 646], s7: ['sheet', 0, 228, 402, 646], s29: ['sheet', 0, 228, 402, 646], s30: ['sheet', 0, 228, 402, 646],
-    s16: ['pop', 69, 266, 264, 259], s17: ['pop', 22, 238, 354, 330], s18: ['pop', 22, 238, 354, 470], s9: ['pop', 26, 173, 350, 440],
-    s11: ['pop', 79, 362, 245, 137], s19: ['pop', 79, 362, 245, 137], s25: ['pop', 79, 362, 245, 137], s12: ['pop', 69, 202, 264, 471],
-    s13: ['pop', 85, 239, 253, 349], s20: ['pop', 36, 212, 332, 394]
+  // overlays are separate transparent layers, so the page they open over stays there and blurs
+  // [kind, page underneath by default, blur of that page (cqw), needs the add-task sheet, centre x, centre y]
+  const OV = {
+    s6: ['sheet', 's2', .8], s7: ['sheet', 's2', .8], s29: ['sheet', 's28', .8], s30: ['sheet', 's28', .8],
+    s16: ['dlg', 's2', 1.2, 1, 201, 395], s17: ['dlg', 's2', 1.2, 1, 199, 400], s18: ['dlg', 's2', 1.2, 1, 199, 470],
+    s9: ['dlg', 's1', .8, 0, 201, 392], s11: ['dlg', 's10', 1.3, 0, 201, 430], s19: ['dlg', 's10', 1.3, 0, 201, 430], s25: ['dlg', 's10', 1.3, 0, 201, 430],
+    s12: ['dlg', 's10', 1.3, 0, 201, 437], s13: ['dlg', 's10', 1.3, 0, 211, 413], s20: ['dlg', 's10', 2.4, 0, 201, 420]
   };
+  const SHEET_PAGES = ['s2', 's5', 's27', 's28'];
   // small idle loops: Flowy breathing, voice bars
   const LIVE = {
     s27: [['breathe', 78, 208, 250, 206]], s28: [['breathe', 78, 208, 250, 206], ['wave', 162, 462, 78, 30]], s30: [['wave', 162, 707, 78, 30]],
@@ -27,13 +29,13 @@
     s5: [['Add task', 235, 61, 144, 61, 's6'], ['Voice', 273, 700, 90, 44, 's28'], ...nav('s2', 's1', 's3')],
     s27: [['Add task', 235, 61, 144, 61, 's6'], ['Voice', 273, 700, 90, 44, 's28'], ['Chat', 35, 693, 236, 59, 's5'], ['How should I start?', 136, 587, 164, 35, 's5'], ...nav('s2', 's1', 's3')],
     s28: [['Keep talking', 78, 205, 250, 290, 's29'], ['Voice', 273, 700, 90, 44, 's29'], ...nav('s2', 's1', 's3')],
-    s29: [['Speak', 26, 791, 114, 41, 's30'], ['Close', 346, 242, 38, 38, 's27'], ['Done', 264, 791, 114, 41, 's2']],
-    s30: [['Speak', 26, 791, 114, 41, 's29'], ['Close', 346, 242, 38, 38, 's27'], ['Done', 264, 791, 114, 41, 's2']],
-    s6: [['Task breakdown', 118, 547, 166, 41, 's16'], ['Close', 346, 242, 38, 38, 's2'], ['Speak', 26, 791, 114, 41, 's30'], ['Done', 264, 791, 114, 41, 's2']],
+    s29: [['Speak', 26, 791, 114, 41, 's30'], ['Close', 346, 242, 38, 38, 'base'], ['Done', 264, 791, 114, 41, 's2']],
+    s30: [['Speak', 26, 791, 114, 41, 's29'], ['Close', 346, 242, 38, 38, 'base'], ['Done', 264, 791, 114, 41, 's2']],
+    s6: [['Task breakdown', 118, 547, 166, 41, 's16'], ['Close', 346, 242, 38, 38, 'base'], ['Speak', 26, 791, 114, 41, 's30'], ['Done', 264, 791, 114, 41, 's2']],
     s16: [['Basic break', 79, 312, 244, 58, 's17'], ['Normal break', 79, 380, 244, 58, 's18']],
     s17: [['Change level', 22, 238, 354, 58, 's18'], ['Go back', 29, 525, 126, 41, 's16'], ['Save', 243, 525, 126, 41, 's7']],
     s18: [['Change level', 22, 238, 354, 58, 's17'], ['Go back', 29, 664, 126, 41, 's16'], ['Save', 243, 664, 126, 41, 's7']],
-    s7: [['Done', 264, 791, 114, 41, 's1'], ['Close', 346, 242, 38, 38, 's2']],
+    s7: [['Done', 264, 791, 114, 41, 's1'], ['Close', 346, 242, 38, 38, 'base']],
     s9: [['Start', 128, 644, 146, 54, 's25']],
     s25: [['No', 95, 438, 87, 41, 's10'], ['Yes', 221, 438, 87, 41, 's10']],
     s10: [['Choose step', 130, 130, 160, 34, 's19'], ['Done', 139, 716, 106, 50, 's13'], back('s11')],
@@ -60,51 +62,79 @@
   const DEEP = { s23: 1, s24: 1, s14: 1, s15: 1, s4: 1, s10: 1, s27: 1 };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  const EASE = 'cubic-bezier(.22,.8,.24,1)', BACK = 'cubic-bezier(.2,1.2,.35,1)';
+
   class Device {
     constructor(el, base) {
       this.el = el; this.base = base; this.k = el.classList.contains('watch') ? 'w' : 's'; this.size = SIZE[this.k];
-      this.view = el.querySelector('.scr'); this.id = el.dataset.start;
-      const first = this.view.querySelector('.lay'); this.cur = first;
+      this.view = el.querySelector('.scr'); this.q = Promise.resolve();
+      const add = (cls) => { const n = document.createElement('div'); n.className = cls; this.view.appendChild(n); return n; };
+      this.veil = add('dim'); this.sheetBox = add('ov sheet'); this.veil2 = add('dim v2'); this.dlgBox = add('ov dlg');
+      if (this.k === 's') { const st = add('sbar'); st.appendChild(this.image('o-status')); }
       this.dot = document.createElement('i'); this.dot.className = 'tap'; this.view.appendChild(this.dot);
-      this.live(first, this.id);
+      this.lay = this.view.querySelector('.lay'); this.id = el.dataset.start; this.st = this.resolve(this.id);
+      const first = this.lay.querySelector('img'); first.alt = first.alt || '';
+      if (OV[this.id]) { first.src = this.src(this.st.base); if (this.st.dlg) this.dlgBox.appendChild(this.image(this.file(this.id, this.st))); this.depth(this.st); } else this.live(this.lay, this.id);
+      this.view.dataset.id = this.id;
     }
     src(id) { return this.base + id + '.webp'; }
-    preload(ids) { ids.forEach((i) => { const m = new Image(); m.src = this.src(i); }); }
+    // what is on screen for a given step: page + optional sheet + optional dialog
+    resolve(id) {
+      const o = OV[id], now = this.st || {}; if (!o) return { base: id };
+      const onSheet = o[0] === 'sheet' || o[3], base = onSheet && SHEET_PAGES.includes(now.base) ? now.base : o[1];
+      return { base, sheet: o[0] === 'sheet' ? id : o[3] ? (now.sheet || 's6') : '', dlg: o[0] === 'dlg' ? id : '', blur: o[2] };
+    }
+    file(id, st) { // the glass sheets carry a hint of the page behind them, so there is one per background
+      const cloud = st.base !== 's2', v = id === 's6' || id === 's7' ? (cloud ? 'c' : '') : id === 's29' || id === 's30' ? (cloud ? '' : 's') : '';
+      return 'o-' + id + v;
+    }
+    files(id) { const st = this.resolve(id); return [st.base, st.sheet && this.file(st.sheet, st), st.dlg && this.file(st.dlg, st)].filter(Boolean); }
+    preload(ids) { ids.forEach((i) => (i === 'base' ? [] : this.files(i)).forEach((f) => { const m = new Image(); m.src = this.src(f); })); }
     pct(x, y, w, h) { const [W, H] = this.size; return [x / W * 100, y / H * 100, w / W * 100, h / H * 100]; }
-    clip(n, r) { const [x, y, w, h] = this.pct(...r); n.style.clipPath = `inset(${y}% ${100 - x - w}% ${100 - y - h}% ${x}% round ${this.k === 's' ? 5 : 8}cqw)`; n.style.transformOrigin = `${x + w / 2}% ${y + h / 2}%`; }
+    clip(n, r) { const [x, y, w, h] = this.pct(...r); n.style.clipPath = `inset(${y}% ${100 - x - w}% ${100 - y - h}% ${x}%)`; n.style.transformOrigin = `${x + w / 2}% ${y + h / 2}%`; }
     image(id, cls) { const m = new Image(); m.src = this.src(id); m.alt = ''; m.draggable = false; if (cls) m.className = cls; return m; }
-    live(lay, id) { if (reduce) return; (LIVE[id] || []).forEach(([a, ...r]) => { const m = this.image(id, 'live ' + a); this.clip(m, r); lay.appendChild(m); }); }
-    async go(id, kind) {
+    live(box, id, file) { if (reduce) return; (LIVE[id] || []).forEach(([a, ...r]) => { const m = this.image(file || id, 'live ' + a); this.clip(m, r); box.appendChild(m); }); }
+    depth(st) { // blur follows the overlay in and out (CSS transitions)
+      const b = st.blur || 0; this.lay.style.filter = b ? `blur(${b}cqw)` : 'blur(0)';
+      this.veil.style.opacity = b ? 1 : 0; this.sheetBox.style.filter = st.sheet && st.dlg ? 'blur(.7cqw)' : 'blur(0)'; this.veil2.style.opacity = st.sheet && st.dlg ? 1 : 0;
+    }
+    go(id, kind) { this.q = this.q.then(() => this.move(id, kind)).catch(() => {}); return this.q; }
+    async move(id, kind) {
       if (id === this.id) return;
-      const old = this.cur, prev = this.id, lay = document.createElement('div'); lay.className = 'lay';
-      const im = this.image(id); lay.appendChild(im);
-      try { await im.decode(); } catch (e) { /* show it anyway */ }
-      this.id = id; this.cur = lay; this.live(lay, id);
-      this.view.insertBefore(lay, this.dot);
-      const opt = { duration: reduce ? 1 : 460, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'both' };
-      const part = PART[id], n = (s) => s.slice(1);
-      let end;
-      if (kind === 'back') { // reveal the page underneath
-        this.view.insertBefore(lay, old);
-        lay.animate([{ transform: 'translateX(-24%)', filter: 'brightness(.5)' }, { transform: 'none', filter: 'none' }], opt);
-        end = old.animate([{ transform: 'none' }, { transform: 'translateX(100%)' }], opt);
-      } else if (part && !(PART[prev] && PART[prev][0] === 'sheet' && part[0] === 'sheet')) {
-        const [a, ...r] = part, pop = this.image(id, 'part'); this.clip(pop, r); lay.appendChild(pop);
-        lay.style.background = 'none'; // the page behind stays visible, softly blurred, until the part lands
-        if (!PART[prev]) old.animate([{ filter: 'none' }, { filter: 'blur(4px) brightness(.75)' }], { ...opt, duration: reduce ? 1 : 260 });
-        im.animate([{ opacity: 0 }, { opacity: 1 }], { ...opt, duration: reduce ? 1 : 380 });
-        end = pop.animate(a === 'pop' ? [{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'none' }] : [{ transform: 'translateY(60%)' }, { transform: 'none' }],
-          { ...opt, duration: reduce ? 1 : 520, easing: a === 'pop' ? 'cubic-bezier(.2,1.25,.35,1)' : opt.easing });
-        // hold the real picture back inside the moving area until the part lands
-        const [x, y, w, h] = this.pct(...r), hole = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${x}% ${y}%, ${x + w}% ${y}%, ${x + w}% ${y + h}%, ${x}% ${y + h}%, ${x}% ${y}%)`;
-        im.style.clipPath = hole; end.finished.then(() => { im.style.clipPath = ''; pop.remove(); lay.style.background = ''; }).catch(() => {});
-      } else if (DEEP[id] && !PART[prev] && !(TABS[n(prev)] && TABS[n(id)])) {
-        old.animate([{ transform: 'none', filter: 'none' }, { transform: 'translateX(-24%)', filter: 'brightness(.5)' }], opt);
-        end = lay.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], opt);
-      } else end = lay.animate([{ opacity: 0 }, { opacity: 1 }], { ...opt, duration: reduce ? 1 : 340, easing: 'ease-out' });
-      try { await end.finished; } catch (e) { /* interrupted */ }
-      lay.getAnimations().forEach((x) => x.cancel());
-      if (this.cur === lay) [...this.view.querySelectorAll('.lay')].forEach((l) => { if (l !== lay) l.remove(); });
+      const was = this.st, st = this.resolve(id), prev = this.id, ms = (n) => (reduce ? 1 : n), jobs = [], ends = [];
+      const mk = (f) => { const m = this.image(f); return m; };
+      const page = st.base !== was.base && mk(st.base), sheet = st.sheet && (st.sheet !== was.sheet || page) && mk(this.file(st.sheet, st)), dlg = st.dlg && st.dlg !== was.dlg && mk(this.file(st.dlg, st));
+      await Promise.all([page, sheet, dlg].filter(Boolean).map((m) => m.decode().catch(() => {})));
+      this.id = id; this.st = st; this.view.dataset.id = id;
+      const play = (n, f, o) => { const a = n.animate(f, { fill: 'both', easing: EASE, ...o, duration: ms(o.duration) }); ends.push(a); jobs.push(a.finished.catch(() => {})); return a; };
+      if (page) {
+        const old = this.lay, lay = document.createElement('div'); lay.className = 'lay'; lay.appendChild(page); this.live(lay, st.base);
+        const back = kind === 'back', plain = !st.blur && !was.blur, push = plain && !back && DEEP[id] && !(TABS[prev.slice(1)] && TABS[id.slice(1)]);
+        if (st.blur) lay.style.filter = `blur(${st.blur}cqw)`;
+        this.view.insertBefore(lay, back && plain ? old : this.veil); this.lay = lay;
+        if (back && plain) {
+          play(lay, [{ transform: 'translateX(-24%)', filter: 'brightness(.5)' }, { transform: 'none', filter: 'brightness(1)' }], { duration: 460 });
+          play(old, [{ transform: 'none' }, { transform: 'translateX(100%)' }], { duration: 460 });
+        } else if (push) {
+          play(old, [{ transform: 'none', filter: 'brightness(1)' }, { transform: 'translateX(-24%)', filter: 'brightness(.5)' }], { duration: 460 });
+          play(lay, [{ transform: 'translateX(100%)' }, { transform: 'none' }], { duration: 460 });
+        } else play(lay, [{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: 'ease-out' });
+        Promise.all(jobs).then(() => { old.remove(); });
+      }
+      const swap = (box, img, name, isSheet) => {
+        const olds = [...box.children], had = olds.length > 0;
+        if (img) {
+          const w = document.createElement('div'); w.className = 'piece'; w.appendChild(img); this.live(w, name, this.file(name, st)); box.appendChild(w);
+          if (isSheet) play(w, had ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateY(74%)' }, { transform: 'none' }], { duration: had ? 260 : 560 });
+          else { w.style.transformOrigin = this.pct(OV[name][4], OV[name][5], 0, 0).slice(0, 2).join('% ') + '%'; play(w, [{ opacity: 0, transform: `scale(${had ? .97 : .88})` }, { opacity: 1, transform: 'none' }], { duration: had ? 300 : 440, easing: had ? EASE : BACK }); }
+        }
+        if (img || !name) olds.forEach((o) => play(o, isSheet && !img ? [{ transform: 'none' }, { transform: 'translateY(74%)' }] : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: isSheet ? 'none' : 'scale(.96)' }],
+          { duration: isSheet ? (img ? 300 : 420) : 220, delay: isSheet && img ? 120 : 0 }).finished.then(() => o.remove()).catch(() => {}));
+      };
+      swap(this.sheetBox, sheet, st.sheet, true); swap(this.dlgBox, dlg, st.dlg, false);
+      this.depth(st);
+      await Promise.all(jobs);
+      ends.forEach((x) => { if (x.effect.target.isConnected) x.cancel(); });
     }
     async tap(x, y) {
       const [px, py] = this.pct(x, y, 0, 0); this.dot.style.left = px + '%'; this.dot.style.top = py + '%';
@@ -158,7 +188,7 @@
         });
       };
       let busy = false;
-      const open = async (to, kind) => { if (busy || to === d.id) return; busy = true; const kb = layer.contains(document.activeElement) && document.activeElement.matches(':focus-visible'); layer.textContent = ''; try { await d.go(to, kind); } finally { busy = false; draw(); if (kb && layer.firstChild) layer.firstChild.focus(); } };
+      const open = async (to, kind) => { if (to === 'base') to = d.st.base; if (busy || to === d.id) return; busy = true; const kb = layer.contains(document.activeElement) && document.activeElement.matches(':focus-visible'); layer.textContent = ''; try { await d.go(to, kind); } finally { busy = false; draw(); if (kb && layer.firstChild) layer.firstChild.focus(); } };
       const hint = () => { layer.classList.remove('hint'); void layer.offsetWidth; layer.classList.add('hint'); };
       d.view.addEventListener('click', hint);
       new IntersectionObserver(([e], o) => { if (e.isIntersecting) { draw(); setTimeout(hint, 500); o.disconnect(); } }, { threshold: .3 }).observe(el);
