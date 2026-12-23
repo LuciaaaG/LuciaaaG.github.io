@@ -60,7 +60,7 @@ def nav(rel, current):
     return f"""<nav class="nav" aria-label="Primary">
   <a class="nav-name" href="{rel}index.html"><span class="mono-mark">LG</span>{NAME}</a>
   <div class="nav-center">{a('index.html', 'Work', 'works')}{a('about.html', 'About', 'about')}</div>
-  <div class="nav-r"><button class="kbar-btn" type="button" aria-label="Open quick menu"><kbd>⌘K</kbd></button><a class="nav-cta" href="mailto:{EMAIL}">Contact</a></div>
+  <div class="nav-r"><a class="nav-cta" href="mailto:{EMAIL}">Contact</a></div>
 </nav>"""
 
 
@@ -147,8 +147,8 @@ def build_home():
           <path class="dd-a" d="M0 150 L250 12 L500 150 L250 288 Z"/>
           <path class="dd-b" d="M500 150 L750 12 L1000 150 L750 288 Z"/>
           <path class="dd-mid" d="M250 12 V288 M750 12 V288"/>
-          <path class="dd-loop" d="M985 168 C 960 336, 540 336, 515 168"/>
-          <path class="dd-arrow" d="M507 180 L515 166 L527 178"/>
+          <path class="dd-loop" d="M1000 161 C 1000 262, 940 323, 846 323 H 654 C 560 323, 500 262, 500 164"/>
+          <path class="dd-arrow" d="M491 176 L500 163 L509 176"/>
         </svg>
         <div class="dd-cols"><div class="dd-c dd-out"><ul><li>Surveys</li><li>Interviews</li><li>Field visits</li><li>Stakeholder maps</li></ul></div><div class="dd-c dd-in"><ul><li>Journeys</li><li>Blueprints</li><li>Card sorting</li><li>Tree testing</li></ul></div><div class="dd-c dd-out"><ul><li>Paper</li><li>Figma</li><li>ProtoPie</li><li>Arduino</li></ul></div><div class="dd-c dd-in"><ul><li>Usability</li><li>A/B</li><li>SEQ · UEQ</li><li>SUS · PREMO</li></ul></div><div class="dd-c dd-end"><ul><li>Pitch</li><li>Design reviews</li><li>Dev &amp; client sync</li><li>Design system</li><li>Specs &amp; handoff</li></ul></div></div>
         <span class="dd-pt dd-p1"><i></i>Problem</span>
@@ -247,6 +247,7 @@ def build_about():
 <main class="page">
   {nav('', 'about')}
   <div class="col">
+    <img class="ab-photo appear" src="assets/about/portrait.webp" width="476" height="492" alt="Lucia Guan">
     <h1 class="about-h appear">Hi, I'm Lucia.</h1>
     <div class="prose appear" style="--appear-delay:80ms">
       <p>I'm a product designer based in Milan, currently studying <strong>Digital and Interaction Design</strong> at Politecnico di Milano and working as a UI/UX design intern at NOI Creative.</p>
@@ -258,7 +259,6 @@ def build_about():
       <span>{E(LOCATION)} · open to relocate</span>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
       <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="printbtn" href="#" onclick="print();return false">Save as PDF ↓</a>
     </div>
 
     <p class="lbl rv" id="experience">Experience</p>

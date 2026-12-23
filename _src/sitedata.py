@@ -27,7 +27,7 @@ PROJECTS = [
          theme="light", base="#fffcf8", tag="2025 · Mobile + IoT"),
     dict(key="oico", name="OICO", kind="Cross-device TV ecosystem · TV + mobile",
          desc="A connected TV kit and companion app that turns passive viewing into time shared with people far away.",
-         theme="dark", base="#160b06", focus="2%", card_focus="4%", tag="2026 · TV + Mobile"),
+         theme="dark", base="#160b06", focus="0%", card_focus="0%", tag="2026 · TV + Mobile"),
     dict(key="entanglement", name="Entanglement", kind="Podcast + interactive web player · Web",
          desc="A podcast series on digital art and a web player where episodes, artworks and transcript move together on one map.",
          theme="dark", base="#1a1a1c", tag="2025 · Web + Audio"),

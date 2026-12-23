@@ -152,7 +152,7 @@ def spot(src, alt, crop, rings, labels, after=False):
 
 
 CASES["flowy"] = dict(
-    hero="flowy/r/duo-night",
+    hero="flowy/r/duo-home",
     lede='A focus companion for people with ADHD. <em>Less friction to start, gentler ways to recover.</em>',
     meta=[("Role", "UX research, interaction &amp; UI design"), ("Timeline", "Sep – Dec 2025"),
           ("Team", "3 designers"), ("Context", "Google UX Design Certificate, extracurricular"),
@@ -268,7 +268,7 @@ CASES["flowy"] = dict(
 
 # =====================================================================  OICO
 CASES["oico"] = dict(
-    hero="oico/hero-living",
+    hero="oico/hero-living-m",
     hero_ar="1764 / 710",
     lede='A TV kit, remote, camera and app for <em>watching together, even when apart.</em>',
     meta=[("Role", "Research, interaction design, UI, testing"), ("Timeline", "Feb – Jun 2026"),
@@ -303,7 +303,7 @@ CASES["oico"] = dict(
                      (img("{A}hands", "Prototype of the remote", "cover-img"), "panel ar-4-3", "Remote prototype test")]))
     + sec(4, "Solution", "How might we help remote workers in small apartments feel less alone in their daily routines?",
           p("Our answer is OICO: an IoT ecosystem that turns the TV into the centre of the room. <strong>Scenes</strong> like Work, Cinema or Relax reshape lights, devices and the TV itself, and <strong>low-friction co-presence</strong> lets friends watch and talk together from different homes.")
-          + fig(img("{A}db-solution-v2", "OICO solution overview"), "Home scenes", panel="panel dark")
+          + fig(img("{A}db-solution-m", "OICO solution overview"), "Home scenes", panel="panel dark")
           + fig('<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/0uxp0fZ4XHg" title="OICO concept video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>', "Concept video", panel="panel dark"))
     + sec(5, "Structure", "People think of the person first, then the action.",
           p("Before drawing screens I needed to know where people expect things to be. An <strong>open card sort</strong> with 5 target users shaped the first structure, and an <strong>unmoderated tree test</strong> with 27 participants checked it across TV, remote and phone.",
@@ -315,16 +315,16 @@ CASES["oico"] = dict(
     + sec(6, "Scenes", "The whole screen changes with what you are doing.",
           p("The home dashboard adapts its colours, background and widgets to the active scene: <strong>productivity tools during working hours, immersive entertainment by evening</strong>, a calm clock at night.",
             "Creating a scene takes a few steps: pick the connected devices, set how they behave, and choose which TV widgets appear. When the scene starts, the whole room changes with it.")
-          + fig(img("{A}db-scenes", "Home in four scenes"), "Work, None, Cinema, Sleep", panel="panel dark")
+          + fig(img("{A}db-scenes-m", "Home in four scenes"), "Work, None, Cinema, Sleep", panel="panel dark")
           + figs(2, [(img("{A}db-scene-active", "Active scene"), "panel dark ar-1", "Active scene"),
                      (img("{A}db-scene-create", "Create a scene"), "panel dark ar-1", "New scene")])
           + fig(img("{A}db-store-room", "App store on the TV"), "App store", panel="panel dark"))
     + sec(7, "Social", "Company without the effort of a call.",
           p("The social layer brings contacts, a shared events calendar and <strong>watch-together</strong> sessions into the TV itself, so inviting someone is as easy as choosing a film. Hands-free video calls on the big screen let friends share a moment without holding a phone.")
-          + figs(2, [(img("{A}db-social", "Social home"), "panel dark ar-1", "Social home"),
-                     (img("{A}db-friend", "Friend profile"), "panel dark ar-1", "Friend page")])
+          + figs(2, [(img("{A}db-social-m", "Social home"), "panel dark ar-1", "Social home"),
+                     (img("{A}db-friend-m", "Friend profile"), "panel dark ar-1", "Friend page")])
           + fig(img("{A}db-call", "Video call on the TV"), "Video call", panel="panel dark")
-          + fig(img("{A}tv-social", "Home with social widgets"), "Home screen", panel="panel ink"))
+          + fig(img("{A}tv-social-m", "Home with social widgets"), "Home screen", panel="panel ink"))
     + sec(8, "Remote", "Designed with the people who would hold it.",
           p("I gave 11 people a blank remote and a sheet of buttons, without explaining the icons, and asked them to build their own. <strong>Nine added direct buttons for the core features</strong>, seven left out the number pad, and six chose a D-pad with a scroll wheel.",
             "In the final version the translucent resin <strong>glows in the colour of the active scene</strong>, power and volume sit on the sides, and the OK button doubles as a trackpad.")
@@ -347,8 +347,8 @@ CASES["oico"] = dict(
           + figs(2, [(spot("{A}sp-step-a", "Scene creation before, with buttons under the panel", (40, 45, 1880, 1080), [(343, 800, 150, 94, 47), (1429, 800, 146, 94, 47)], [(960, 847, "c", "Buttons below")]), "panel", "Before"),
                      (spot("{A}sp-step-b", "Scene creation after, with side arrows and a progress bar", (40, 45, 1880, 1080), [(54, 476, 96, 96, 48), (1769, 476, 96, 96, 48), (628, 802, 664, 96, 32)], [(60, 596, "bl", "Left and right"), (960, 918, "b", "Steps left")], True), "panel", "After")])
           + p("<strong>Finding invites.</strong> Seven of the 15 could not find a pending invite. I first added a bell, which was still easy to miss, then gave invites their own banner on the Social page.")
-          + figs(2, [(spot("{A}sp-invite-a", "Social page with a small bell", (190, 90, 1900, 1052), [(1182, 312, 96, 96, 48)], [(1230, 292, "t", "Small bell")]), "panel", "Before"),
-                     (spot("{A}sp-invite-b", "Social page with a pending invites banner", (190, 90, 1900, 1052), [(1314, 303, 530, 146, 30)], [(1579, 283, "t", "Invites banner")], True), "panel", "After")])
+          + figs(2, [(spot("{A}sp-invite-a-m", "Social page with a small bell", (190, 90, 1900, 1052), [(1182, 312, 96, 96, 48)], [(1230, 292, "t", "Small bell")]), "panel", "Before"),
+                     (spot("{A}sp-invite-b-m", "Social page with a pending invites banner", (190, 90, 1900, 1052), [(1314, 303, 530, 146, 30)], [(1579, 283, "t", "Invites banner")], True), "panel", "After")])
           + p("<strong>Adding a scene.</strong> The plus icon alone was easy to miss, so it got a label.")
           + figs(2, [(spot("{A}sp-add-a", "Scenes page with a plus icon", (480, 60, 1920, 870), [(1702, 100, 146, 94, 47)], [(1682, 147, "l", "Icon only")]), "panel", "Before"),
                      (spot("{A}sp-add-b", "Scenes page with a Create new button", (480, 60, 1920, 870), [(1544, 100, 304, 94, 47)], [(1524, 147, "l", "Icon and text")], True), "panel", "After")])
@@ -594,7 +594,7 @@ CASES["mico"] = dict(
 # =====================================================================  ENTANGLEMENT
 def episodes(items):
     return '<div class="eps rv">' + "".join(
-        f'<div><span>{n}</span><i>{k}</i><h4>{t}</h4><em>{m}</em><b class="dots">{"".join(f"<s style=background:{c}></s>" for c in cs)}</b></div>'
+        f'<div><span>{n}</span><i>{k}</i><h4>{t}</h4><em>{m}</em></div>'
         for n, k, t, m, cs in items) + "</div>"
 
 
@@ -614,7 +614,7 @@ CASES["entanglement"] = dict(
         p("We wanted a podcast that does more than talk about art. Each episode moves between two territories, and the brand visualises these links: <strong>pixel lettering, glowing dots and figures rendered in three signal colours</strong>, one per section.",
           "The audience: digital natives, design and art students, curators and creative coders interested in post-internet art and the philosophy of technology.")
         + '<div class="secs rv">'
-        + "".join(f'<div style="--c:{c}"><img src="{{A}}{f}.webp" alt="" loading="lazy"><h4>{t}</h4><p>{d}</p></div>' for f, t, d, c in [
+        + "".join(f'<div><img src="{{A}}{f}.webp" alt="" loading="lazy"><h4>{t}</h4><p>{d}</p></div>' for f, t, d, c in [
             ("f-identities", "Encoded identities", "Digital media redefine the way we see and narrate human cultures.", G),
             ("f-nonhuman", "Non-human art", "Non-anthropocentric artworks that investigate natural systems and their intersection with technology.", B),
             ("f-quantum", "Quantum art", "Practices that embody indeterminacy, algorithms and computation, blurring human and non-human realities.", P)])
@@ -633,7 +633,7 @@ CASES["entanglement"] = dict(
     + sec(3, "Website", "A listening interface, not a list of links.",
           p("Podcast sites usually stop at a play button. Ours turns each episode into a space to explore: <strong>the series is a 3D cloud of dots you can drag and rotate</strong>. Artworks discussed in the episode light up as the audio reaches them.",
             "The layout is a small window system: episodes on the left, the artwork in focus, the live transcript on the right and a persistent player at the bottom. Every panel can be collapsed, so the map can take over.")
-          + fig('<div class="browser"><i><b></b><b></b><b></b><span>at-tom.github.io/ENTANGLEMENT-webplayer</span></i>'
+          + fig('<div class="browser"><i><span>at-tom.github.io/ENTANGLEMENT-webplayer</span></i>'
                 '<video class="mv" src="{A}site-demo.mp4" poster="{A}site-demo-poster.webp" muted loop playsinline preload="none"></video></div>',
                 'Live web player · <a href="https://at-tom.github.io/ENTANGLEMENT-webplayer/" target="_blank" rel="noopener">Try it</a>', panel="panel grey pad")
           + fig(img("{A}mock-desk", "Web player on a laptop and a phone", "cover-img"), "Desktop and mobile", panel="panel ar-3-2")
@@ -818,16 +818,16 @@ CASES["twinkly"] = dict(
 
 # ---------------- NOI Creative website ----------------
 def vid(name, url="noicreative.com", cls=""):
-    return (f'<div class="browser {cls}"><i><b></b><b></b><b></b><span>{url}</span></i>'
+    return (f'<div class="browser {cls}"><i><span>{url}</span></i>'
             f'<video class="mv" src="{{A}}{name}.mp4" poster="{{A}}{name}-poster.webp" muted loop playsinline preload="none"></video></div>')
 
 
 def shot(name, url, alt):
-    return f'<div class="browser"><i><b></b><b></b><b></b><span>{url}</span></i><div class="scrollshot"><img src="{{A}}{name}.webp" alt="{alt}" loading="lazy" decoding="async"></div></div>'
+    return f'<div class="browser"><i><span>{url}</span></i><div class="scrollshot"><img src="{{A}}{name}.webp" alt="{alt}" loading="lazy" decoding="async"></div></div>'
 
 
 def bimg(name, url, alt):
-    return f'<div class="browser"><i><b></b><b></b><b></b><span>{url}</span></i><img src="{{A}}{name}.webp" alt="{alt}" loading="lazy" decoding="async"></div>'
+    return f'<div class="browser"><i><span>{url}</span></i><img src="{{A}}{name}.webp" alt="{alt}" loading="lazy" decoding="async"></div>'
 
 
 def mosaic(n=23):
@@ -923,7 +923,7 @@ CASES["noi"] = dict(
                      (img("{A}bl-mind", "What's on our mind", "cover-img top"), "panel ar-16", "What’s on our mind")])
           + p("The chosen mosaic is interactive: hover a tile and it, and its neighbours, flip to a blue category state in a short ripple. Try it below; it runs on the tiles exported from my Figma components.")
           + fig(mosaic(), "Mosaic hover", panel="panel stage")
-          + fig(f'<div class="browser"><i><b></b><b></b><b></b><span>Journal · article hover</span></i><video class="mv" src="{{A}}pixel-hover.mp4" poster="{{A}}pixel-poster.webp" muted loop playsinline preload="none"></video></div>',
+          + fig(f'<div class="browser"><i><span>Journal · article hover</span></i><video class="mv" src="{{A}}pixel-hover.mp4" poster="{{A}}pixel-poster.webp" muted loop playsinline preload="none"></video></div>',
                 "Article hover", panel="panel stage")
           + figs(2, [(bimg("b8", "Journal · concept", "Journal index with mosaic"), "panel stage", "Journal index"),
                      (bimg("bl-final", "Journal · concept", "Journal list"), "panel stage", "Featured stories")]))

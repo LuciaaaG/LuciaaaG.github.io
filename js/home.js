@@ -165,7 +165,6 @@
 
   let acc = 0, lastWheel = 0;
   addEventListener('wheel', (e) => {
-    if (document.querySelector('.kbar.on')) return;
     if (gliding) { e.preventDefault(); return; }
     const now = performance.now();
     const dy = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
@@ -190,7 +189,7 @@
   }, { passive: false });
 
   addEventListener('keydown', (e) => {
-    if (e.target.closest('input, textarea') || document.querySelector('.kbar.on')) return;
+    if (e.target.closest('input, textarea')) return;
     if (opening && scrollY < deckY() - 8) { if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); glide(deckY(), 900); } return; }
     if (!atDeck()) return;
     if (e.key === 'ArrowRight' || (e.key === 'ArrowDown' && active < m() - 1)) { e.preventDefault(); go(active + 1, 1); }

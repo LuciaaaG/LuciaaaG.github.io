@@ -76,8 +76,7 @@
   });
 })();
 
-/* V2 interactions: sticky nav, clock, copy email, filters, cursor pill,
-   command menu, case bar, draggable strip */
+/* V2 interactions: sticky nav, clock, copy email, cursor pill, case bar, draggable strip */
 (() => {
   const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -115,55 +114,6 @@
       m.style.setProperty('--px', (e.clientX - r.left - pill.offsetWidth / 2) + 'px');
       m.style.setProperty('--py', (e.clientY - r.top - pill.offsetHeight / 2) + 'px');
     });
-  });
-
-  // command menu (Cmd/Ctrl + K)
-  const rel = S.rel || '';
-  const items = [
-    ...S.projects.map((p) => ({ g: 'Projects', t: p.name, d: p.kind, icon: rel + 'assets/' + p.key + '/icon.png', go: rel + p.href })),
-    { g: 'Pages', t: 'Work', d: 'All projects', ic: '◫', go: rel + 'index.html' },
-    { g: 'Pages', t: 'About', d: 'Experience and education', ic: '☺', go: rel + 'about.html' },
-    { g: 'Pages', t: 'Experience', d: 'CV on the About page', ic: '≡', go: rel + 'about.html#experience' },
-    { g: 'Actions', t: 'Copy email', d: S.email, ic: '@', run: copyMail },
-    { g: 'Actions', t: 'Open LinkedIn', d: 'New tab', ic: 'in', run: () => window.open(S.linkedin, '_blank', 'noopener') },
-  ];
-  let kb, sel = 0, shown = [];
-  const render = (q) => {
-    const ul = $('ul', kb); q = (q || '').toLowerCase();
-    shown = items.filter((i) => !q || (i.t + ' ' + (i.d || '')).toLowerCase().includes(q));
-    sel = Math.min(sel, Math.max(0, shown.length - 1));
-    let g = '', h = '';
-    shown.forEach((i, k) => {
-      if (i.g !== g) { g = i.g; h += `<li class="g">${g}</li>`; }
-      h += `<li class="it${k === sel ? ' sel' : ''}" data-k="${k}">${i.icon ? `<img src="${i.icon}" alt="">` : `<span class="ic">${i.ic}</span>`}${i.t}<small>${i.d || ''}</small></li>`;
-    });
-    ul.innerHTML = h || '<li class="g">No results</li>';
-  };
-  const closeK = () => { if (!kb || kb.hidden) return; kb.classList.remove('on'); setTimeout(() => { kb.hidden = true; }, 180); };
-  const run = (i) => { if (!i) return; closeK(); if (i.run) i.run(); else if (window.__go) window.__go(i.go); else location.href = i.go; };
-  const openK = () => {
-    if (!kb) {
-      kb = document.createElement('div'); kb.className = 'kbar'; kb.hidden = true;
-      kb.innerHTML = '<div class="kbar-box" role="dialog" aria-label="Quick menu"><input type="text" placeholder="Jump to a project, page or action…" aria-label="Search"><ul role="listbox"></ul><div class="kfoot"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div></div>';
-      document.body.appendChild(kb);
-      const inp = $('input', kb);
-      inp.addEventListener('input', () => { sel = 0; render(inp.value); });
-      inp.addEventListener('keydown', (e) => {
-        if (!shown.length) return;
-        if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % shown.length; render(inp.value); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + shown.length) % shown.length; render(inp.value); }
-        else if (e.key === 'Enter') { e.preventDefault(); run(shown[sel]); }
-      });
-      kb.addEventListener('click', (e) => { const li = e.target.closest('li.it'); if (li) run(shown[+li.dataset.k]); else if (e.target === kb) closeK(); });
-      kb.addEventListener('pointermove', (e) => { const li = e.target.closest('li.it'); if (li && +li.dataset.k !== sel) { sel = +li.dataset.k; $$('li.it', kb).forEach((x) => x.classList.toggle('sel', x === li)); } });
-    }
-    sel = 0; const inp = $('input', kb); inp.value = ''; render('');
-    kb.hidden = false; requestAnimationFrame(() => kb.classList.add('on')); inp.focus();
-  };
-  $$('.kbar-btn').forEach((b) => b.addEventListener('click', openK));
-  addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (kb && !kb.hidden) closeK(); else openK(); }
-    else if (e.key === 'Escape') closeK();
   });
 
   // case bar: current section, jump menu, reading progress
