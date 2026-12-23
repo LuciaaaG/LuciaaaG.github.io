@@ -300,9 +300,7 @@ CASES["oico"] = dict(
           + fig(img("{A}db-scenes", "Home in four scenes"), "Work, None, Cinema, Sleep", panel="panel dark")
           + figs(2, [(img("{A}db-scene-active", "Active scene"), "panel dark ar-1", "Active scene"),
                      (img("{A}db-scene-create", "Create a scene"), "panel dark ar-1", "New scene")])
-          + fig(img("{A}db-store-room", "App store on the TV"), "App store", panel="panel dark")
-          + figs(2, [(img("{A}ext-warm", "Alarm clock, lamp and diffuser in warm light", "cover-img"), "panel ar-1", "Alarm clock, lamp and diffuser"),
-                     (img("{A}ext-blue", "The same devices in blue light", "cover-img"), "panel ar-1", "Same devices, blue scene")]))
+          + fig(img("{A}db-store-room", "App store on the TV"), "App store", panel="panel dark"))
     + sec(7, "Social", "Company without the effort of a call.",
           p("The social layer brings contacts, a shared events calendar and <strong>watch-together</strong> sessions into the TV itself, so inviting someone is as easy as choosing a film. Hands-free video calls on the big screen let friends share a moment without holding a phone.")
           + figs(2, [(img("{A}db-social", "Social home"), "panel dark ar-1", "Social home"),
@@ -312,8 +310,6 @@ CASES["oico"] = dict(
     + sec(8, "Remote", "Designed with the people who would hold it.",
           p("I gave 11 people a blank remote and a sheet of buttons, without explaining the icons, and asked them to build their own. <strong>Nine added direct buttons for the core features</strong>, seven left out the number pad, and six chose a D-pad with a scroll wheel.",
             "Foam models came next, to settle size and grip, then a first 3D print. Its walls were too thin to hold the lights, so the shell was thickened. In the final version the translucent resin <strong>glows in the colour of the active scene</strong>, power and volume sit on the sides, and the OK button doubles as a trackpad.")
-          + figs(2, [(img("{A}rm-foam", "Paper and foam models of the remote", "cover-img"), "panel ar-1", "Foam models"),
-                     (img("{A}rm-print", "First 3D print of the remote", "cover-img"), "panel ar-1", "First 3D print")])
           + figs(2, [(img("{A}rm-glow-warm", "Final remote with warm light", "cover-img"), "panel ar-1", "Final remote, warm scene"),
                      (img("{A}rm-glow-blue", "Final remote with blue light", "cover-img"), "panel ar-1", "Final remote, blue scene")]))
     + sec(9, "Companion", "The phone does what the remote does badly.",
@@ -327,7 +323,6 @@ CASES["oico"] = dict(
             "Two problems kept recurring: <strong>ambiguous labelling</strong> and a <strong>lack of confirmation</strong> after actions like starting a scene or sending an invite.")
           + fig(img("{A}db-process", "Prototyping process"), "Prototyping process", panel="panel dark")
           + p("For the high-fidelity test, 15 people used OICO in a room set up like a home, with lamps that changed with the scene. A phone web app stood in for the remote: each press went through a small Node.js server to the Figma prototype on the TV, so it reacted like a real one.")
-          + fig(img("{A}proto-net", "Connections in the Figma prototype"), "Figma prototype, every D-pad step wired", panel="panel dark")
           + figs(2, [(img("{A}show-setup", "Test room with TV, lamp and remote", "cover-img"), "panel ar-4-3", "Test room"),
                      (img("{A}show-test", "Participants using the TV prototype", "cover-img"), "panel ar-4-3", "Test session")])
           + p("<strong>Creating a scene.</strong> Moving between steps meant going down to a button each time. Now left and right on the D-pad do it, and a bar shows how many steps are left.")
