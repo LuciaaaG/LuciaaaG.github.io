@@ -576,7 +576,7 @@ CASES["twinkly"] = dict(
           ("Timeline", "Jul 2026 – present"), ("Team", "NOI Creative design team, with Twinkly's marketing, product and tech leads"),
           ("Platforms", "Desktop · iOS · Android · Web"), ("Methods", "Competitive analysis, IA, user flows, UI, components")],
     tldr=[("Context", "Twinkly makes app-controlled LED lights. Its app had grown feature by feature, and each new need, from sign-up to marketing, was solved in isolation."),
-          ("Work", "Twinkly Prime (a concept for a new desktop and mobile app), email verification, marketing consent, and the user profile."),
+          ("Work", "Twinkly Prime (a concept for a new desktop and mobile app), mobile navigation, email verification, marketing consent, and the user profile."),
           ("Approach", "Map the whole journey first, then design each screen as one step in it: fewer dead ends, clearer choices, one visual language."),
           ("My part", "Research, flows, wireframes and hi-fi UI across all workstreams, inside Twinkly's own design system. The new app is now live on the App Store and Google Play.")],
     body=
@@ -598,14 +598,20 @@ CASES["twinkly"] = dict(
                      (img("{A}d-device", "Single device with scheduler"), "panel", "Device detail")])
           + figs(2, [(img("{A}d-gallery", "Gallery of effects"), "panel", "Gallery"),
                      (img("{A}d-setup", "My setups and create a post"), "panel", "My setups")]))
-    + sec(3, "Scenes", "From five steps on a list to one clear flow.",
+    + sec(3, "Navigation", "Which five things deserve a tab?",
+          p("Alongside Prime, I worked on the structure of the mobile app. Gallery, Scenes, Prime and Layout had a clear place in the bar. The fifth tab was the real decision, so I mapped the full structure for two options.")
+          + cards([("Option A", "Devices in the bar", "Every light is one tap away. Profile and settings open from the Devices screen."),
+                   ("Option B", "Profile in the bar", "Posts, saved effects and account are one tap away. Devices move inside Scenes.")])
+          + p("The live app keeps <strong>Devices in the bar</strong>, next to Controls, Gallery, Discover and Layout. For an app that people open to control their lights, the lights come first."))
+    + sec(4, "Scenes", "From five steps on a list to one clear flow.",
           p("A scene is a mood across several devices: “Gaming” on the wall and the desk strip, “Sunset” on the tree. Before, users had to set each device separately. I designed a single flow that works the same on mobile and desktop: <strong>pick devices, choose an effect, name it</strong>.")
           + fig(phones(["s1", "s2", "s3", "s4"]), "Scene setup, mobile", panel="panel dark")
           + fig(img("{A}d-scene", "Create a scene on desktop"), "Scene setup, desktop")
           + fig(img("{A}scenes-room", "Scenes changing a room", "cover-img"), "Two scenes, one room", panel="panel ar-16"))
-    + sec(4, "Feed &amp; AI Studio", "Making the lights social, and effects easier to create.",
+    + sec(5, "Feed &amp; AI Studio", "Making the lights social, and effects easier to create.",
           p("Twinkly owners already share photos of their setups on social media. The <strong>Feed</strong> brings that inside the app, and every post links to the effects and products used, so inspiration turns into one tap to try it at home.",
-            "<strong>AI Studio</strong> answers the most common block: “I don't know how to make an effect.” Users describe a mood in words or with a reference image, get a first effect, and keep iterating in the same conversation. Every result is saved to a history so nothing gets lost.")
+            "<strong>AI Studio</strong> answers the most common block: “I don't know how to make an effect.” Users describe a mood in words or with a reference image, get a first effect, and keep iterating in the same conversation. Every result is saved to a history so nothing gets lost.",
+            "<strong>Upgrade after the first result.</strong> AI Studio is a paid feature, so I placed the upgrade prompt at the moment someone saves a generated effect. They see what it can do before they are asked to pay. The live app now offers AI Studio as a subscription.")
           + figs(2, [(img("{A}d-feed", "Feed on desktop"), "panel", "Feed"),
                      (img("{A}community", "Community posts", "cover-img"), "panel ar-16", "Community cards")])
           + figs(3, [(img("{A}m-feed", "Feed on mobile"), "panel dark pad ar-3-4", "Feed, mobile"),
@@ -614,7 +620,7 @@ CASES["twinkly"] = dict(
           + figs(2, [(img("{A}d-ai", "AI Studio start"), "panel", "AI Studio, prompt"),
                      (img("{A}d-aichat", "AI Studio iteration"), "panel", "AI Studio, chat")])
           + fig(img("{A}tablet-editor", "Prime device page on a tablet", "cover-img"), "Prime, tablet", panel="panel ar-16"))
-    + sec(5, "Verification", "The method matters less than what happens after.",
+    + sec(6, "Verification", "The method matters less than what happens after.",
           p("Twinkly needed email verification for both first-time and returning users, plus the email template itself. I compared how other products verify an address and found that every variant reduces to two mechanisms: <strong>a one-time code or a link</strong>. Both are mature, so the experience is decided by everything around them.")
           + cards([("01", "Code, auto-filled", "A 6-digit code with paste and auto-fill, so the user never retypes it."),
                    ("02", "Recover, don't block", "Clear “Resend” and “Change email” when the message doesn't arrive."),
@@ -622,13 +628,13 @@ CASES["twinkly"] = dict(
                    ("04", "Keep momentum", "Land on completing the profile, not back on the login screen.")])
           + figs(2, [(img("{A}web-account", "Create account on the web"), "panel", "Sign-up, web"),
                      (img("{A}verify", "Mobile verification flow"), "panel pad", "Email verification, mobile")]))
-    + sec(6, "Marketing consent", "From a legal step to a reason to say yes.",
+    + sec(7, "Marketing consent", "From a legal step to a reason to say yes.",
           p("Right after sign-up, the app asked users to accept emails and notifications. The original screen was one envelope icon and a paragraph. I rewrote it around <strong>what the user gets</strong> and turned it into a short, swipeable carousel of three concrete benefits, each with its own illustration.")
           + ba(["Generic copy: “stay one step ahead”", "One icon, no example of what you receive", "Feels like a terms-and-conditions step"],
                ["Three concrete benefits, one per card", "Pictures show the actual content: new effects, offers, new products", "Same honest choice: “Yes, agree” or “Maybe later”"])
           + fig(phones(["mc-old", "mc-live-1", "mc-live-2", "mc-live-3"], cap_alt="Twinkly marketing consent, before and live"), "Marketing consent, before and live", panel="panel dark")
           + p("The live version keeps the structure: three swipeable cards, one benefit each, and the same two choices. The line illustrations I started from became full-colour product visuals."))
-    + sec(7, "Profile", "A profile that shows what you make, and gives a reason to come back.",
+    + sec(8, "Profile", "A profile that shows what you make, and gives a reason to come back.",
           p("The old profile listed account fields. Before drawing anything I benchmarked the existing Twinkly app against smart-home apps (Philips Hue, LG ThinQ and others) and asked a simple question: <strong>why should Twinkly change its profile at all?</strong> The answers became the brief: better retention, more effect downloads, more members, a second set of lights, more sharing and referrals.",
             "So the profile had to reflect <strong>the relationship between a person and their lights</strong>, not their email address. I organised it around five pillars:")
           + cards([("01", "Identity", "Avatar, name and creator level, with account and security one tap below."),
@@ -645,7 +651,7 @@ CASES["twinkly"] = dict(
           + p("<strong>Live today.</strong> The shipped account page opens with identity and a level badge, then general settings, subscription and support. Settings is its own quiet page, grouped into device control, privacy and account, with marketing consent always within reach.")
           + fig(phones(["pf-live-account", "pf-live-settings"], cap_alt="Twinkly account and settings, captured from the live app"), "Account and settings, live app", panel="panel dark")
           + p("All of these screens were built with Twinkly's existing design system (8px grid, colour, type, controls, FX Wizard elements), extending components only where a new pattern was needed."))
-    + sec(8, "Outcome", "From separate screens to one first-run journey.",
+    + sec(9, "Outcome", "From separate screens to one first-run journey.",
           p("The new Twinkly app is live on the App Store and Google Play. This is where each part of the work stands today.")
           + cards([("Live", "Marketing consent", "Three benefit cards and two clear choices, in the app today with full-colour visuals."),
                    ("Live", "Account and settings", "Identity first, then general settings and support. Privacy and consent sit on one page."),
