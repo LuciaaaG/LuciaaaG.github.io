@@ -173,7 +173,7 @@ CASES["flowy"] = dict(
                 "Home, tasks and focus timer", panel="panel dark")
           + figs(2, [(img("{A}watch", "Flowy on the wrist", "cover-img"), "panel ar-4-3", "Watch app"),
                      ('<div class="phones tight" style="padding-top:8%">' + img("{A}breakdown") + img("{A}reward") + '</div>', "panel dark ar-4-3", "Progress and stress check-in")])
-          + fig(img("{A}r/rocks", "Flowy on a phone and a watch, floating between rocks", "cover-img"), "Phone and watch", panel="panel shot-r"))
+          + fig(img("{A}r/duo", "Flowy on a phone and a watch", "cover-img"), "Phone and watch", panel="panel shot-r"))
     + sec(5, "Features", "Five features, each mapped to one moment of friction.",
           p("These are the real screens from my Figma prototype, playing in order. Tap any step to jump to it.")
           + demo("01 · Capture", "Say it before it slips away.",
@@ -230,7 +230,7 @@ CASES["flowy"] = dict(
                         [("w8", "Choose a step"), ("w9", "Focus timer"), ("w11", "Stress detected"), ("w12", "Step done")]),
                 "Watch flows", panel="panel keys")
           + figs(2, [(img("{A}r/diagonal", "Focus timer on a phone", "cover-img"), "panel ar-4-3", "Focus timer"),
-               (img("{A}r/watchm", "Focus timer on the watch", "cover-img"), "panel ar-4-3", "Focus on the wrist")]))
+               (img("{A}r/watchd", "Focus timer on the watch", "cover-img"), "panel ar-4-3", "Focus on the wrist")]))
     + sec(7, "Prototype", "Try it yourself.",
           p("Both devices below are clickable and follow the flow of the Figma prototype. Tap an empty area to see where you can go.")
           + '<p class="rv"><a class="btn try-figma" href="https://www.figma.com/proto/WmdLqZBKLUMtshiTBWoJZD/Flowy?node-id=6-6092&amp;page-id=0%3A3&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Try in Figma <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a></p>'
