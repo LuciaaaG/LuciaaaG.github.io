@@ -173,7 +173,7 @@ CASES["flowy"] = dict(
                 "Home, tasks and focus timer", panel="panel dark")
           + figs(2, [(img("{A}watch", "Flowy on the wrist", "cover-img"), "panel ar-4-3", "Watch app"),
                      ('<div class="phones tight" style="padding-top:8%">' + img("{A}breakdown") + img("{A}reward") + '</div>', "panel dark ar-4-3", "Progress and stress check-in")])
-          + fig(img("{A}r/duo", "Flowy on a phone and a watch", "cover-img"), "Phone and watch", panel="panel shot-r"))
+          + fig(img("{A}r/duo-night", "Flowy on a phone and a watch", "cover-img"), "Phone and watch", panel="panel shot-r"))
     + sec(5, "Features", "Five features, each mapped to one moment of friction.",
           p("These are the real screens from my Figma prototype, playing in order. Tap any step to jump to it.")
           + demo("01 · Capture", "Say it before it slips away.",
@@ -204,7 +204,7 @@ CASES["flowy"] = dict(
                  [("s13", "Reward dialog"), ("w14", "Watch, all done")],
                  [["s13", 0, 1700, [274, 547]], ["s14", 1, 1700, [183, 128]], ["s15", 2, 1500, [39, 86]], ["s14", 2, 500, [39, 86], "back"], ["s3", 3, 1000, [201, 541], "back"], ["s23", 3, 1700, [201, 416]], ["s24", 3, 1800, 0],
                   ["w14", 4, 1200, [57, 105]], ["w15", 4, 1900, 0]])
-          + fig(img("{A}r/layers", "Task breakdown dialog floating above the add-task sheet and the phone", "cover-img"), "Task breakdown, layer by layer", panel="panel shot-r"))
+          + fig(img("{A}r/layers-night", "Task breakdown dialog floating above the add-task sheet and the phone", "cover-img"), "Task breakdown, layer by layer", panel="panel shot-r"))
     + sec(6, "Key screens", "What each screen is for.",
           p("Four main screens on the phone, three places where the AI helps, and two short flows on the watch.")
           + fig('<div class="noted-2">'
@@ -229,8 +229,8 @@ CASES["flowy"] = dict(
                 + wflow("Start a focus session", "Users start a task in focus mode, and the system analyses their stress and attention levels at any time.",
                         [("w8", "Choose a step"), ("w9", "Focus timer"), ("w11", "Stress detected"), ("w12", "Step done")]),
                 "Watch flows", panel="panel keys")
-          + figs(2, [(img("{A}r/diagonal", "Focus timer on a phone", "cover-img"), "panel ar-4-3", "Focus timer"),
-               (img("{A}r/watchd", "Focus timer on the watch", "cover-img"), "panel ar-4-3", "Focus on the wrist")]))
+          + figs(2, [(img("{A}r/diagonal-night", "Focus timer on a phone", "cover-img"), "panel ar-4-3", "Focus timer"),
+               (img("{A}r/watchd-night", "Focus timer on the watch", "cover-img"), "panel ar-4-3", "Focus on the wrist")]))
     + sec(7, "Prototype", "Try it yourself.",
           p("Both devices below are clickable and follow the flow of the Figma prototype. Tap an empty area to see where you can go.")
           + '<p class="rv"><a class="btn try-figma" href="https://www.figma.com/proto/WmdLqZBKLUMtshiTBWoJZD/Flowy?node-id=6-6092&amp;page-id=0%3A3&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Try in Figma <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a></p>'
@@ -238,7 +238,7 @@ CASES["flowy"] = dict(
                  [("s32b", "Meet Flowy"), ("s27", "Add a task by voice"), ("s6", "Break a task into steps"), ("s1", "Start a focus session"), ("s3", "Open the task jar"), ("w1", "Use the watch")],
                  [("s2", "Flowy on the phone"), ("w7", "Flowy on the watch")])
           + fig(reel(["s32b", "s2", "s1", "s27", "s28", "s29", "s6", "s16", "s18", "s7", "s9", "s10", "s12", "s20", "s21", "s13", "s14", "s15", "s3", "s23", "s24", "s4"]), "All main screens", panel="panel dark")
-          + fig(img("{A}r/lineup", "Flowy screens on a grid of phones", "cover-img"), "Flowy screens", panel="panel shot-r"))
+          + fig(img("{A}r/lineup-night", "Flowy screens on a grid of phones", "cover-img"), "Flowy screens", panel="panel shot-r"))
     + sec(8, "Structure", "A small, predictable information architecture.",
           p("We kept navigation to four areas — <strong>Today, Focus, AI helper and Profile</strong> — and mirrored the most urgent actions on the watch. User flows were designed around two entry points: a sudden thought (capture) and a planned session (start task), both converging on the same focus experience and reward loop.")
           + chips(["Sign-up &amp; pairing", "Today's tasks", "Task capture", "AI breakdown", "Immersive focus", "Stress tracking", "Badges", "History", "AI companion"])
