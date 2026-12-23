@@ -177,6 +177,8 @@ EXPERIENCE = [
      "Contributed service design proposals for the future of the China–Italy Innovation Hub, and met Tsinghua representatives, working across Chinese, Italian and English."),
     ("Exhibition Designer", "Huiwang Studio, Verona", "Sep 2022",
      "Helped a Chinese company design and set up its stand at the Marmomac fair, with a functional layout that reflected the brand’s visual identity."),
+    ("Freelance Illustrator", "Self-employed, Remote", "Jun 2022 – Present",
+     "Run my own accounts on Chinese social platforms, where I take commissions for portraits, landscapes and design illustrations based on client needs."),
 ]
 EDUCATION = [
     ("MSc Digital and Interaction Design", "Politecnico di Milano", "2025 – 2028 (expected)", "Grade 29/30 (approx. GPA 3.9/4.0)"),
