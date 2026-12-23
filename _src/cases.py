@@ -309,7 +309,7 @@ CASES["oico"] = dict(
           + fig(img("{A}tv-social", "Home with social widgets"), "Home screen", panel="panel ink"))
     + sec(8, "Remote", "Designed with the people who would hold it.",
           p("I gave 11 people a blank remote and a sheet of buttons, without explaining the icons, and asked them to build their own. <strong>Nine added direct buttons for the core features</strong>, seven left out the number pad, and six chose a D-pad with a scroll wheel.",
-            "Foam models came next, to settle size and grip, then a first 3D print. Its walls were too thin to hold the lights, so the shell was thickened. In the final version the translucent resin <strong>glows in the colour of the active scene</strong>, power and volume sit on the sides, and the OK button doubles as a trackpad.")
+            "In the final version the translucent resin <strong>glows in the colour of the active scene</strong>, power and volume sit on the sides, and the OK button doubles as a trackpad.")
           + figs(2, [(img("{A}rm-glow-warm", "Final remote with warm light", "cover-img"), "panel ar-1", "Final remote, warm scene"),
                      (img("{A}rm-glow-blue", "Final remote with blue light", "cover-img"), "panel ar-1", "Final remote, blue scene")]))
     + sec(9, "Companion", "The phone does what the remote does badly.",
