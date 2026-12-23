@@ -135,7 +135,7 @@ def wflow(title, text, items):
 
 
 CASES["flowy"] = dict(
-    hero="flowy/hero",
+    hero="flowy/r/duo-night",
     lede='A focus companion for people with ADHD. <em>Less friction to start, gentler ways to recover.</em>',
     meta=[("Role", "UX research, interaction &amp; UI design"), ("Timeline", "Sep – Dec 2025"),
           ("Team", "3 designers"), ("Context", "Google UX Design Certificate, extracurricular"),
@@ -173,7 +173,7 @@ CASES["flowy"] = dict(
                 "Home, tasks and focus timer", panel="panel dark")
           + figs(2, [(img("{A}watch", "Flowy on the wrist", "cover-img"), "panel ar-4-3", "Watch app"),
                      ('<div class="phones tight" style="padding-top:8%">' + img("{A}breakdown") + img("{A}reward") + '</div>', "panel dark ar-4-3", "Progress and stress check-in")])
-          + fig(img("{A}r/duo-night", "Flowy on a phone and a watch", "cover-img"), "Phone and watch", panel="panel shot-r"))
+          + fig(img("{A}hero", "Today's tasks, home and focus timer on three phones", "cover-img"), "Tasks, home and focus", panel="panel shot-r"))
     + sec(5, "Features", "Five features, each mapped to one moment of friction.",
           p("These are the real screens from my Figma prototype, playing in order. Tap any step to jump to it.")
           + demo("01 · Capture", "Say it before it slips away.",

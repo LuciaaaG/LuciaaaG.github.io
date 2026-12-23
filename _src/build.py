@@ -95,7 +95,7 @@ def build_home():
         deck.append(f"""<div class="card-wrap" data-href="{p['href']}" data-cats="{' '.join(p['cats'])}" aria-hidden="{'false' if i == 0 else 'true'}">
       <div class="card {p['theme']}" role="link" aria-label="Open {E(p['name'])} case study" tabindex="-1">
         <div class="base" style="background:{p['base']}"></div>
-        <div class="media"><img src="assets/{k}/cover.webp" alt="" decoding="async" {'fetchpriority="high"' if i == 0 else 'loading="eager"'}></div>
+        <div class="media"><img src="assets/{k}/cover.webp" alt="" decoding="async"{' style="object-position:center '+p['card_focus']+'"' if p.get('card_focus') else ''} {'fetchpriority="high"' if i == 0 else 'loading="eager"'}></div>
         <div class="blur"></div>
         <div class="copy"><div class="copy-in">
           <div class="head"><img src="assets/{k}/icon.png" alt=""><h2>{E(p['name'])}</h2></div>

@@ -21,7 +21,7 @@ PROJECTS = [
          theme="dark", base="#000000", tag="2026 · Live"),
     dict(key="flowy", name="Flowy", kind="AI focus companion · iOS + watchOS",
          desc="An AI-assisted focus companion that helps people with ADHD capture tasks, start sooner and recover from distraction.",
-         theme="dark", base="#0d0f14", tag="2025 · Mobile + Wearable"),
+         theme="dark", base="#050a14", tag="2025 · Mobile + Wearable", focus="8%", card_focus="4%"),
     dict(key="mico", name="MICO", kind="Recipe app + kitchen companion · iOS + IoT",
          desc="A recipe app and a gesture-controlled kitchen companion that let beginners cook without touching their phone.",
          theme="light", base="#fffcf8", tag="2025 · Mobile + IoT"),
