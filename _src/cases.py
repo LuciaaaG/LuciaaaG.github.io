@@ -268,7 +268,7 @@ CASES["flowy"] = dict(
 
 # =====================================================================  OICO
 CASES["oico"] = dict(
-    hero="oico/hero-room",
+    hero="oico/hero-living",
     hero_ar="1764 / 710",
     lede='A TV kit, remote, camera and app for <em>watching together, even when apart.</em>',
     meta=[("Role", "Research, interaction design, UI, testing"), ("Timeline", "Feb – Jun 2026"),
@@ -303,7 +303,7 @@ CASES["oico"] = dict(
                      (img("{A}hands", "Prototype of the remote", "cover-img"), "panel ar-4-3", "Remote prototype test")]))
     + sec(4, "Solution", "How might we help remote workers in small apartments feel less alone in their daily routines?",
           p("Our answer is OICO: an IoT ecosystem that turns the TV into the centre of the room. <strong>Scenes</strong> like Work, Cinema or Relax reshape lights, devices and the TV itself, and <strong>low-friction co-presence</strong> lets friends watch and talk together from different homes.")
-          + fig(img("{A}db-solution", "OICO solution overview"), "Home scenes", panel="panel dark")
+          + fig(img("{A}db-solution-v2", "OICO solution overview"), "Home scenes", panel="panel dark")
           + fig('<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/0uxp0fZ4XHg" title="OICO concept video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>', "Concept video", panel="panel dark"))
     + sec(5, "Structure", "People think of the person first, then the action.",
           p("Before drawing screens I needed to know where people expect things to be. An <strong>open card sort</strong> with 5 target users shaped the first structure, and an <strong>unmoderated tree test</strong> with 27 participants checked it across TV, remote and phone.",
