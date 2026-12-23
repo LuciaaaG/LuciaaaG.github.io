@@ -337,7 +337,7 @@ def build_cases():
   </section>
 </main>
 {footer('../')}
-<script src="../js/common.js?v={ver('js/common.js')}"></script>
+<script src="../js/common.js?v={ver('js/common.js')}"></script>{f'<script src="../js/proto.js?v={ver("js/proto.js")}"></script>' if 'data-base=' in body else ''}
 </body>
 </html>
 """

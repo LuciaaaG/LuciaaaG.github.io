@@ -1,5 +1,6 @@
 """Case-study content. {A} = this project's asset folder, {R} = assets root.
 Every section is plain HTML built with the small helpers below."""
+import json
 
 
 def sec(n, label, title, inner):
@@ -86,6 +87,33 @@ def icons(n):
 CASES = {}
 
 # =====================================================================  FLOWY
+# ---------------- Flowy prototype ----------------
+def dev(start, alt):
+    kind = "watch" if start[0] == "w" else "phone"
+    return (f'<div class="dev {kind}" data-start="{start}"><div class="scr"><div class="lay">'
+            f'<img src="{{A}}p/{start}.webp" alt="{alt}" loading="lazy" decoding="async"></div></div></div>')
+
+
+def demo(kicker, title, text, steps, devs, seq, flip=False):
+    """seq: [screen, step index, hold ms, tap (x, y) in screen px or 0, optional "back"]"""
+    li = "".join(f'<li><button type="button">{x}</button></li>' for x in steps)
+    data = json.dumps(seq, separators=(",", ":"))
+    return (f'<figure class="fig full rv"><div class="panel demo{" flip" if flip else ""}" data-base="{{A}}p/" data-seq=\'{data}\'>'
+            f'<div class="demo-t"><small>{kicker}</small><h3>{title}</h3><p>{text}</p><ol class="steps">{li}</ol></div>'
+            f'<div class="stage-d{" duo" if len(devs) > 1 else ""}">{"".join(dev(*d) for d in devs)}</div></div></figure>')
+
+
+def play(title, text, starts, devs):
+    li = "".join(f'<li><button type="button" data-go="{g}">{x}</button></li>' for g, x in starts)
+    return (f'<figure class="fig full rv"><div class="panel play" data-base="{{A}}p/"><div class="demo-t"><h3>{title}</h3><p>{text}</p>'
+            f'<ol class="steps">{li}</ol></div><div class="stage-d duo">{"".join(dev(*d) for d in devs)}</div></div></figure>')
+
+
+def reel(ids):
+    im = "".join(f'<img src="{{A}}p/{i}.webp" alt="" loading="lazy" decoding="async">' for i in ids)
+    return f'<div class="reel"><div>{im}{im.replace("<img ", "<img aria-hidden=true ")}</div></div>'
+
+
 CASES["flowy"] = dict(
     hero="flowy/hero",
     lede='A focus companion for people with ADHD. <em>Less friction to start, gentler ways to recover.</em>',
@@ -122,21 +150,51 @@ CASES["flowy"] = dict(
           p("The smartphone handles planning, AI assistance and daily task management. The watch offers real-time sensing, one-tap actions and adaptive reminders — so most interactions never require unlocking the phone at all.")
           + flow(["Thought appears", "Voice capture on watch", "AI breaks it into steps", "Start focus", "Gentle reward"])
           + fig('<div class="phones">' + img("{A}home", "Flowy home") + img("{A}tasks", "Today's tasks") + img("{A}stress", "Daily overview") + img("{A}focus", "Focus timer") + '</div>',
-                "Home, tasks and focus timer", panel="panel dark"))
-    + sec(5, "Features", "Five features, each mapped to one moment of friction.",
-          cards([("Capture", "Multi-device voice input", "Tap the watch, say the task, done. The AI detects tasks and confirms them for you."),
-                 ("Simplify", "AI task breakdown", "Choose the level of detail — 3, 6 or 10 steps — so starting always feels possible."),
-                 ("Focus", "Immersive focus interface", "One step on screen, a timer, optional music. Extend, pause or finish early without penalties."),
-                 ("Recover", "Stress-aware support", "The wearable notices rising stress and suggests a short reset before continuing."),
-                 ("Reflect", "Gentle reward system", "Badges and a friendly companion celebrate progress instead of punishing missed goals.")])
+                "Home, tasks and focus timer", panel="panel dark")
           + figs(2, [(img("{A}watch", "Flowy on the wrist", "cover-img"), "panel ar-4-3", "Watch app"),
                      ('<div class="phones tight" style="padding-top:8%">' + img("{A}breakdown") + img("{A}reward") + '</div>', "panel dark ar-4-3", "Progress and stress check-in")]))
-    + sec(6, "Structure", "A small, predictable information architecture.",
+    + sec(5, "Features", "Five features, each mapped to one moment of friction.",
+          p("These are the real screens from my Figma prototype, playing in order. Tap any step to jump to it.")
+          + demo("01 · Capture", "Say it before it slips away.",
+                 "Tap the watch, or Cloudie on the phone, and speak. The AI turns the sentence into a task and asks for one confirmation.",
+                 ["Tap to speak", "Flowy hears a task", "Confirm, and it is saved", "Same flow on the phone"],
+                 [("w1", "Watch home"), ("s2", "Flowy calendar")],
+                 [["w1", 0, 900, [56, 83]], ["w2", 0, 900, [57, 75]], ["w3", 1, 1700, 0], ["w4", 1, 1500, 0], ["w5", 2, 900, [57, 85]], ["w6", 2, 1500, 0],
+                  ["s2", 3, 500, [344, 716]], ["s27", 3, 900, [318, 722]], ["s28", 3, 1900, 0], ["s29", 3, 1500, [321, 811]], ["s2", 3, 1100, 0]])
+          + demo("02 · Simplify", "Big task in, small steps out.",
+                 "Pick how much detail you need. Three steps on a good day, ten on a hard one. Each step gets its own time.",
+                 ["Add a task", "Choose the level of detail", "Compare 3 or 6 steps", "Save it to today"],
+                 [("s2", "Flowy calendar")],
+                 [["s2", 0, 900, [344, 83]], ["s6", 0, 1200, [201, 567]], ["s16", 1, 1400, [200, 341]], ["s17", 2, 1600, [200, 267]], ["s18", 2, 1700, [306, 684]], ["s7", 3, 1400, [321, 811]], ["s1", 3, 1500, 0]], flip=True)
+          + demo("03 · Focus", "One step on screen, nothing else.",
+                 "A task opens with its steps, then the screen clears down to a timer. When a step is finished, the next one is already waiting.",
+                 ["Pick a task", "Read the steps, then start", "Focus on one step", "Move on to the next"],
+                 [("s1", "Today’s tasks")],
+                 [["s1", 0, 1100, [112, 420]], ["s9", 1, 1800, [201, 671]], ["s25", 1, 1100, [264, 458]], ["s10", 2, 2200, [279, 146]], ["s19", 3, 1100, [264, 458]], ["s12", 3, 1700, [140, 335]], ["s10", 3, 1500, 0]])
+          + demo("04 · Recover", "Stopping is not failing.",
+                 "Leave a session and your progress is kept. If the watch notices stress, it offers music before the next step.",
+                 ["Leave in the middle", "Progress is saved", "Resume from the same point", "Check in on the watch", "Take a short break first"],
+                 [("s10", "Focus timer"), ("w9", "Watch timer")],
+                 [["s10", 0, 1000, [39, 86]], ["s11", 0, 1200, [264, 458]], ["s20", 1, 1900, [95, 784]], ["s25", 2, 1000, [264, 458]], ["s10", 2, 1200, 0],
+                  ["w9", 3, 900, [57, 73]], ["w10", 3, 1200, [57, 107]], ["w11", 4, 1700, [80, 106]], ["w12", 4, 1700, 0]], flip=True)
+          + demo("05 · Reflect", "Progress you can collect.",
+                 "Every finished day earns a character. They fill a jar and a calendar, with no red marks for the days you missed.",
+                 ["Earn a character", "See the month", "Look at your collection", "Check stress and the weekly report", "Keep the streak on the watch"],
+                 [("s13", "Reward dialog"), ("w14", "Watch, all done")],
+                 [["s13", 0, 1700, [274, 547]], ["s14", 1, 1700, [183, 128]], ["s15", 2, 1500, [39, 86]], ["s14", 2, 500, [39, 86], "back"], ["s3", 3, 1000, [201, 541], "back"], ["s23", 3, 1700, [201, 416]], ["s24", 3, 1800, 0],
+                  ["w14", 4, 1200, [57, 105]], ["w15", 4, 1900, 0]]))
+    + sec(6, "Prototype", "Try it yourself.",
+          p("Both devices below are clickable and follow the flow of the Figma prototype. Tap an empty area to see where you can go.")
+          + play("Flowy, phone and watch", "Start anywhere on the phone, or pick a starting point.",
+                 [("s32", "Meet Cloudie"), ("s27", "Add a task by voice"), ("s6", "Break a task into steps"), ("s1", "Start a focus session"), ("s3", "Open the task jar"), ("w1", "Use the watch")],
+                 [("s2", "Flowy on the phone"), ("w7", "Flowy on the watch")])
+          + fig(reel(["s32", "s2", "s1", "s27", "s28", "s29", "s6", "s16", "s18", "s7", "s9", "s10", "s12", "s20", "s21", "s13", "s14", "s15", "s3", "s23", "s24", "s4"]), "All main screens", panel="panel dark"))
+    + sec(7, "Structure", "A small, predictable information architecture.",
           p("We kept navigation to four areas — <strong>Today, Focus, AI helper and Profile</strong> — and mirrored the most urgent actions on the watch. User flows were designed around two entry points: a sudden thought (capture) and a planned session (start task), both converging on the same focus experience and reward loop.")
           + chips(["Sign-up &amp; pairing", "Today's tasks", "Task capture", "AI breakdown", "Immersive focus", "Stress tracking", "Badges", "History", "AI companion"])
           + p("The visual system uses a calm deep-blue palette, soft gradients and generous type (Bricolage Grotesque) to lower visual noise.")
           + swatches([("#042E5D", "#fff"), ("#67BBFF", "#042E5D"), ("#7FB2E9", "#042E5D"), ("#CEE2FF", "#042E5D"), ("#95C7A4", "#042E5D"), ("#C4D161", "#042E5D")]))
-    + sec(7, "Reflection", "What I'd take into a fintech product.",
+    + sec(8, "Reflection", "What I'd take into a fintech product.",
           p("Designing for attention taught me that every screen spends a little of the user's focus. The best flows here were the ones with <strong>fewer decisions, clear next steps and forgiving recovery</strong> — the same principles that make money tasks feel calm instead of stressful.",
             "Next, I'd run a longitudinal diary study to see whether gentle rewards actually build habits over weeks, and A/B test the breakdown levels to find the right default.")),
 )
