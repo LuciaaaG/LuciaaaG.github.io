@@ -867,3 +867,22 @@ body { background: var(--bg); }
 @media (max-width: 560px) { .wflow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.8rem; max-width: 19rem; } .wflow li:nth-child(2)::after { content: none; } }
 /* full-width renders */
 .fig .panel.shot-r { aspect-ratio: 16/10; padding: 0; background: #0a1218; }
+
+/* before / after screens: the changed part stays lit */
+.spot, .spot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.spot { pointer-events: none; }
+.spot .dim { fill: rgba(6, 5, 4, .5); opacity: 0; transition: opacity .8s ease .5s; }
+.spot .ring rect { fill: none; stroke: rgba(255, 255, 255, .8); stroke-width: 1.25px; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; transform: scale(1.18); opacity: 0; transition: opacity .6s ease .7s, transform .8s var(--ease) .7s; }
+.spot.new .ring rect { stroke: #ffb04a; stroke-width: 2px; stroke-dasharray: none; }
+.spot.new .ring { filter: drop-shadow(0 0 14px rgba(255, 150, 40, .75)); }
+.spot span { position: absolute; padding: .28rem .6rem; border-radius: 99px; background: rgba(40, 38, 36, .92); color: #fff; font-size: .6875rem; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity .6s ease 1s; }
+.spot.new span { background: #ffb04a; color: #1b1006; font-weight: 500; }
+.spot .s-c { transform: translate(-50%, -50%); }
+.spot .s-t { transform: translate(-50%, -100%); }
+.spot .s-b { transform: translate(-50%, 0); }
+.spot .s-l { transform: translate(-100%, -50%); }
+.rv.in .spot .dim, .rv.in .spot span { opacity: 1; }
+.rv.in .spot .ring rect { opacity: 1; transform: none; }
+@media (max-width: 560px) { .spot span { font-size: .625rem; padding: .2rem .5rem; } }
+@media print { .spot .dim, .spot span, .spot .ring rect { opacity: 1 !important; transform: none; } .spot .s-c { transform: translate(-50%, -50%); } .spot .s-t { transform: translate(-50%, -100%); } .spot .s-b { transform: translate(-50%, 0); } .spot .s-l { transform: translate(-100%, -50%); } }
+@media (prefers-reduced-motion: reduce) { .spot .dim, .spot span, .spot .ring rect { transition: none; } }

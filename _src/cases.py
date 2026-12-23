@@ -134,6 +134,23 @@ def wflow(title, text, items):
     return f'<div class="wflow"><div><h3>{title}</h3><p>{text}</p></div><ol>{li}</ol></div>'
 
 
+_spot = [0]
+
+
+def spot(src, alt, crop, rings, labels, after=False):
+    """Screen with the changed parts lit and the rest dimmed.
+    crop: x0, y0, x1, y1 in the 1920 x 1080 screen; rings: x, y, w, h, radius; labels: x, y, side, text"""
+    _spot[0] += 1
+    k = f"sp{_spot[0]}"
+    x0, y0, x1, y1 = crop
+    w, h = x1 - x0, y1 - y0
+    r = lambda c, extra="": "".join(f'<rect x="{x - x0}" y="{y - y0}" width="{a}" height="{b}" rx="{q}"{extra}/>' for x, y, a, b, q in c)
+    svg = (f'<svg viewBox="0 0 {w} {h}" aria-hidden="true"><mask id="{k}"><rect width="{w}" height="{h}" fill="#fff"/><g fill="#000">{r(rings)}</g></mask>'
+           f'<rect class="dim" width="{w}" height="{h}" mask="url(#{k})"/><g class="ring">{r(rings)}</g></svg>')
+    lab = "".join(f'<span class="s-{s}" style="left:{(x - x0) / w * 100:.2f}%;top:{(y - y0) / h * 100:.2f}%">{l}</span>' for x, y, s, l in labels)
+    return img(src, alt) + f'<div class="spot{" new" if after else ""}">{svg}{lab}</div>'
+
+
 CASES["flowy"] = dict(
     hero="flowy/r/duo-night",
     lede='A focus companion for people with ADHD. <em>Less friction to start, gentler ways to recover.</em>',
@@ -326,11 +343,14 @@ CASES["oico"] = dict(
           + figs(2, [(img("{A}show-setup", "Test room with TV, lamp and remote", "cover-img"), "panel ar-4-3", "Test room"),
                      (img("{A}show-test", "Participants using the TV prototype", "cover-img"), "panel ar-4-3", "Test session")])
           + p("<strong>Creating a scene.</strong> Moving between steps meant going down to a button each time. Now left and right on the D-pad do it, and a bar shows how many steps are left.")
-          + figs(2, [(img("{A}it-create-a", "Scene creation before"), "panel", "Before"), (img("{A}it-create-b", "Scene creation after"), "panel", "After")])
+          + figs(2, [(spot("{A}sp-step-a", "Scene creation before, with buttons under the panel", (40, 45, 1880, 1080), [(343, 800, 150, 94, 47), (1429, 800, 146, 94, 47)], [(960, 847, "c", "Buttons below")]), "panel", "Before"),
+                     (spot("{A}sp-step-b", "Scene creation after, with side arrows and a progress bar", (40, 45, 1880, 1080), [(54, 476, 96, 96, 48), (1769, 476, 96, 96, 48), (628, 802, 664, 96, 32)], [(60, 596, "bl", "Left and right"), (960, 918, "b", "Steps left")], True), "panel", "After")])
           + p("<strong>Finding invites.</strong> Seven of the 15 could not find a pending invite. I first added a bell, which was still easy to miss, then gave invites their own banner on the Social page.")
-          + figs(2, [(img("{A}it-social-a", "Social page with the bell"), "panel", "Bell"), (img("{A}it-social-b", "Social page with the pending invites banner"), "panel", "Banner")])
+          + figs(2, [(spot("{A}sp-invite-a", "Social page with a small bell", (190, 90, 1900, 1052), [(1182, 312, 96, 96, 48)], [(1230, 292, "t", "Small bell")]), "panel", "Before"),
+                     (spot("{A}sp-invite-b", "Social page with a pending invites banner", (190, 90, 1900, 1052), [(1314, 303, 530, 146, 30)], [(1579, 283, "t", "Invites banner")], True), "panel", "After")])
           + p("<strong>Adding a scene.</strong> The plus icon alone was easy to miss, so it got a label.")
-          + figs(2, [(img("{A}it-new-a", "Scenes page with a plus icon"), "panel", "Before"), (img("{A}it-new-b", "Scenes page with a Create new button"), "panel", "After")])
+          + figs(2, [(spot("{A}sp-add-a", "Scenes page with a plus icon", (480, 60, 1920, 870), [(1702, 100, 146, 94, 47)], [(1682, 147, "l", "Icon only")]), "panel", "Before"),
+                     (spot("{A}sp-add-b", "Scenes page with a Create new button", (480, 60, 1920, 870), [(1544, 100, 304, 94, 47)], [(1524, 147, "l", "Icon and text")], True), "panel", "After")])
           + ba(["Labels described technology, not intent", "Actions gave no visible confirmation", "Scene and invite buried in menus", "A call button users rarely needed"],
                ["Labels rewritten around what people want to do", "Clear feedback after every state change", "Scene and invite shortcuts moved to the top of the remote", "Call button removed, simplifying the remote"]))
     + sec(11, "Validation", "Measured improvements, not just better-looking screens.",
