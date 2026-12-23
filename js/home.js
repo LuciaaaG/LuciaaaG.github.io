@@ -158,7 +158,7 @@
         addEventListener('wheel', stop, { once: true, passive: true });
         addEventListener('touchstart', stop, { once: true, passive: true });
         addEventListener('keydown', stop, { once: true });
-        setTimeout(() => { if (!touched && scrollY < 4) glide(deckY(), 1300); }, 2800);
+        setTimeout(() => { if (!touched && scrollY < 4) glide(deckY(), 1600); }, 6500);
       }
     }
   }
