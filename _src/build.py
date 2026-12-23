@@ -178,7 +178,7 @@ EXPERIENCE = [
     ("Exhibition Designer", "Huiwang Studio, Verona", "Sep 2022",
      "Helped a Chinese company design and set up its stand at the Marmomac fair, with a functional layout that reflected the brand’s visual identity."),
     ("Freelance Illustrator", "Self-employed, Remote", "Jun 2022 – Present",
-     "Run my own accounts on Chinese social platforms, where I take commissions for portraits, landscapes and design illustrations based on client needs."),
+     "Run my own accounts on Chinese social platforms, where I take commissions for portraits, landscapes and design illustrations with Procreate, based on client needs."),
 ]
 EDUCATION = [
     ("MSc Digital and Interaction Design", "Politecnico di Milano", "2025 – 2028 (expected)", "Grade 29/30 (approx. GPA 3.9/4.0)"),
@@ -260,6 +260,7 @@ def build_about():
   <div class="col">
     <img class="ab-photo appear" src="assets/about/portrait.webp" width="476" height="492" alt="Lucia Guan">
     <h1 class="about-h appear">Hi, I'm Lucia.</h1>
+    <p class="ab-cv appear" style="--appear-delay:40ms"><a class="btn" href="assets/cv/Lucia-Guan-CV.pdf?v={ver('assets/cv/Lucia-Guan-CV.pdf')}" download="Lucia-Guan-CV.pdf">Download CV <span aria-hidden="true">↓</span></a></p>
     <div class="prose appear" style="--appear-delay:80ms">
       <p>I'm a product designer based in Milan, in the penultimate year of my MSc in <strong>Digital and Interaction Design</strong> at Politecnico di Milano, graduating in 2028. I also work as a product design intern at NOI Creative, with product and developers on a live app.</p>
       <p>I started in industrial design, so I think about products as whole systems — the screen, the object, the service around it and the person using all three. Most of my work lives where digital meets physical: phone and watch, TV and remote, a touchscreen on a machine.</p>

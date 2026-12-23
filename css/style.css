@@ -108,6 +108,11 @@ html[data-intro="playing"] body { overflow: hidden; }
 .prose p { margin: 0 0 1rem; font-size: .9375rem; line-height: 1.6; color: var(--corpo); letter-spacing: -.005em; }
 .prose p strong { color: var(--title); font-weight: 500; }
 .lbl { margin: 3.5rem 0 1.4rem; font-size: .875rem; color: var(--sub); letter-spacing: -.01em; }
+.ab-cv { margin: 0 0 1.75rem; }
+.ab-cv .btn { padding: .6rem 1.05rem; font-size: .875rem; background: #111; border-color: #111; color: #fff; }
+.ab-cv .btn:hover { background: #333; border-color: #333; }
+.ab-cv .btn:focus-visible { outline: 2px solid #0068e2; outline-offset: 3px; }
+@media print { .ab-cv { display: none; } }
 .entry { margin-bottom: 2.1rem; }
 .entry h3 { margin: 0 0 .3rem; font-size: .9375rem; font-weight: 450; letter-spacing: -.015em; color: var(--title); }
 .entry .org { margin: 0 0 .55rem; font-size: .875rem; color: var(--corpo); }
