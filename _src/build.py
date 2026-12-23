@@ -96,7 +96,7 @@ def build_home():
         shot = "cover"
         if k == "noi":   # heading kept clear of the project name
             shot, pos = "cover-home", ' style="object-position:left center"'
-        deck.append(f"""<a class="rg {p['theme']}" href="{p['href']}" aria-label="Open {E(p['name'])} case study" tabindex="-1" aria-hidden="true" draggable="false" style="background:{p['base']}"><img src="assets/{k}/{shot}.webp" alt="" decoding="async" draggable="false"{pos}><span class="rg-b"></span><span class="rg-t"><span class="rg-h"><img src="assets/{k}/icon.png" alt="" draggable="false">{E(p['name'])}</span><span class="rg-p">{E(p['desc'])}</span></span><span class="rg-v">View case study {ARROW}</span></a>""")
+        deck.append(f"""<a class="rg {p['theme']}" href="{p['href']}" aria-label="Open {E(p['name'])} case study" tabindex="-1" aria-hidden="true" draggable="false" style="background:{p['base']}"><img src="assets/{k}/{shot}.webp" alt="" decoding="async" draggable="false"{pos}><span class="rg-b"></span><span class="rg-t"><span class="rg-h"><img src="assets/{k}/icon.png?v=2" alt="" draggable="false">{E(p['name'])}</span><span class="rg-p">{E(p['desc'])}</span></span><span class="rg-v">View case study {ARROW}</span></a>""")
         idx.append(f"""<li><button type="button" aria-label="Show {E(p['name'])}"><i></i><span class="ix-n">{i+1:02d}</span><span class="ix-t">{E(p['name'])}</span><span class="ix-k">{E(p['label'])}</span></button></li>""")
 
     page = head(f"{NAME} — {ROLE}", BIO_SHORT, "") + f"""<body class="home2">
@@ -304,13 +304,13 @@ def build_cases():
 <main class="page cs">
   {nav('../', '')}
   <div class="cbar" aria-label="Case study navigation">
-    <div class="cb-left"><a class="cb-back" href="../index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>Homepage</a><span class="cb-name"><img src="../assets/{p['key']}/icon.png" alt=""><span>{E(p['name'])}</span></span></div>
+    <div class="cb-left"><a class="cb-back" href="../index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>Homepage</a><span class="cb-name"><img src="../assets/{p['key']}/icon.png?v=2" alt=""><span>{E(p['name'])}</span></span></div>
     <div class="cb-mid"><button class="cb-sec" type="button" aria-haspopup="true" aria-expanded="false"><span class="cb-cur">Overview</span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2.5 4 2.5 2.5L7.5 4"/></svg></button><ol class="cb-menu" hidden></ol></div>
     <a class="cb-next" href="{nxt['key']}.html">Next: {E(nxt['name'])} →</a>
     <i class="cb-prog" aria-hidden="true"></i>
   </div>
   <header class="cs-head">
-    <div class="cs-title appear"><img src="../assets/{p['key']}/icon.png" alt=""><h1>{E(p['name'])}</h1></div>
+    <div class="cs-title appear"><img src="../assets/{p['key']}/icon.png?v=2" alt=""><h1>{E(p['name'])}</h1></div>
     <p class="cs-lede appear" style="--appear-delay:50ms">{c['lede']}</p>
     <div class="cs-meta appear" style="--appear-delay:90ms">{meta}</div>
   </header>
@@ -322,7 +322,7 @@ def build_cases():
     <a class="card-link {nxt['theme']}" href="{nxt['key']}.html">
       <img class="bg" src="../assets/{nxt['key']}/cover.webp" alt="" loading="lazy" style="object-position:center {nxt.get('focus', '55%')}">
       <div class="blur"></div>
-      <div class="copy"><img src="../assets/{nxt['key']}/icon.png" alt=""><div><h3>{E(nxt['name'])}</h3><p>{E(nxt['kind'])}</p></div></div>
+      <div class="copy"><img src="../assets/{nxt['key']}/icon.png?v=2" alt=""><div><h3>{E(nxt['name'])}</h3><p>{E(nxt['kind'])}</p></div></div>
     </a>
   </section>
 </main>
