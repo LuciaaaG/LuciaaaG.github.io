@@ -50,7 +50,7 @@
   function draw(z, grow) {
     const R = R0 * Math.pow(R1 / R0, z), ox = cx - R * z, base = w0 * Math.pow(wn / w0, z), y0 = H / 2 + (cy - H / 2) * z;
     cells.forEach((c, i) => {
-      const r = mod(i - pos + M / 2, M) - M / 2, th = -r * STEP;
+      const r = mod(i - pos + M / 2, M) - M / 2, th = r * STEP;   // the next project waits below
       const f = 1 - clamp(Math.abs(r)), front = f * f * (3 - 2 * f);
       const s = (base + (w1 - base) * front * z * z) / w1 * (grow ? grow[i] : 1);
       const x = ox + R * Math.cos(th) - w1 / 2, y = y0 + R * Math.sin(th) - h1 / 2, still = z === 1 && pos === target ? 0 : 2;
@@ -105,14 +105,14 @@
   function intro() {
     if (phase !== 'wait') return;
     phase = 'intro';
-    const start = target - 7, from = performance.now();
+    const start = target + 7, from = performance.now();
     // order of appearance: clockwise from the left
-    const order = cells.map((_, i) => { const th = -(i - start) * STEP; return mod(th - 200 * Math.PI / 180, 2 * Math.PI) / STEP; });
+    const order = cells.map((_, i) => { const th = (i - start) * STEP; return mod(th - 200 * Math.PI / 180, 2 * Math.PI) / STEP; });
     const step = (now) => {
       const t = now - from;
       if (t >= T.end) { land(); return; }
       const z = ease(clamp((t - T.zoom) / (T.end - T.zoom)));
-      pos = start + 3 * out(clamp(t / 2100)) + 4 * z;
+      pos = start - 3 * out(clamp(t / 2100)) - 4 * z;
       const grow = t < T.cards + 320 ? order.map((o) => out(clamp((t - o / M * T.cards) / 300))) : null;
       draw(z, grow);
       requestAnimationFrame(step);
