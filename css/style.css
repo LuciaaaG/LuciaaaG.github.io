@@ -816,3 +816,7 @@ body { background: var(--bg); }
   .fig .reel img { width: 8rem; border-radius: 1.05rem; } .reel { padding: 2rem 0; }
 }
 @media (prefers-reduced-motion: reduce) { .dev .lay, .dev .ov.sheet, .dev .dim { transition: none; } .reel { overflow-x: auto; } .reel div, .hots.hint button { animation: none; } }
+.sec-b .btn.try-figma { margin-top: .4rem; background: #111; border-color: #111; color: #fff; text-decoration: none; }
+.sec-b .btn.try-figma:hover { background: #333; border-color: #333; }
+.btn.try-figma svg { width: .65rem; height: .65rem; }
+.btn.try-figma:focus-visible { outline: 2px solid #0068e2; outline-offset: 3px; }

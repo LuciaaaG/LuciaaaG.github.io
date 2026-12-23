@@ -185,6 +185,7 @@ CASES["flowy"] = dict(
                   ["w14", 4, 1200, [57, 105]], ["w15", 4, 1900, 0]]))
     + sec(6, "Prototype", "Try it yourself.",
           p("Both devices below are clickable and follow the flow of the Figma prototype. Tap an empty area to see where you can go.")
+          + '<p class="rv"><a class="btn try-figma" href="https://www.figma.com/proto/WmdLqZBKLUMtshiTBWoJZD/Flowy?node-id=6-6092&amp;page-id=0%3A3&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Try in Figma <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg></a></p>'
           + play("Flowy, phone and watch", "Start anywhere on the phone, or pick a starting point.",
                  [("s32b", "Meet Flowy"), ("s27", "Add a task by voice"), ("s6", "Break a task into steps"), ("s1", "Start a focus session"), ("s3", "Open the task jar"), ("w1", "Use the watch")],
                  [("s2", "Flowy on the phone"), ("w7", "Flowy on the watch")])
