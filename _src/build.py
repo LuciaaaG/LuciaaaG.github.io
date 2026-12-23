@@ -89,27 +89,13 @@ ARROW = '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="cur
 
 
 def build_home():
-    deck, idx, dots = [], [], []
+    deck, idx, caps = [], [], []
     for i, p in enumerate(PROJECTS):
         k = p["key"]
-        deck.append(f"""<div class="card-wrap" data-href="{p['href']}" data-cats="{' '.join(p['cats'])}" aria-hidden="{'false' if i == 0 else 'true'}">
-      <div class="card {p['theme']}" role="link" aria-label="Open {E(p['name'])} case study" tabindex="-1">
-        <div class="base" style="background:{p['base']}"></div>
-        <div class="media"><img src="assets/{k}/cover.webp" alt="" decoding="async"{' style="object-position:center '+p['card_focus']+'"' if p.get('card_focus') else ''} {'fetchpriority="high"' if i == 0 else 'loading="eager"'}></div>
-        <div class="blur"></div>
-        <div class="copy"><div class="copy-in">
-          <div class="head"><img src="assets/{k}/icon.png" alt=""><h2>{E(p['name'])}</h2></div>
-          <p>{E(p['desc'])}</p>
-        </div></div>
-        <span class="view">View case study {ARROW}</span>
-        <div class="dim"></div>
-      </div>
-    </div>""")
+        pos = f' style="object-position:center {p["card_focus"]}"' if p.get("card_focus") else ""
+        deck.append(f"""<a class="rg" href="{p['href']}" tabindex="-1" aria-hidden="true" draggable="false" style="background:{p['base']}"><img src="assets/{k}/cover.webp" alt="" decoding="async" draggable="false"{pos}></a>""")
+        caps.append(f"""<div class="rc"{'' if i == 0 else ' hidden'}><h2>{E(p['name'])}</h2><p>{E(p['desc'])}</p><a href="{p['href']}">View case study {ARROW}</a></div>""")
         idx.append(f"""<li><button type="button" aria-label="Show {E(p['name'])}"><i></i><span class="ix-n">{i+1:02d}</span><span class="ix-t">{E(p['name'])}</span><span class="ix-k">{E(p['label'])}</span></button></li>""")
-        dots.append(f'<button aria-label="Go to {E(p["name"])}"></button>')
-    counts = {f: sum(f in p["cats"] for p in PROJECTS) for f in FILTERS}
-    chips = f'<button class="chip on" data-f="all" aria-pressed="true">All <i>{len(PROJECTS)}</i></button>' + "".join(
-        f'<button class="chip" data-f="{f}" aria-pressed="false">{f} <i>{counts[f]}</i></button>' for f in FILTERS if counts[f])
 
     page = head(f"{NAME} — {ROLE}", BIO_SHORT, "") + f"""<body class="home2">
 <main class="page">
@@ -123,19 +109,15 @@ def build_home():
     <button class="op-hint" type="button">See my work <span>↓</span></button>
   </section>
   <section class="deckwrap" aria-label="Featured projects">
-    <nav class="ix appear" aria-label="Projects" style="--appear-delay:80ms">
+    <div class="ring-deck">{''.join(deck)}</div>
+    <nav class="ix" aria-label="Projects">
       <p class="ix-count"><b>01</b> / <i>{len(PROJECTS):02d}</i></p>
       <ol>{''.join(idx)}</ol>
       <p class="ix-hint">Scroll or use ← → to browse</p>
     </nav>
-    <div class="stage appear">
-      <div class="deck">
-        {''.join(deck)}
-        <div class="deck-shadow"></div>
-      </div>
-      <div class="dots">{''.join(dots)}</div>
-      <a class="deck-more" href="about.html">More about me →</a>
-    </div>
+    <div class="ring-cap" aria-live="polite">{''.join(caps)}</div>
+    <p class="ix-count ix-count-m" aria-hidden="true"><b>01</b> / <i>{len(PROJECTS):02d}</i></p>
+    <a class="deck-more" href="about.html">More about me →</a>
   </section>
 
   <section class="how" aria-label="How I work">
