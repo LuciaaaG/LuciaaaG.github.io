@@ -735,8 +735,7 @@ CASES["noi"] = dict(
           p("With the keywords set, I benchmarked a dozen agency and product sites, from editorial black layouts to research-led consultancies, and pulled two directions to test with the founders. Both use the same sitemap and assets; they differ in <strong>tone, type and motion</strong>.")
           + figs(2, [(shot("pA-home", "Direction A · We build bridges", "Direction A homepage"), "panel stage", "Direction A"),
                      (shot("pB-home", "Direction B · Research-led", "Direction B homepage"), "panel stage", "Direction B")])
-          + p("We chose <strong>A</strong>. It matched how NOI sells itself to international brands: confident, product-first, with motion that could feel premium without hiding the work. B’s idea of showing the journey from data to object moved into the services page.")
-          + fig(shot("pA-blog", "Direction A · Blog", "Direction A blog page"), "Direction A, inner pages", panel="panel stage"))
+          + p("We chose <strong>A</strong>. It matched how NOI sells itself to international brands: confident, product-first, with motion that could feel premium without hiding the work. B’s idea of showing the journey from data to object moved into the services page."))
     + sec(5, "Motion system", "Four moves, used everywhere.",
           p("Instead of animating each section differently, I defined a small motion vocabulary and specified it for development: timing, easing and what triggers each move.")
           + lst([("Pixel build", "The logo is made of squares, so loaders, page transitions and hovers assemble and dissolve in the same grid."),
@@ -761,7 +760,9 @@ CASES["noi"] = dict(
           + figs(2, [(vid("cases", "noicreative.com/case-studies"), "panel stage", "Work index"),
                      (vid("case", "noicreative.com/case-studies/aurora"), "panel stage", "Case template")]))
     + sec(9, "Next: the journal", "Designing a blog that feels like the studio.",
-          p("NOI wanted to share process, materials and people. I explored eight concepts, from a bookshelf of categories to a photo collage, and kept refining towards the one that best fit the brand: <strong>a pixel mosaic</strong>, where categories are blue tiles among studio photos.")
+          p("NOI wanted to share process, materials and people. My first version came with Direction A: category tabs, a featured article and a list. It was clear, but it could have been any company’s blog.")
+          + fig(shot("pA-blog", "Direction A · Blog", "First blog page"), "First version", panel="panel stage")
+          + p("So I went back to the keywords and explored eight concepts, from a bookshelf of categories to a photo collage, and kept refining towards the one that best fit the brand: <strong>a pixel mosaic</strong>, where categories are blue tiles among studio photos.")
           + figs(4, [(img("{A}bl-shelf", "Bookshelf concept", "cover-img top"), "panel ar-16", "Bookshelf"),
                      (img("{A}bl-collage", "Collage concept", "cover-img top"), "panel ar-16", "Collage"),
                      (img("{A}bl-editorial", "Editorial concept", "cover-img top"), "panel ar-16", "Editorial"),
