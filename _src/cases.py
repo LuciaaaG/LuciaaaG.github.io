@@ -722,7 +722,7 @@ POP = [("#0B0B0F", "#F7F3EA"), ("#FF3EA5", "#0B0B0F"), ("#C6F432", "#0B0B0F"), (
 CASES["twinkly"] = dict(
     hero="twinkly/hero",
     lede='Five months of product design for Twinkly, the Milan smart-lights brand: <em>a concept for a new desktop and mobile app, and the flows every new user passes through.</em>',
-    meta=[("Role", "UI/UX Design Intern · NOI Creative"), ("Client", "Twinkly S.r.l., Milan"),
+    meta=[("Role", "Product Design Intern · NOI Creative"), ("Client", "Twinkly S.r.l., Milan"),
           ("Timeline", "Jul 2026 – present"), ("Team", "NOI Creative design team, with Twinkly's marketing, product and tech leads"),
           ("Platforms", "Desktop · iOS · Android · Web"), ("Methods", "Competitive analysis, IA, user flows, UI, components")],
     tldr=[("Context", "Twinkly makes app-controlled LED lights. Its app had grown feature by feature, and each new need, from sign-up to marketing, was solved in isolation."),
@@ -840,7 +840,7 @@ def mosaic(n=23):
 CASES["noi"] = dict(
     hero="noi/hero",
     lede='A new website for NOI Creative, the Milan and Shanghai industrial-design studio I intern at: <em>two directions, one chosen and now live at noicreative.com, built around motion that comes from the brand’s own pixel mark.</em>',
-    meta=[("Role", "Web designer · UI/UX Design Intern"), ("Client", "NOI Creative (in-house)"),
+    meta=[("Role", "Web designer · Product Design Intern"), ("Client", "NOI Creative (in-house)"),
           ("Timeline", "Autumn 2026 · live"), ("Team", "Founders, design team and web developer"),
           ("Platform", "Responsive web · Webflow + GSAP"), ("Methods", "Brand research, benchmarking, IA, art direction, UI, motion specs, prototyping")],
     tldr=[("Context", "NOI's old site undersold ten years of award-winning product work and gave no sense of the studio behind it."),

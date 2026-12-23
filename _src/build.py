@@ -162,7 +162,7 @@ def build_home():
 
 # ------------------------------------------------------------------ about
 EXPERIENCE = [
-    ("UI/UX Design Intern", "NOI Creative, Milan", "Jul 2026 – Present",
+    ("Product Design Intern", "NOI Creative, Milan", "Jul 2026 – Present",
      "Product design for Twinkly (smart lights): the Twinkly Prime concept for desktop and mobile, and the onboarding, verification, consent and profile flows. Designed NOI Creative’s new motion-led website, now live at noicreative.com. Also interfaces for robotics products."),
     ("Product Design Teaching Assistant", "POLI.design, Politecnico di Milano", "Sep – Dec 2025",
      "Taught my own class independently: guided international students through product design and taught UI/UX from the view of a practising interaction designer. Reviewed student work and ran feedback sessions."),
