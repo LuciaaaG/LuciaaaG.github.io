@@ -182,18 +182,16 @@ def build_home():
 EXPERIENCE = [
     ("UI/UX Design Intern", "NOI Creative, Milan", "Jul 2026 – Present",
      "Product design for Twinkly (smart lights): the Twinkly Prime desktop and mobile app, onboarding, verification and consent flows, and the Twinkly Pop brand. Designed NOI Creative’s new motion-led website, now live at noicreative.com. Also interfaces for robotics products."),
-    ("Teaching Assistant", "POLI.design, Politecnico di Milano", "Sep 2024 – Dec 2025",
-     "Supported design studio courses: reviewed student work, ran feedback sessions and helped translate briefs into structured design processes."),
     ("Product Design Intern", "Panasonic × Politecnico di Milano · Milan", "Jun 2025",
      "Design internship and workshop, briefed and reviewed by the Panasonic design team and Prof. Suzuki. Created personas, product concepts and colour-material-finish (CMF) explorations in a multidisciplinary team. Outcome: 4 new products for 4 personas, each with its own narrative."),
+    ("Product Designer and Service Designer", "IRCCS Eugenio Medea × Politecnico di Milano", "May – Jun 2025",
+     "Empathy Design Workshop with La Nostra Famiglia. Designed products and spaces to make hospital treatment more comfortable for children, and explored children’s rehabilitation together with clinicians."),
+    ("Teaching Assistant", "POLI.design, Politecnico di Milano", "Sep 2024 – Dec 2025",
+     "Supported design studio courses: reviewed student work, ran feedback sessions and helped translate briefs into structured design processes."),
     ("Conference Assistant", "Tsinghua University × Politecnico di Milano", "Jun 2025",
      "Supported the organisation of a joint design conference, working across Chinese, Italian and English-speaking participants."),
     ("Exhibition Designer", "Huiwang Studio · Marmomac, Verona", "Sep 2022",
      "Designed and set up an exhibition booth for the international stone and design fair."),
-]
-WORKSHOPS = [
-    ("Empathy Design Workshop", "IRCCS Eugenio Medea", "2025",
-     "Explored design for children's rehabilitation together with clinicians — research with care for vulnerable users."),
 ]
 EDUCATION = [
     ("MSc, Digital and Interaction Design", "Politecnico di Milano", "2025 – 2028", ""),
@@ -265,8 +263,6 @@ def build_about():
 
     <p class="lbl rv" id="experience">Experience</p>
     {entries(EXPERIENCE)}
-    <p class="lbl rv">Workshops</p>
-    {entries(WORKSHOPS)}
     <p class="lbl rv">Education</p>
     {entries(EDUCATION)}
     <p class="lbl rv">Recognition</p>
