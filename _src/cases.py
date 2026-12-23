@@ -277,7 +277,7 @@ CASES["oico"] = dict(
     tldr=[("Problem", "Remote workers in small apartments struggle to switch off and feel isolated, while the biggest screen at home, the TV, sits passive."),
           ("Approach", "Expert reviews of 7 TV systems, tests with 10 target users, an 87-person survey, then five prototyping phases, each one tested."),
           ("Solution", "A plug-in kit and companion app that turn any TV into a scene-aware, social hub: Work, Cinema, Relax, and co-watching with friends."),
-          ("Outcome", "Final tests improved task ease (SEQ) on core flows and UEQ efficiency, dependability and perspicuity; the app showed no major usability issues.")],
+          ("Outcome", "In the final test all 15 people completed all 7 tasks. Task ease (SEQ) improved on core flows, and so did UEQ efficiency, dependability and perspicuity; the app showed no major usability issues.")],
     body=
     sec(1, "Context", "The living-room TV used to bring people together. Now it mostly doesn't.",
         p("Single-person households keep growing, and more people work from home in small apartments. The same room is office, cinema and living room, so it is hard to <strong>detach from work</strong>, and days pass with little real contact with anyone.",
@@ -728,11 +728,11 @@ CASES["twinkly"] = dict(
     tldr=[("Context", "Twinkly makes app-controlled LED lights. Its app had grown feature by feature, and each new need, from sign-up to marketing, was solved in isolation."),
           ("Work", "Twinkly Prime (a concept for a new desktop and mobile app), mobile navigation, email verification, marketing consent, and the user profile."),
           ("Approach", "Map the whole journey first, then design each screen as one step in it: fewer dead ends, clearer choices, one visual language."),
-          ("My part", "Research, flows, wireframes and hi-fi UI across all workstreams, inside Twinkly's own design system. The new app is now live on the App Store and Google Play.")],
+          ("My part", "Research, flows, wireframes and hi-fi UI across all workstreams, inside Twinkly's own design system. Several ideas from Prime are now live on the App Store and Google Play.")],
     body=
     sec(1, "Context", "One brand, many small journeys that did not yet connect.",
         p("Twinkly's lights are mapped by the phone camera, so every effect follows the real shape of a tree, a wall or a room. The product is magical; the software around it had grown in layers. New users met a long sign-up, a consent screen written like a contract, and a profile page that said nothing about them.",
-          "At NOI Creative I worked on Twinkly as our main client, in weekly cycles with their marketing and product teams and regular alignment calls with the CTO and developers. The work came in parallel streams, so I treated them as <strong>one journey</strong>: discover, sign up, verify, agree, set up, create, share.")
+          "At NOI Creative I worked on Twinkly as our main client, in weekly cycles with their marketing and product teams and regular alignment calls with the developers. The work came in parallel streams, so I treated them as <strong>one journey</strong>: discover, sign up, verify, agree, set up, create, share.")
         + cards([("01", "Twinkly Prime", "A concept for a new desktop and mobile app: home, devices, scenes, a community feed and an AI studio."),
                  ("02", "Onboarding flows", "Account creation, email verification for new and returning users, and the marketing-consent step, in the current app's design system."),
                  ("03", "Profile", "A profile that reflects what people create with their lights, not just their account details.")])

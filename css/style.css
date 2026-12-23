@@ -113,6 +113,15 @@ html[data-intro="playing"] body { overflow: hidden; }
 .entry .org { margin: 0 0 .55rem; font-size: .875rem; color: var(--corpo); }
 .entry .org span { color: var(--sub); }
 .entry p.d { margin: 0; font-size: .875rem; line-height: 1.6; color: var(--body); }
+.entry p.d + p.d { margin-top: .6rem; }
+.entry p.d b, .entry p.d a { font-weight: 450; color: var(--title); margin-right: .25em; }
+.entry p.d a { text-decoration: underline; text-decoration-color: var(--dot); text-underline-offset: .2em; }
+.entry p.d a:hover { text-decoration-color: currentColor; }
+.kv { margin: 0 0 2.1rem; font-size: .875rem; line-height: 1.6; }
+.kv div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; }
+.kv div + div { margin-top: .3rem; }
+.kv dt { color: var(--title); font-weight: 450; }
+.kv dd { margin: 0; color: var(--body); }
 .rule { height: 1px; background: var(--line); margin: 3rem 0 1.6rem; }
 .links { display: flex; gap: 1.75rem; flex-wrap: wrap; }
 .links a { display: inline-flex; align-items: center; gap: .55rem; font-size: .875rem; color: var(--corpo); transition: color .2s ease; }

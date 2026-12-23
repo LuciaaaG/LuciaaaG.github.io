@@ -144,7 +144,7 @@ def build_home():
     <ul class="hw-stats">
       <li class="rv" style="--d:0ms"><i>01</i><b>Leads the team</b><p>I step up in teams of three to five: I drive group discussions, bring every voice in and turn debate into clear next steps.</p></li>
       <li class="rv" style="--d:60ms"><i>02</i><b>Decides with data</b><p>Across five tested rounds on OICO, SEQ and UEQ scores turned taste debates into decisions.</p></li>
-      <li class="rv" style="--d:120ms"><i>03</i><b>Facilitates workshops</b><p>Co-design with clinicians at IRCCS Eugenio Medea, and a design internship workshop with Panasonic.</p></li>
+      <li class="rv" style="--d:120ms"><i>03</i><b>Teaches and facilitates</b><p>I taught my own product design class at POLI.design, and explored children’s rehabilitation with clinicians at IRCCS Eugenio Medea.</p></li>
       <li class="rv" style="--d:180ms"><i>04</i><b>Works across cultures</b><p>Italian, Mandarin and English, across Italian and Chinese teams.</p></li>
     </ul>
   </section>
@@ -162,34 +162,60 @@ def build_home():
 
 # ------------------------------------------------------------------ about
 EXPERIENCE = [
-    ("Product Design Intern", "NOI Creative, Milan", "Jul 2026 – Present",
-     "Product design for Twinkly (smart lights): the Twinkly Prime concept for desktop and mobile, and the onboarding, verification, consent and profile flows. Designed NOI Creative’s new motion-led website, now live at noicreative.com. Also interfaces for robotics products."),
-    ("Product Design Teaching Assistant", "POLI.design, Politecnico di Milano", "Sep – Dec 2025",
-     "Taught my own class independently: guided international students through product design and taught UI/UX from the view of a practising interaction designer. Reviewed student work and ran feedback sessions."),
-    ("Product Design Intern", "Panasonic × Politecnico di Milano · Milan", "Jun 2025",
-     "Design internship and workshop, briefed and reviewed by the Panasonic design team and Prof. Suzuki. Created personas, product concepts and colour-material-finish (CMF) explorations in a multidisciplinary team. Outcome: 4 new products for 4 personas, each with its own narrative."),
-    ("Product Designer and Service Designer", "IRCCS Eugenio Medea × Politecnico di Milano", "May – Jun 2025",
-     "Empathy Design Workshop with La Nostra Famiglia. Designed products and spaces to make hospital treatment more comfortable for children, and explored children’s rehabilitation together with clinicians."),
-    ("Conference Assistant", "Tsinghua University × Politecnico di Milano", "Jun 2025",
-     "Supported the organisation of a joint design conference, working across Chinese, Italian and English-speaking participants."),
-    ("Exhibition Designer", "Huiwang Studio · Marmomac, Verona", "Sep 2022",
-     "Designed and set up an exhibition booth for the international stone and design fair."),
+    ("Product Design Intern", "NOI Creative, Milan", "Jul 2026 – Present", [
+        ("Twinkly", "Redesigned sign-up, consent and profile as one connected journey, and designed the Twinkly Prime app concept. Several of its ideas are now live on both app stores. I work weekly with product and marketing, and regularly with the developers.", "work/twinkly.html"),
+        ("Hisense", "HMI design with the NOI team: the interface of a smart fridge, easy to read at a glance for the whole household.", ""),
+        ("Joyoung", "HMI design with the NOI team: the interface of a blender, with few steps and clear feedback while cooking.", ""),
+        ("NOI Creative website", "Presented 2 directions to the founders; the chosen one is live at noicreative.com. Organised 30+ projects into one browsable index and specified the motion system for the developer.", "work/noi.html")]),
+    ("Product Design Teaching Assistant", "POLI.design, Milan", "Sep – Dec 2025",
+     "Taught my own class independently, leading students through product design, and taught interface and interaction design as a practising interaction designer. Reviewed student work and helped turn briefs into structured design processes."),
+    ("Product Design Intern", "Panasonic × Politecnico di Milano, Milan", "Jun 2025",
+     "A project briefed and reviewed by Panasonic designers and Prof. Suzuki. Built personas, developed concepts and explored colour, material and finish (CMF), giving each of the 4 personas its own product and narrative. Our multidisciplinary team won Best Project and Best Group."),
+    ("Product & Service Designer", "IRCCS Eugenio Medea, Milan", "May – Jun 2025",
+     "Empathy Design Workshop with La Nostra Famiglia, for children in hospital. Explored children’s rehabilitation together with clinicians, and designed products and spaces that make treatment more comfortable for children."),
+    ("Conference Assistant", "Tsinghua University, Milan", "Jun 2025",
+     "Contributed service design proposals for the future of the China–Italy Innovation Hub, and met Tsinghua representatives, working across Chinese, Italian and English."),
+    ("Exhibition Designer", "Huiwang Studio, Verona", "Sep 2022",
+     "Helped a Chinese company design and set up its stand at the Marmomac fair, with a functional layout that reflected the brand’s visual identity."),
 ]
 EDUCATION = [
-    ("MSc, Digital and Interaction Design", "Politecnico di Milano", "2025 – 2028", ""),
-    ("BSc, Industrial Product Design", "Politecnico di Milano", "2022 – 2025", ""),
+    ("MSc Digital and Interaction Design", "Politecnico di Milano", "2025 – 2028 (expected)", "Grade 29/30 (approx. GPA 3.9/4.0)"),
+    ("BSc Industrial Product Design", "Politecnico di Milano", "2022 – 2025", ""),
 ]
 AWARDS = [
-    ("Premio Achille Castiglioni — Special Mention", "OspitaMI Design · exhibited at ADI Design Museum", "2025", ""),
-    ("Best Project and Best Group", "Panasonic × Politecnico di Milano", "2025", ""),
-    ("Google UX Design Professional Certificate", "Google · Coursera", "2025", ""),
+    ("Award Achille Castiglioni", "Special Mention, exhibited at ADI Design Museum", "2025", ""),
+    ("Best Group Award", "Panasonic × Politecnico di Milano", "2025", ""),
+    ("Google UX Design Certificate", "Coursera", "2025", ""),
 ]
+SKILLS = [
+    ("Design", "User flows, wireframes, prototypes, UI, design systems, motion specs"),
+    ("Research", "User interviews, surveys, usability testing, card sorting, tree testing"),
+    ("Analysis", "A/B tests, SEQ, UEQ, SUS, benchmarking"),
+    ("Teamwork", "Workshops, presenting to stakeholders, developer handoff"),
+]
+TOOLS = [
+    ("Design", "Figma, ProtoPie, Adobe CC"),
+    ("AI", "Claude Code, Codex, Gemini"),
+    ("Code", "Front-end basics (HTML, CSS), Arduino, C++"),
+    ("3D", "Rhino, Blender, KeyShot, Unity"),
+]
+LANGS = [("English", "Professional, TOEIC 810"), ("Italian", "Native"), ("Mandarin", "Native"), ("Spanish", "Basic")]
+
+
+def rows(items):
+    return '<dl class="kv rv">' + "".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a, b in items) + "</dl>"
+
+
+def entry_desc(d):
+    if isinstance(d, str):
+        return f'<p class="d">{E(d)}</p>' if d else ""
+    return "".join(f'<p class="d">' + (f'<a href="{u}">{E(n)}</a>' if u else f"<b>{E(n)}</b>") + f" {E(t)}</p>" for n, t, u in d)
 
 
 def entries(items):
     out = []
     for t, org, yr, d in items:
-        out.append(f"""<div class="entry rv"><h3>{E(t)}</h3><p class="org">{E(org)} <span>· {E(yr)}</span></p>{f'<p class="d">{E(d)}</p>' if d else ''}</div>""")
+        out.append(f"""<div class="entry rv"><h3>{E(t)}</h3><p class="org">{E(org)} <span>· {E(yr)}</span></p>{entry_desc(d)}</div>""")
     return "\n".join(out)
 
 
@@ -218,7 +244,7 @@ ARCHIVE = [
 def entries(items):
     out = []
     for t, org, yr, d in items:
-        out.append(f"""<div class="entry rv"><h3>{E(t)}</h3><p class="org">{E(org)} <span>· {E(yr)}</span></p>{f'<p class="d">{E(d)}</p>' if d else ''}</div>""")
+        out.append(f"""<div class="entry rv"><h3>{E(t)}</h3><p class="org">{E(org)} <span>· {E(yr)}</span></p>{entry_desc(d)}</div>""")
     return "\n".join(out)
 
 
@@ -233,9 +259,9 @@ def build_about():
     <img class="ab-photo appear" src="assets/about/portrait.webp" width="476" height="492" alt="Lucia Guan">
     <h1 class="about-h appear">Hi, I'm Lucia.</h1>
     <div class="prose appear" style="--appear-delay:80ms">
-      <p>I'm a product designer based in Milan, currently studying <strong>Digital and Interaction Design</strong> at Politecnico di Milano and working as a UI/UX design intern at NOI Creative.</p>
+      <p>I'm a product designer based in Milan, in the penultimate year of my MSc in <strong>Digital and Interaction Design</strong> at Politecnico di Milano, graduating in 2028. I also work as a product design intern at NOI Creative, with product and developers on a live app.</p>
       <p>I started in industrial design, so I think about products as whole systems — the screen, the object, the service around it and the person using all three. Most of my work lives where digital meets physical: phone and watch, TV and remote, a touchscreen on a machine.</p>
-      <p>What I enjoy most is the loop: talk to people, find the real friction, prototype quickly, test, and make it simpler. I grew up between Italy and China and work fluently in Italian, Mandarin and English.</p>
+      <p>I turn user research into flows, wireframes and prototypes, test them with real users and iterate on the data. I grew up between Italy and China and work fluently in Italian, Mandarin and English.</p>
       <p>Available for a full-time summer internship in 2027.</p>
     </div>
     <div class="ab-meta appear" style="--appear-delay:120ms">
@@ -250,9 +276,12 @@ def build_about():
     {entries(EDUCATION)}
     <p class="lbl rv">Recognition</p>
     {entries(AWARDS)}
-    <p class="lbl rv">Toolkit</p>
-    <div class="prose rv"><p>Figma, prototyping and design systems · user interviews, surveys, usability testing (SUS, UEQ, SEQ, PREMO) · journey mapping, service blueprints · Adobe CC · Rhino, Blender, KeyShot · Unity, Arduino, C++ · Premiere, CapCut.</p>
-    <p>Languages: Italian and Mandarin (native), English (professional, TOEIC 810), Spanish (basic).</p></div>
+    <p class="lbl rv">Skills</p>
+    {rows(SKILLS)}
+    <p class="lbl rv">Tools</p>
+    {rows(TOOLS)}
+    <p class="lbl rv">Languages</p>
+    {rows(LANGS)}
 
     <p class="lbl rv">Also made</p>
     {arch}
