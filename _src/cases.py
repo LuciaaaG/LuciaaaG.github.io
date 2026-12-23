@@ -152,7 +152,7 @@ def spot(src, alt, crop, rings, labels, after=False):
 
 
 CASES["flowy"] = dict(
-    hero="flowy/r/duo-home",
+    hero="flowy/r/pair-home",
     lede='A focus companion for people with ADHD. <em>Less friction to start, gentler ways to recover.</em>',
     meta=[("Role", "UX research, interaction &amp; UI design"), ("Timeline", "Sep – Dec 2025"),
           ("Team", "3 designers"), ("Context", "Google UX Design Certificate, extracurricular"),

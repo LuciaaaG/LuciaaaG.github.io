@@ -322,7 +322,7 @@ def build_cases():
 <main class="page cs">
   {nav('../', '')}
   <div class="cbar" aria-label="Case study navigation">
-    <a class="cb-name" href="../index.html" aria-label="Back to all work"><span class="cb-back">←</span><img src="../assets/{p['key']}/icon.png" alt="">{E(p['name'])}</a>
+    <div class="cb-left"><a class="cb-back" href="../index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></svg>Homepage</a><span class="cb-name"><img src="../assets/{p['key']}/icon.png" alt=""><span>{E(p['name'])}</span></span></div>
     <div class="cb-mid"><button class="cb-sec" type="button" aria-haspopup="true" aria-expanded="false"><span class="cb-cur">Overview</span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2.5 4 2.5 2.5L7.5 4"/></svg></button><ol class="cb-menu" hidden></ol></div>
     <a class="cb-next" href="{nxt['key']}.html">Next: {E(nxt['name'])} →</a>
     <i class="cb-prog" aria-hidden="true"></i>
