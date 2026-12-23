@@ -117,7 +117,6 @@ def build_home():
     </nav>
     <div class="ring-cap" aria-live="polite">{''.join(caps)}</div>
     <p class="ix-count ix-count-m" aria-hidden="true"><b>01</b> / <i>{len(PROJECTS):02d}</i></p>
-    <a class="deck-more" href="about.html">More about me →</a>
   </section>
 
   <section class="how" aria-label="How I work">
