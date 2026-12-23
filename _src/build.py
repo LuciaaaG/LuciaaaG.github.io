@@ -178,10 +178,11 @@ EXPERIENCE = [
 EDUCATION = [
     ("MSc, Digital and Interaction Design", "Politecnico di Milano", "2025 – 2028", ""),
     ("BSc, Industrial Product Design", "Politecnico di Milano", "2022 – 2025", ""),
-    ("Google UX Design Professional Certificate", "Google · Coursera", "2025", ""),
 ]
 AWARDS = [
     ("Premio Achille Castiglioni — Special Mention", "OspitaMI Design · exhibited at ADI Design Museum", "2025", ""),
+    ("Best Project and Best Group", "Panasonic × Politecnico di Milano", "2025", ""),
+    ("Google UX Design Professional Certificate", "Google · Coursera", "2025", ""),
 ]
 
 
