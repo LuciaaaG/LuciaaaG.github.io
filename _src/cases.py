@@ -243,8 +243,7 @@ CASES["flowy"] = dict(
           p("We kept navigation to four areas — <strong>Today, Focus, AI helper and Profile</strong> — and mirrored the most urgent actions on the watch. User flows were designed around two entry points: a sudden thought (capture) and a planned session (start task), both converging on the same focus experience and reward loop.")
           + chips(["Sign-up &amp; pairing", "Today's tasks", "Task capture", "AI breakdown", "Immersive focus", "Stress tracking", "Badges", "History", "AI companion"])
           + p("The visual system uses a calm deep-blue palette, soft gradients and generous type (Bricolage Grotesque) to lower visual noise.")
-          + swatches([("#042E5D", "#fff"), ("#67BBFF", "#042E5D"), ("#7FB2E9", "#042E5D"), ("#CEE2FF", "#042E5D"), ("#95C7A4", "#042E5D"), ("#C4D161", "#042E5D")])
-          + fig(img("{A}r/clouds", "Flowy greeting screen on a phone above the clouds", "cover-img"), "Meet Flowy", panel="panel shot-r"))
+          + swatches([("#042E5D", "#fff"), ("#67BBFF", "#042E5D"), ("#7FB2E9", "#042E5D"), ("#CEE2FF", "#042E5D"), ("#95C7A4", "#042E5D"), ("#C4D161", "#042E5D")]))
     + sec(9, "Reflection", "What I'd take into a fintech product.",
           p("Designing for attention taught me that every screen spends a little of the user's focus. The best flows here were the ones with <strong>fewer decisions, clear next steps and forgiving recovery</strong> — the same principles that make money tasks feel calm instead of stressful.",
             "Next, I'd run a longitudinal diary study to see whether gentle rewards actually build habits over weeks, and A/B test the breakdown levels to find the right default.")),
