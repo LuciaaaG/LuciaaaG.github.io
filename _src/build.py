@@ -32,7 +32,7 @@ def head(title, desc, rel="", extra="", og="assets/og.jpg", path=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
-<meta name="claude:search" content="Product designer portfolio for Lucia Guan: a filterable grid of case studies across mobile, web, wearable, TV, service and physical products, each with research, iteration and testing.">
+<meta name="claude:search" content="Product designer portfolio for Lucia Guan: a filterable grid of case studies across mobile, web, wearable, TV and physical products, each with research, iteration and testing.">
 <meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="#f7f7f5">
 <meta property="og:type" content="website">
@@ -212,11 +212,11 @@ def entries(items):
 
 RING = [  # (asset, caption)
     ("huo/candle-wide", "Huo prototype"), ("other/photo-1", "Seceda, Dolomites"), ("cubi/blocks", "Cubì blocks"),
-    ("oico/kit-box", "OICO kit"), ("other/photo-2", "Lago di Braies"), ("stepwise/handrail", "StepWise handrail"),
+    ("oico/kit-box", "OICO kit"), ("other/photo-2", "Lago di Braies"), ("mico/p-parts", "MICO parts"),
     ("huo/assembly", "Assembling Huo"), ("other/model-1", "Site model"), ("flowy/watch", "Flowy watch"),
     ("cubi/ar-table", "Cubì AR"), ("huo/hand-glow", "Listening state"), ("other/photo-3", "Val di Funes"),
     ("cubi/w-island", "Island world"), ("other/threshold", "Threshold"), ("oico/hands", "OICO prototype"),
-    ("stepwise/stairs", "StepWise"), ("huo/base", "Four candles"), ("other/model-2", "Studio model"),
+    ("mico/p-white", "MICO prototype"), ("huo/base", "Four candles"), ("other/model-2", "Studio model"),
     ("cubi/w-glacier", "Glacier world"), ("other/unreal-life", "Unreal Life"),
 ]
 
@@ -304,6 +304,14 @@ def build_resume():
 # ------------------------------------------------------------------ case studies
 def build_cases():
     os.makedirs(os.path.join(OUT, "work"), exist_ok=True)
+    for k in sorted(HIDDEN):  # old links go to the home page
+        open(os.path.join(OUT, "work", f"{k}.html"), "w").write(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{E(NAME)}</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="../index.html">
+<meta http-equiv="refresh" content="0; url=../index.html">
+<script>location.replace('../index.html')</script></head>
+<body><a href="../index.html">See all projects →</a></body></html>
+""")
     for i, p in enumerate(PROJECTS):
         c = cases.CASES[p["key"]]
         nxt = PROJECTS[(i + 1) % len(PROJECTS)]

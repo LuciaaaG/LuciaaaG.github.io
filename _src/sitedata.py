@@ -44,6 +44,9 @@ PROJECTS = [
          desc="Magnetic blocks, AR and small playable worlds that keep children's creations alive after they are taken apart.",
          theme="dark", base="#2c3a22", tag="2025 · AR + Physical"),
 ]
+# taken off the site; content and images are kept, delete a key here to bring a project back
+HIDDEN = {"anescape", "stepwise"}
+PROJECTS = [p for p in PROJECTS if p["key"] not in HIDDEN]
 for p in PROJECTS:
     p["href"] = f"work/{p['key']}.html"
 
