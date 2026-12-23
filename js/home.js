@@ -163,7 +163,7 @@
         history.scrollRestoration = 'manual';
         scrollTo({ top: 0, behavior: 'instant' });
         addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; });
-        // the caption is fully in after about 2.2s; leave time to read it, then move on.
+        // the caption is fully in after about 1.9s; hold it for 1.5s, then move on.
         // A stray touch or key only holds this back for a moment, it never cancels it.
         let seen = 0, input = -1e9;
         ['wheel', 'touchstart', 'touchmove', 'keydown'].forEach((n) => addEventListener(n, () => { input = performance.now(); }, { passive: true }));
@@ -171,7 +171,7 @@
           if (phase !== 'wait') { clearInterval(auto); return; }
           if (document.hidden) return;
           seen += 100;
-          if (seen < 4600 || gliding || performance.now() - input < 1000) return;
+          if (seen < 3200 || gliding || performance.now() - input < 1000) return;
           clearInterval(auto); glide(deckY(), 1400);
         }, 100);
       }
