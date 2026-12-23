@@ -10,20 +10,20 @@
     s11: ['pop', 79, 362, 245, 137], s19: ['pop', 79, 362, 245, 137], s25: ['pop', 79, 362, 245, 137], s12: ['pop', 69, 202, 264, 471],
     s13: ['pop', 85, 239, 253, 349], s20: ['pop', 36, 212, 332, 394]
   };
-  // small idle loops: Cloudie breathing, voice bars
+  // small idle loops: Flowy breathing, voice bars
   const LIVE = {
     s27: [['breathe', 78, 208, 250, 206]], s28: [['breathe', 78, 208, 250, 206], ['wave', 162, 462, 78, 30]], s30: [['wave', 162, 707, 78, 30]],
-    s32: [['breathe', 90, 280, 228, 184]], s33: [['breathe', 90, 280, 228, 184]], s23: [['breathe', 104, 122, 184, 148]],
+    s32b: [['breathe', 90, 280, 228, 184]], s33: [['breathe', 90, 280, 228, 184]], s23: [['breathe', 104, 122, 184, 148]],
     w3: [['breathe', 22, 26, 70, 55], ['wave', 40, 85, 34, 12]], w12: [['breathe', 28, 22, 58, 41]], w14: [['breathe', 21, 26, 70, 50]], w15: [['breathe', 30, 16, 53, 49]]
   };
   const TABS = { '1': 1, '2': 1, '3': 1 };
   const nav = (c, h, p) => [['Calendar', 60, 774, 58, 58, c], ['Today', 170, 774, 58, 58, h], ['Profile', 278, 774, 58, 58, p]];
-  const cloud = ['Cloudie', 310, 682, 69, 69, 's27'], me = ['Account', 279, 61, 93, 41, 's4'], back = (t) => ['Back', 14, 60, 52, 52, t];
+  const cloud = ['Flowy', 310, 682, 69, 69, 's27'], me = ['Account', 279, 61, 93, 41, 's4'], back = (t) => ['Back', 14, 60, 52, 52, t];
   const HOT = {
     s1: [me, ['Start Prepare the essay', 29, 195, 166, 260, 's9'], ['Start suggested task', 209, 376, 167, 121, 's9'], ...nav('s2', 's1', 's3'), cloud],
     s2: [['Add task', 262, 61, 110, 44, 's6'], ...nav('s2', 's1', 's3'), cloud],
     s3: [me, ['Task jar', 62, 184, 269, 286, 's14'], ['Stress history', 25, 509, 353, 64, 's23'], ...nav('s2', 's1', 's3'), cloud],
-    s4: [back('s2'), ['Cloudie', 299, 682, 69, 69, 's27']],
+    s4: [back('s2'), ['Flowy', 299, 682, 69, 69, 's27']],
     s5: [['Add task', 235, 61, 144, 61, 's6'], ['Voice', 273, 700, 90, 44, 's28'], ...nav('s2', 's1', 's3')],
     s27: [['Add task', 235, 61, 144, 61, 's6'], ['Voice', 273, 700, 90, 44, 's28'], ['Chat', 35, 693, 236, 59, 's5'], ['How should I start?', 136, 587, 164, 35, 's5'], ...nav('s2', 's1', 's3')],
     s28: [['Keep talking', 78, 205, 250, 290, 's29'], ['Voice', 273, 700, 90, 44, 's29'], ...nav('s2', 's1', 's3')],
@@ -47,7 +47,7 @@
     s15: [back('s14'), me, ...nav('s2', 's1', 's3')],
     s23: [back('s3'), me, cloud, ...nav('s2', 's1', 's3'), ['Weekly report', 35, 375, 333, 82, 's24']],
     s24: [back('s23'), me, cloud, ...nav('s2', 's1', 's3')],
-    s32: [['Continue', 60, 260, 282, 300, 's33']], s33: [['Continue', 60, 260, 282, 300, 's2']],
+    s32b: [['Continue', 60, 260, 282, 300, 's33']], s33: [['Continue', 60, 260, 282, 300, 's2']],
     w1: [['Add', 11, 72, 91, 22, 'w2'], ['Focus', 11, 97, 91, 20, 'w7']],
     w2: [['Speak', 30, 48, 54, 54, 'w3'], ['Back', 6, 8, 25, 24, 'w1']], w3: [['Listening', 0, 30, 114, 110, 'w4'], ['Back', 6, 8, 25, 24, 'w2']],
     w4: [['Continue', 0, 16, 114, 121, 'w5']], w5: [['Confirm', 6, 76, 102, 19, 'w6']], w6: [['Continue', 0, 0, 114, 140, 'w7']],

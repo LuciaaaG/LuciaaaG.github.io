@@ -156,7 +156,7 @@ CASES["flowy"] = dict(
     + sec(5, "Features", "Five features, each mapped to one moment of friction.",
           p("These are the real screens from my Figma prototype, playing in order. Tap any step to jump to it.")
           + demo("01 · Capture", "Say it before it slips away.",
-                 "Tap the watch, or Cloudie on the phone, and speak. The AI turns the sentence into a task and asks for one confirmation.",
+                 "Tap the watch, or the Flowy cloud on the phone, and speak. The AI turns the sentence into a task and asks for one confirmation.",
                  ["Tap to speak", "Flowy hears a task", "Confirm, and it is saved", "Same flow on the phone"],
                  [("w1", "Watch home"), ("s2", "Flowy calendar")],
                  [["w1", 0, 900, [56, 83]], ["w2", 0, 900, [57, 75]], ["w3", 1, 1700, 0], ["w4", 1, 1500, 0], ["w5", 2, 900, [57, 85]], ["w6", 2, 1500, 0],
@@ -186,9 +186,9 @@ CASES["flowy"] = dict(
     + sec(6, "Prototype", "Try it yourself.",
           p("Both devices below are clickable and follow the flow of the Figma prototype. Tap an empty area to see where you can go.")
           + play("Flowy, phone and watch", "Start anywhere on the phone, or pick a starting point.",
-                 [("s32", "Meet Cloudie"), ("s27", "Add a task by voice"), ("s6", "Break a task into steps"), ("s1", "Start a focus session"), ("s3", "Open the task jar"), ("w1", "Use the watch")],
+                 [("s32b", "Meet Flowy"), ("s27", "Add a task by voice"), ("s6", "Break a task into steps"), ("s1", "Start a focus session"), ("s3", "Open the task jar"), ("w1", "Use the watch")],
                  [("s2", "Flowy on the phone"), ("w7", "Flowy on the watch")])
-          + fig(reel(["s32", "s2", "s1", "s27", "s28", "s29", "s6", "s16", "s18", "s7", "s9", "s10", "s12", "s20", "s21", "s13", "s14", "s15", "s3", "s23", "s24", "s4"]), "All main screens", panel="panel dark"))
+          + fig(reel(["s32b", "s2", "s1", "s27", "s28", "s29", "s6", "s16", "s18", "s7", "s9", "s10", "s12", "s20", "s21", "s13", "s14", "s15", "s3", "s23", "s24", "s4"]), "All main screens", panel="panel dark"))
     + sec(7, "Structure", "A small, predictable information architecture.",
           p("We kept navigation to four areas — <strong>Today, Focus, AI helper and Profile</strong> — and mirrored the most urgent actions on the watch. User flows were designed around two entry points: a sudden thought (capture) and a planned session (start task), both converging on the same focus experience and reward loop.")
           + chips(["Sign-up &amp; pairing", "Today's tasks", "Task capture", "AI breakdown", "Immersive focus", "Stress tracking", "Badges", "History", "AI companion"])
