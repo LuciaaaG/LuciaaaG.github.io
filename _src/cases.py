@@ -339,7 +339,7 @@ CASES["oico"] = dict(
           + ba(["Labels described technology, not intent", "Actions gave no visible confirmation", "Scene and invite buried in menus", "A call button users rarely needed"],
                ["Labels rewritten around what people want to do", "Clear feedback after every state change", "Scene and invite shortcuts moved to the top of the remote", "Call button removed, simplifying the remote"]))
     + sec(11, "Validation", "Measured improvements, not just better-looking screens.",
-          p("Target users tested the complete ecosystem with heuristic and usability evaluations, and we compared the results with the legacy smart TVs tested during research. <strong>Everyone completed all seven tasks.</strong> The comparison is a guide, not a proof: in the first round people used TVs they already knew.")
+          p("<strong>Fifteen people</strong> tested the complete ecosystem with heuristic and usability evaluations, and we compared the results with the legacy smart TVs tested during research. The comparison is a guide, not a proof: in the first round people used TVs they already knew.")
           + fig(img("{A}db-metrics", "PREMO and SEQ results"), "PREMO and SEQ results", panel="panel dark")
           + lst([("Task ease (SEQ)", "Screen mirroring improved the most and scored the full 7. Downloading an app also got easier; setting a timer was already easy and changed little."),
                  ("Emotion (PREMO)", "Shame, anger and contempt dropped. Boredom went up, and people traced it to the long manual setup of a scene. Ready-made templates for Sleep, Work and Movie are the next step."),
