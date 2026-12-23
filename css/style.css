@@ -865,3 +865,5 @@ body { background: var(--bg); }
   .wflow { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
 }
 @media (max-width: 560px) { .wflow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.8rem; max-width: 19rem; } .wflow li:nth-child(2)::after { content: none; } }
+/* full-width renders */
+.fig .panel.shot-r { aspect-ratio: 16/10; padding: 0; background: #0a1218; }
